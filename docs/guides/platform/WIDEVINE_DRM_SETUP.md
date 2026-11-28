@@ -17,9 +17,11 @@
 
 <a id="overview"></a>
 
-## Overview
+## License request and device-file scope
 
-Widevine is Google's Digital Rights Management (DRM) system used by streaming services and other sites to protect video content. When a site requires DRM playback, the browser must have a Widevine Content Decryption Module (CDM) installed. Without it, the site may show errors, refuse to play content, or detect that DRM is unavailable.
+Use this page for the operational path behind a Widevine license request and for the role of a device file. When a site requires protected playback, the browser needs a Widevine Content Decryption Module (CDM), and the page must complete the EME sequence before a license challenge leaves the browser.
+
+For the definition of Widevine DRM and how the concept fits protected playback, read [What Is Widevine DRM?](https://botbrowser.io/en/blog/widevine-drm-setup/). This documentation page keeps the narrower operational scope: CDM loading, license-request evidence, and device-file boundaries.
 
 DRM capability reporting varies across platforms. The order of `MediaKeySystemAccess` results and the supported configurations differ by OS. BotBrowser applies the profile's platform policy to supported DRM queries.
 
@@ -42,7 +44,7 @@ The policy depends on the license tier and profile. Apply it before the first pa
 
 ## How It Works
 
-### What Widevine CDM Does
+### What the Widevine CDM does in this flow
 
 The Widevine CDM handles:
 - Encrypted Media Extensions (EME) API responses

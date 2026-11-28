@@ -1,6 +1,6 @@
-# Proxy Configuration
+# Puppeteer Proxy Configuration and Verification
 
-> Configure HTTP, SOCKS, and QUIC proxies for stable browser identity and network privacy.
+> Configure a Puppeteer proxy with `--proxy-server`, verify the exit address, and compare Playwright proxy behavior without splitting the page between two framework intents.
 
 ---
 
@@ -9,7 +9,7 @@
 ## Prerequisites
 
 - **BotBrowser binary** installed on your system. See [INSTALLATION.md](../../../INSTALLATION.md) for platform-specific setup.
-- **Node.js** 18 or later (for Playwright/Puppeteer examples).
+- **Node.js** 18 or later (for the Puppeteer example and the Playwright comparison).
 - **A profile file** (`.enc` for production, `.json` for local development).
 - **A proxy server** with HTTP, HTTPS, SOCKS5, SOCKS5H, or QUIC proxy support.
 
@@ -17,19 +17,20 @@
 
 <a id="quick-start"></a>
 
-## Quick Start
+## Puppeteer proxy quick start
 
-Pass your proxy directly in the browser launch arguments using `--proxy-server`:
+Start with a Puppeteer proxy in the browser launch arguments. Pass credentials and the full proxy URL through `--proxy-server`; a separate `page.authenticate()` call does not configure the same route or trigger BotBrowser's geographic derivation.
 
 ```javascript
-import { chromium } from "playwright-core";
+const puppeteer = require("puppeteer-core");
 
-const browser = await chromium.launch({
+const browser = await puppeteer.launch({
   executablePath: process.env.BOTBROWSER_EXEC_PATH,
   headless: true,
+  defaultViewport: null,
   args: [
     `--bot-profile=${process.env.BOT_PROFILE_PATH}`,
-    "--proxy-server=socks5://user:pass@proxy.example.com:1080",
+    "--proxy-server=http://user:pass@proxy.example.com:8080",
   ],
 });
 
@@ -101,7 +102,19 @@ Proxy credentials stay out of operational diagnostics and crash reports. Keep cr
 
 <a id="common-scenarios"></a>
 
-## Common Scenarios
+## Verification and framework comparison
+
+### Verify the proxy before trusting a Puppeteer launch
+
+Read the exit address from a page you control before running the task. A successful browser launch does not prove that the page traffic used the proxy.
+
+```javascript
+const page = await browser.newPage();
+await page.goto("https://api.ipify.org?format=json");
+console.log(await page.text());
+```
+
+The returned address should match the proxy provider's assigned exit. If it matches the host's direct address, log the browser arguments and check whether a framework-level `proxy` object replaced or omitted `--proxy-server`. Compare that result with the [Puppeteer proxy configuration and verification guide](https://botbrowser.io/en/blog/puppeteer-proxy-configuration-and-verification/) when launch options, direct traffic, or authentication failures need a task-level diagnostic path.
 
 ### Why use --proxy-server instead of framework proxy options
 
@@ -126,7 +139,7 @@ const browser = await chromium.launch({
 
 Using `--proxy-server` ensures BotBrowser can detect the proxy's geographic location and configure timezone, locale, and language automatically. Framework proxy options operate at a different layer and do not trigger this detection.
 
-### Playwright example with SOCKS5
+### Playwright comparison with SOCKS5
 
 ```javascript
 import { chromium } from "playwright-core";
@@ -150,27 +163,7 @@ await page.goto("https://example.com");
 await browser.close();
 ```
 
-### Puppeteer example with HTTP proxy
-
-```javascript
-const puppeteer = require("puppeteer-core");
-
-const browser = await puppeteer.launch({
-  executablePath: process.env.BOTBROWSER_EXEC_PATH,
-  headless: true,
-  defaultViewport: null,
-  args: [
-    `--bot-profile=${process.env.BOT_PROFILE_PATH}`,
-    "--proxy-server=http://user:pass@proxy.example.com:8080",
-  ],
-});
-
-const page = await browser.newPage();
-await page.goto("https://example.com");
-await browser.close();
-```
-
-### Puppeteer or Playwright with a SOCKS5 proxy
+### Puppeteer versus Playwright with a SOCKS5 proxy
 
 Puppeteer's `--proxy-server` argument and Playwright's `launch({ proxy })` option are both passed to Chromium, but only the launch argument keeps the credentials, the SOCKS5 remote-DNS choice, and BotBrowser's geo-detection in one place. Pass the same URL you would use on the command line:
 
@@ -198,12 +191,14 @@ const browser = await chromium.launch({
 });
 ```
 
-| Need | Puppeteer | Playwright | Use in BotBrowser |
+| Requirement | Puppeteer proxy | Playwright proxy | BotBrowser behavior |
 |------|-----------|------------|-------------------|
-| Proxy URL with credentials | `args: ["--proxy-server=..."]` | `args: ["--proxy-server=..."]` | Supported; keep the URL in launch args |
-| Username/password prompt | `page.authenticate()` | `launch({ proxy: { username, password } })` | Not needed; geo-detection reads the launch argument instead |
-| Remote DNS for SOCKS5 | `socks5h://` in the URL | `socks5h://` in the URL | Supported; `socks5://` resolves locally |
-| Headless and headful runs | same flag | same flag | Identical; the proxy layer does not depend on `headless` |
+| Proxy URL with credentials | `args: ["--proxy-server=..."]` | `args: ["--proxy-server=..."]` | Keep the URL in launch arguments |
+| Username/password prompt | `page.authenticate()` | `launch({ proxy: { username, password } })` | Not needed; geographic derivation reads the launch argument |
+| Remote DNS for SOCKS5 | `socks5h://` in the URL | `socks5h://` in the URL | Use `socks5://` when local resolution is acceptable |
+| Headless and headful runs | same flag | same flag | The proxy layer does not depend on `headless` |
+
+This page leads with the Puppeteer launch path. The Playwright example exists to show the one framework difference that matters: whether the proxy URL reaches `--proxy-server` unchanged.
 
 `socks5://` versus `socks5h://` is the only difference between the two snippets above. It changes who resolves the hostname, not which port or credentials you use. If a run works in a browser started by hand but fails under Puppeteer, compare the resolved `--proxy-server` value first: a framework-level proxy object usually strips it back to `http://`.
 
