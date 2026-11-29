@@ -296,6 +296,8 @@ Supported callback results:
 
 PAC and callback routes can include credentials, for example `SOCKS5 user:pass@proxy.example.com:1080`. Capture records are written only when `CAPTURE` and `CAPTURE_FILE <path>` are returned together. Synthetic responses are limited to approved `file:` and `data:` PAC sources and fail closed when response input is invalid. See [PAC Request Policy](docs/guides/network/PAC_REQUEST_POLICY.md).
 
+For supported profiles, PAC can route the whole browser session. A context-level PAC remains authoritative; otherwise, launch-level PAC applies.
+
 Use this when request-aware policy should stay in PAC routing instead of CDP-level request interception, especially for workflows that need help preserving HTTP/2 connection and stream continuity while directing selected requests to different routes.
 
 <a id="flag-proxy-ip"></a>

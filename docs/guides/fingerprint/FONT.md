@@ -34,6 +34,10 @@ Chrome macOS profiles use the target system's CoreText fallback order when they 
 
 Text measurement follows the target browser engine as well. DOM and Canvas measurements use the target's font-size precision, intrinsic-size rounding, synthetic weight behavior, and variable-font instance selection. A desktop or mobile target can therefore return different fractional bounds for the same family and text without exposing the host renderer. Profiles using `--bot-fonts=real` keep the host browser's font and measurement path.
 
+### Face and alias lookup
+
+Font-family and face lookup follows the target profile's catalog and alias policy. This keeps named fonts and fallback selection aligned when a profile runs on another host.
+
 ---
 
 <a id="configuration"></a>

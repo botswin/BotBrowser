@@ -2,6 +2,25 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-11-30]
+### Major
+- **Chromium Core -> 158.0.8127.88**: Updated the BotBrowser 158 release line with the latest validated Chromium build. Existing profile-major workflows and per-context automation remain compatible.
+- **Chromium Core -> 159.0.8154.33**: Refreshed the existing 159 early-stable build on the 2026-11-30 release train. Existing Chromium 159 profiles remain compatible.
+
+### Improvements
+- **PAC Routing Consistency**: PAC policy now applies across the whole browser session. A context PAC remains authoritative, while launch-level PAC provides a consistent fallback for contexts that do not define one.
+- **Graphics Fallback Consistency**: Improved WebGL, WebGPU, canvas readback, and offscreen rendering on Windows hosts without a hardware GPU, including headless and service-session launches.
+- **Media Capture Consistency**: Improved consistency between profile-backed device discovery and capture when a profile declares or omits camera and microphone hardware.
+- **Protected Media Compatibility**: Improved protected-media license negotiation for cross-host profiles without changing normal playback behavior.
+- **WebRTC Capability Fidelity**: WebRTC negotiation, codec capability reporting, and decoding checks now stay consistent with the active profile.
+- **Window and Input Consistency**: Headed window bounds, screen geometry, and mouse, pointer, and touch screen coordinates now follow the active profile more consistently across window positions and frame contexts.
+- **Typography Consistency**: Improved font-catalog matching, family resolution, and fallback across supported hosts.
+
+### Compatibility Notes
+- Chromium 159 remains an early-stable release. BotBrowser 158 remains the recommended production line.
+- Profiles must match the BotBrowser Chrome major. Patch and minor versions can differ.
+- PAC, proxy, graphics, media, and window settings should be configured before the BrowserContext creates its first page.
+
 ## [2026-11-25]
 ### Major
 - **Chromium Core -> 159.0.8154.33**: BotBrowser 159 is now available on the stable release line.

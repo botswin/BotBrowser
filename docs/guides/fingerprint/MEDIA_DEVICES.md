@@ -34,6 +34,10 @@ chromium-browser \
 
 By default, BotBrowser returns the profile's device list. No extra flags needed.
 
+### Discovery and capture consistency
+
+In `profile` mode, device discovery and capture use the same profile-backed roster. Camera availability and microphone labels stay aligned with that roster. `real` mode keeps host discovery and capture behavior.
+
 ---
 
 <a id="configuration"></a>

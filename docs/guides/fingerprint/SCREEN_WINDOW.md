@@ -101,7 +101,9 @@ The separate GUI scaling control does not select a DPR policy:
 
 The profile's target scrollbar metrics determine whether the profile uses overlay or classic scrollbars. A zero width selects overlay scrollbars; a positive width selects classic scrollbars. This keeps CSS layout and element measurements aligned when a profile runs on a host with a different scrollbar style.
 
-When the screen comes from the profile or from an explicit `--bot-screen` value, a headed window cannot grow beyond that screen. The limit applies to default and requested sizes, maximization, and programmatic resizing. A `real` screen policy keeps the host display limit, and pinned windows keep their configured geometry.
+When the screen comes from the profile or from an explicit `--bot-screen` value, headed windows stay within the profile's available screen area, including default, maximized, and resized windows. A `real` screen policy keeps the host display limit, and pinned windows keep their configured geometry.
+
+Mouse, pointer, and touch screen coordinates follow the simulated window origin instead of the host window position.
 
 Orientation changes update the window and screen geometry together. A mobile profile with an explicit orientation keeps the corresponding orientation type and angle after a document reload.
 

@@ -100,7 +100,7 @@ console.log({
 
 - **Touch events enabled.** Touch event support and touch point count reflect the profile value.
 - **Pointer type.** The primary input reports as touch.
-- **Motion and orientation events.** These events are available, consistent with a mobile device.
+- **Motion and orientation events.** These events follow the mobile profile when the host has no corresponding sensor.
 - **Force touch.** Configurable via `--bot-mobile-force-touch` or the profile's `mobileForceTouch` setting.
 
 ### Screen and Viewport

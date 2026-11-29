@@ -18,6 +18,8 @@ Digital Rights Management (DRM) capabilities vary by platform. The Encrypted Med
 
 DRM behavior is controlled through the profile. The profile defines supported key systems, robustness levels, session types, and codec support in DRM contexts.
 
+Protected-media license negotiation follows the active profile's target platform. `real` mode stays on the host DRM path.
+
 For Widevine CDM setup, playback configuration, and platform-specific details, see the [Widevine DRM Setup Guide](../platform/WIDEVINE_DRM_SETUP.md).
 
 ---

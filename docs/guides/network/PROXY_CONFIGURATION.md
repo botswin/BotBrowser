@@ -240,6 +240,8 @@ function BotBrowserFindProxyForRequest(url, host, method, headersB64, bodyB64, b
 
 Standard and request-aware PAC routes can include proxy credentials. Approved request callbacks loaded from `file:` or `data:` PAC sources can also return `RESPONSE <raw_http_response_b64>` or `RESPONSE_FILE <path>` for controlled synthetic responses. Keep PAC sources explicit and controlled. Use PAC auto-detect/WPAD only for standard routing. See [PAC-Like Request Callback](PAC_REQUEST_POLICY.md).
 
+For profiles with PAC handling enabled, PAC routing can apply to the whole browser. A context PAC remains authoritative; otherwise, launch-level PAC applies.
+
 ---
 
 <a id="troubleshooting"></a>

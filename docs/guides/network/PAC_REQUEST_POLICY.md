@@ -55,6 +55,10 @@ function FindProxyForURL(url, host) {
 
 Use standard PAC routing when you only need proxy selection by URL or hostname.
 
+### PAC routing across BrowserContexts
+
+When the approved profile enables PAC request handling, PAC can route the whole browser session. A context PAC remains authoritative; otherwise, launch-level PAC applies. PAC auto-detect and WPAD remain limited to standard routing.
+
 ---
 
 <a id="botbrowser-request-callback"></a>

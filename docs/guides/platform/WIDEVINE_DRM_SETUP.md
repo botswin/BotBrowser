@@ -56,6 +56,8 @@ The Widevine CDM handles:
 
 A Windows profile applies Windows DRM policy, and an Android profile applies Android DRM policy.
 
+Cross-host profiles follow the target platform's protected-media session behavior. The host DRM path remains unchanged in `real` mode.
+
 ### Platform Consistency
 
 | Platform | DRM Behavior |

@@ -59,6 +59,10 @@ When a proxy cannot carry datagrams, the default mode keeps unproxied traffic fr
 
 WebRTC offers use the profile's codec table, but normal browser negotiation still builds the SDP. Host candidates keep type `host`. A proxied server-reflexive candidate uses the owning context's proxy address. SOCKS5 UDP associate failures and successful relays each complete once, so the renderer receives either the requested relay address or the controlled fallback state without a duplicate resolution path.
 
+### Decoding capability consistency
+
+WebRTC offer construction, codec capability reporting, and decoding checks use the same profile-backed policy. `real` mode keeps the host path.
+
 <a id="why-no-loopback-candidates-appear"></a>
 #### Why no loopback (127.0.0.1 / ::1) candidates appear
 
