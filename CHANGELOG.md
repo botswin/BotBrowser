@@ -5,7 +5,7 @@
 ## [2026-11-30]
 ### Major
 - **Chromium Core -> 158.0.8127.88**: Updated the BotBrowser 158 release line with the latest validated Chromium build. Existing profile-major workflows and per-context automation remain compatible.
-- **Chromium Core -> 159.0.8154.33**: Refreshed the existing 159 early-stable build on the 2026-11-30 release train. Existing Chromium 159 profiles remain compatible.
+- **Chromium Core -> 159.0.8154.13**: Refreshed the existing 159 early-stable build on the 2026-11-30 release train. Existing Chromium 159 profiles remain compatible.
 
 ### Improvements
 - **PAC Routing Consistency**: PAC policy now applies across the whole browser session. A context PAC remains authoritative, while launch-level PAC provides a consistent fallback for contexts that do not define one.
@@ -23,7 +23,7 @@
 
 ## [2026-11-25]
 ### Major
-- **Chromium Core -> 159.0.8154.33**: BotBrowser 159 is now available on the stable release line.
+- **Chromium Core -> 159.0.8154.13**: BotBrowser 159 is now available on the stable release line.
 
 ### Improvements
 - **WebRTC SDP Consistency**: Improved SDP consistency when a profile-backed default candidate is omitted before its public address is available. The transport port and RTCP address now remain valid, while relay candidates and `webrtc=real` keep their stock values.
