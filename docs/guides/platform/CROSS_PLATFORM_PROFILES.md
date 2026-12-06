@@ -109,4 +109,7 @@ Move workloads between cloud hosts without regenerating identity profiles.
 
 ---
 
-**Related BotBrowser blog:** [Cross Platform Browser Profiles](https://botbrowser.io/en/blog/cross-platform-browser-profiles/)
+**Related BotBrowser blogs:**
+
+- [Cross Platform Browser Profiles](https://botbrowser.io/en/blog/cross-platform-browser-profiles/)
+- [How to Evaluate Cross-Platform Browser Consistency Before Deployment](https://botbrowser.io/en/blog/evaluating-cross-platform-browser-consistency/)

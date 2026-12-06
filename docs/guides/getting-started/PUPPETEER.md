@@ -133,4 +133,9 @@ await cdp.send("BotBrowser.setCustomHeaders", {
 
 ---
 
-**Related BotBrowser blog:** [Puppeteer + BotBrowser: Launch and Profile Pitfalls](https://botbrowser.io/en/blog/getting-started-puppeteer/)
+**Related BotBrowser blogs:**
+
+- [Puppeteer + BotBrowser: Launch and Profile Pitfalls](https://botbrowser.io/en/blog/getting-started-puppeteer/)
+- [Puppeteer Proxy: Auth, SOCKS5 and Browser Signals](https://botbrowser.io/en/blog/puppeteer-proxy-authentication-and-socks5/)
+- [Puppeteer Proxy Setup: Which Input Actually Routes Traffic](https://botbrowser.io/en/blog/puppeteer-proxy-setup-what-changes/)
+- [Puppeteer BrowserContext, Page Ownership, and Cleanup](https://botbrowser.io/en/blog/puppeteer-browsercontext-pages-and-cleanup/)

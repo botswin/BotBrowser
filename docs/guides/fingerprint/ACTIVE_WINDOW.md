@@ -140,4 +140,7 @@ chromium-browser \
 
 ---
 
-**Related BotBrowser blog:** [What Is Browser Fingerprinting](https://botbrowser.io/en/blog/what-is-browser-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [What Is Browser Fingerprinting](https://botbrowser.io/en/blog/what-is-browser-fingerprinting/)
+- [Active Window Emulation and Page Visibility State](https://botbrowser.io/en/blog/active-window-emulation-and-visibility-state/)

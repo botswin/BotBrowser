@@ -2,6 +2,34 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-06]
+### Major
+- **Chromium Core -> 158.0.8127.108**: Updated the BotBrowser 158 release line with the latest validated Chromium 158 build.
+- **Chromium Core -> 159.0.8154.58**: Updated the BotBrowser 159 release line with the corresponding Chromium 159 build.
+
+### New
+- **Media Query Policy (`--bot-media-queries`)**: Added `profile` and `real` modes for profile-backed user-interface media preferences. Automation media overrides and per-context profiles remain supported. See [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md).
+
+### Improvements
+- **Cross-Host Windows Typography**: Windows profiles running on non-Windows hosts now use DirectWrite-style text rasterization and ClearType subpixel rendering, improving common system-font and color emoji output. See [Canvas Text Rendering Consistency](docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md).
+- **Cross-Platform Font Fidelity**: Updated the macOS font set and improved system-interface text, regional fallback, Android line metrics, and color emoji consistency across supported profile families. `--bot-fonts=real` now preserves the user's configured default fonts and minimum font size.
+- **Speech Synthesis Continuity**: Improved profile-backed speech playback and event delivery when the requested host voice engine or audio output is unavailable.
+- **Web Audio Timing Consistency**: Improved profile-backed audio latency and device-rate handling while preserving the host path in `real` mode.
+- **GPU Capability Fidelity**: Profile-declared NVIDIA graphics now keep WebGL and WebGPU identity, limits, features, and multisample behavior aligned with the target device, including on Windows hosts without dedicated graphics hardware.
+- **Window Geometry Consistency**: Improved headed and maximized window sizing so profile-backed windows stay within the reported available display area.
+- **SOCKS5 UDP Reliability**: Improved QUIC and peer-to-peer transport over SOCKS5; proxies that cannot sustain UDP fall back to the normal TCP path without page-visible errors.
+- **MediaRecorder Profile Coverage**: macOS and Android profiles now report more complete MP4 video and audio codec combinations, including HEVC support when the source device provides it.
+- **Android Motion and Orientation Consistency**: Android profiles now report realistic motion and orientation sensor readings consistent with a stationary device. Desktop and iOS profiles are unchanged.
+- **Feature Policy Accuracy**: `document.featurePolicy` now reflects each page's actual Permissions-Policy headers and iframe delegation, and the Android WebView brand no longer exposes APIs that WebView does not ship.
+- **Browser Surface Consistency**: Aligned timing, prototype ordering, and worker surface behavior across the supported browser families.
+
+### Fixes
+- **Cookie Import**: Fixed `--bot-cookies="@/path/to/cookies.json"` file loading and cookie values or paths containing non-ASCII characters.
+
+### Compatibility Notes
+- Profiles must match the BotBrowser Chrome major. Patch and minor versions can differ.
+- Font, audio, media-query, proxy, graphics, and window settings should be configured before the first page in a BrowserContext.
+
 ## [2026-11-30]
 ### Major
 - **Chromium Core -> 158.0.8127.88**: Updated the BotBrowser 158 release line with the latest validated Chromium build. Existing profile-major workflows and per-context automation remain compatible.

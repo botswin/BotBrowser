@@ -275,4 +275,8 @@ See [UDP over SOCKS5](UDP_OVER_SOCKS5.md) for the full per-context UDP policy.
 
 ---
 
-**Related BotBrowser blog:** [Per-context proxy: route ownership for separate browser work](https://botbrowser.io/en/blog/per-context-proxy/)
+**Related BotBrowser blogs:**
+
+- [Per-context proxy: route ownership for separate browser work](https://botbrowser.io/en/blog/per-context-proxy/)
+- [Proxy Launcher in BotBrowser: Profiles, Proxies, and Setup](https://botbrowser.io/en/blog/botbrowser-launcher-guide/)
+- [Scaling Browser Contexts with Per-Context Profiles](https://botbrowser.io/en/blog/scaling-browser-contexts/)

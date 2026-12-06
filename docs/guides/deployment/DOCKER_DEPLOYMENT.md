@@ -291,4 +291,8 @@ docker run -d --shm-size=2g botbrowser:latest ...
 
 ---
 
-**Related BotBrowser blog:** [Docker Deployment Guide](https://botbrowser.io/en/blog/docker-deployment-guide/)
+**Related BotBrowser blogs:**
+
+- [Docker Deployment Guide](https://botbrowser.io/en/blog/docker-deployment-guide/)
+- [Headless Chrome in Docker: What Changes](https://botbrowser.io/en/blog/headless-chrome-in-docker-what-changes/)
+- [Browser Container Resource Limits: A Practical Planning Method](https://botbrowser.io/en/blog/browser-container-resource-limits-and-planning/)

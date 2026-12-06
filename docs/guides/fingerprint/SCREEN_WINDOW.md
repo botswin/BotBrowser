@@ -103,6 +103,8 @@ The profile's target scrollbar metrics determine whether the profile uses overla
 
 When the screen comes from the profile or from an explicit `--bot-screen` value, headed windows stay within the profile's available screen area, including default, maximized, and resized windows. A `real` screen policy keeps the host display limit, and pinned windows keep their configured geometry.
 
+Headed and maximized windows stay within the reported available display area for both same-host and cross-host profiles. A cross-host native window can remain smaller than the profile screen because host browser chrome is not part of the profile window frame.
+
 Mouse, pointer, and touch screen coordinates follow the simulated window origin instead of the host window position.
 
 Orientation changes update the window and screen geometry together. A mobile profile with an explicit orientation keeps the corresponding orientation type and angle after a document reload.

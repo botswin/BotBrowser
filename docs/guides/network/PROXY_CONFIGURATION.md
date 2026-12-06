@@ -285,4 +285,9 @@ For profiles with PAC handling enabled, PAC routing can apply to the whole brows
 
 ---
 
-**Related BotBrowser blog:** [Browser proxy configuration for SOCKS5 and HTTP](https://botbrowser.io/en/blog/proxy-configuration/)
+**Related BotBrowser blogs:**
+
+- [Browser proxy configuration for SOCKS5 and HTTP](https://botbrowser.io/en/blog/proxy-configuration/)
+- [Verify Proxy Egress IP in BotBrowser Launcher](https://botbrowser.io/en/blog/botbrowser-launcher-proxy-egress-verification/)
+- [HTTP Proxy Semantics and Browser Requests](https://botbrowser.io/en/blog/http-proxy-semantics-and-browser-requests/)
+- [Proxy Configuration Overview: A Browser Network Decision Map](https://botbrowser.io/en/blog/proxy-configuration-overview/)

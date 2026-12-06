@@ -160,4 +160,8 @@ BotBrowser applies the active profile at the browser engine level for supported 
 
 ---
 
-**Related BotBrowser blog:** [Navigator Properties Fingerprinting](https://botbrowser.io/en/blog/navigator-properties-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Navigator Properties Fingerprinting](https://botbrowser.io/en/blog/navigator-properties-fingerprinting/)
+- [Device Memory API and Web Performance: Use Memory Hints Safely](https://botbrowser.io/en/blog/device-memory-api-and-web-performance/)
+- [navigator.cpuPerformance: Tiers and Privacy](https://botbrowser.io/en/blog/navigator-cpuperformance-tiers-privacy-and-browser-support/)

@@ -177,4 +177,7 @@ const browser = await chromium.launch({
 
 ---
 
-**Related BotBrowser blog:** [Cross Platform Browser Profiles](https://botbrowser.io/en/blog/cross-platform-browser-profiles/)
+**Related BotBrowser blogs:**
+
+- [Cross Platform Browser Profiles](https://botbrowser.io/en/blog/cross-platform-browser-profiles/)
+- [CreepJS Android WebView Detection: Signal Limits](https://botbrowser.io/en/blog/creepjs-android-webview-signal-boundaries/)

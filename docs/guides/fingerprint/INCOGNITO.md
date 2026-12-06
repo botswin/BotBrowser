@@ -130,4 +130,7 @@ To verify that the profile-backed policy remains active in both modes:
 
 ---
 
-**Related BotBrowser blog:** [Why Incognito Mode Does Not Protect Against Fingerprinting](https://botbrowser.io/en/blog/incognito-detection/)
+**Related BotBrowser blogs:**
+
+- [Why Incognito Mode Does Not Protect Against Fingerprinting](https://botbrowser.io/en/blog/incognito-detection/)
+- [What Private Browsing Does and Does Not Do](https://botbrowser.io/en/blog/private-browsing-what-it-does-and-does-not-do/)

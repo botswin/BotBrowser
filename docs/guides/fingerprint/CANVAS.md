@@ -59,7 +59,7 @@ The noise seed affects Canvas 2D, WebGL, WebGPU, text metrics, and other surface
 
 ### Cross-Platform Consistency
 
-When a profile is loaded, BotBrowser uses its built-in font libraries and rendering engine to align Canvas output across supported hosts. Text glyph rasterization can retain platform-specific pixel differences, so compare the exact profile and host combination when pixel equality is required. See [Font Fingerprinting](FONT.md).
+When a Windows profile runs on a non-Windows host, Canvas 2D text now uses target-Windows glyph rasterization and subpixel text rendering instead of the host platform's text output. Common system fonts and color emoji follow the target profile more closely. Same-host sessions and `--bot-fonts=real` keep their host rendering path. See [Canvas Text Rendering Consistency](CANVAS_TEXT_RENDERING.md) for scope, verification, and remaining differences.
 
 <a id="canvas-color-spaces"></a>
 
@@ -144,6 +144,7 @@ Compare two launches of the same profile rather than one page against itself. Wi
 ## Next Steps
 
 - [WebGL Fingerprinting](WEBGL.md). GPU-level rendering as a fingerprint surface.
+- [Canvas Text Rendering Consistency](CANVAS_TEXT_RENDERING.md). Target-platform text placement and rasterization across hosts.
 - [Font Fingerprinting](FONT.md). How font differences contribute to Canvas fingerprinting.
 - [Browser Fingerprinting Explained](BROWSER_OVERVIEW.md). The full picture of fingerprint-based tracking.
 - [CLI Flags Reference](../../../CLI_FLAGS.md). All noise and configuration flags.
@@ -158,4 +159,8 @@ Compare two launches of the same profile rather than one page against itself. Wi
 
 ---
 
-**Related BotBrowser blog:** [Canvas fingerprinting: how it works and what helps](https://botbrowser.io/en/blog/canvas-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Canvas fingerprinting: how it works and what helps](https://botbrowser.io/en/blog/canvas-fingerprinting/)
+- [BrowserLeaks Canvas Report: Signals and Limits](https://botbrowser.io/en/blog/browserleaks-canvas-report-signals-and-limits/)
+- [Canvas Fingerprint Test: Empty Exports and Errors](https://botbrowser.io/en/blog/canvas-data-url-empty-size-and-origin-boundaries/)

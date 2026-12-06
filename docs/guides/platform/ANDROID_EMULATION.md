@@ -261,4 +261,7 @@ Trusted user focus on an editable field reduces `visualViewport.height` while ke
 
 ---
 
-**Related BotBrowser blog:** [Android Browser Profile Testing on Desktop and Server](https://botbrowser.io/en/blog/android-emulation/)
+**Related BotBrowser blogs:**
+
+- [Android Browser Profile Testing on Desktop and Server](https://botbrowser.io/en/blog/android-emulation/)
+- [Mobile Browser Consistency on Android, iOS, and Desktop](https://botbrowser.io/en/blog/mobile-browser-fingerprint-consistency/)

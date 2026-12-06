@@ -115,6 +115,7 @@ Each entry shows availability and the primary guide. The guide documents startup
 - [`--bot-mobile-keyboard`](#flag-bot-mobile-keyboard) (Profile-dependent): [Device Emulation](docs/guides/platform/DEVICE_EMULATION.md#mobile-keyboard-visual-viewport)
 - [`--bot-orientation`](#flag-bot-orientation) (Core): [Device Emulation](docs/guides/platform/DEVICE_EMULATION.md)
 - [`--bot-color-scheme`](#flag-bot-color-scheme) (Core): [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md)
+- [`--bot-media-queries`](#flag-bot-media-queries) (Core): [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md)
 - [`--bot-disable-device-scale-factor`](#flag-bot-disable-device-scale-factor) (Core): [Screen and Window](docs/guides/fingerprint/SCREEN_WINDOW.md)
 - [`--bot-mobile-force-touch`](#flag-bot-mobile-force-touch) (Core): [Device Emulation](docs/guides/platform/DEVICE_EMULATION.md)
 
@@ -764,6 +765,8 @@ BotBrowser auto-generates matching `navigator.userAgentData` (brands, fullVersio
 <a id="flag-bot-config-color-scheme"></a>
 <a id="flag-bot-color-scheme"></a>
 - `--bot-color-scheme=profile`: Color scheme: profile (use the profile's declared scheme, default), real (pass the host setting through), light, dark. Guide: [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md).
+<a id="flag-bot-media-queries"></a>
+- `--bot-media-queries=profile`: User-interface media preferences: profile (profile-backed, default), real (host preferences). Do not use `--bot-config-media-queries`; this option has no legacy alias. Automation media overrides remain available in both modes. Guide: [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md).
 <a id="flag-bot-config-disable-device-scale-factor"></a>
 <a id="flag-bot-disable-device-scale-factor"></a>
 - `--bot-disable-device-scale-factor`: Disable device scale factor: true, false. Guide: [Screen and Window](docs/guides/fingerprint/SCREEN_WINDOW.md).

@@ -417,7 +417,7 @@ For enterprise users running concurrent fingerprint profiles, Per-Context Finger
 - [Guides](https://botbrowser.io/docs/) - Comprehensive guides for all BotBrowser features
 - [Main README](README.md) - Project overview and quick start
 - [Per-Context Fingerprint](PER_CONTEXT_FINGERPRINT.md) - Architecture and API details
-- [Validation Results](VALIDATION.md) - Research data across 31+ tracking scenarios
+- [Validation Results](VALIDATION.md) - Research data across 60+ tracking scenarios
 - [Advanced Features](ADVANCED_FEATURES.md) - Comprehensive technical capabilities
 - [CLI Flags Reference](CLI_FLAGS.md) - Complete command-line options
 

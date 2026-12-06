@@ -156,4 +156,7 @@ To verify the selected path, inspect the browser's network diagnostics or the pr
 
 ---
 
-**Related BotBrowser blog:** [DNS Leak Prevention: Resolver Paths, Proxies, and Leak Tests](https://botbrowser.io/en/blog/dns-leak-prevention/)
+**Related BotBrowser blogs:**
+
+- [DNS Leak Prevention: Resolver Paths, Proxies, and Leak Tests](https://botbrowser.io/en/blog/dns-leak-prevention/)
+- [Proxy, DNS, and WebRTC Consistency for a Coherent Browser Identity](https://botbrowser.io/en/blog/proxy-consistency-dns-webrtc/)

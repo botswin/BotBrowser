@@ -54,6 +54,8 @@ Mac ARM profiles preserve the target architecture's audio math and resampling be
 
 In `profile` mode the buffer the profile declares is served per the page's latency preference, so requests that ask for a different latency profile get correspondingly different buffer sizes rather than one fixed value. If the page requests an explicit duration, that request outranks the profile value.
 
+Profile-backed audio also follows the declared device rate and output latency across hosts. `--bot-audio=real` keeps the host output delay and upstream buffer accounting.
+
 ### Enabling/Disabling Audio Noise
 
 AudioContext noise is enabled by default. To control it explicitly:
@@ -136,4 +138,7 @@ To verify protection is active:
 
 ---
 
-**Related BotBrowser blog:** [Audio Fingerprinting Explained: How AudioContext Tracks You](https://botbrowser.io/en/blog/audio-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Audio Fingerprinting Explained: How AudioContext Tracks You](https://botbrowser.io/en/blog/audio-fingerprinting/)
+- [CreepJS Audio Reports: Rendering and Missing Values](https://botbrowser.io/en/blog/creepjs-audio-report-rendering-and-missing-values/)

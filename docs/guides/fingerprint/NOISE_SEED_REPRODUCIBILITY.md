@@ -170,4 +170,8 @@ To verify noise seed reproducibility:
 
 ---
 
-**Related BotBrowser blog:** [Noise Seed Reproducibility for Repeatable Fingerprint Runs](https://botbrowser.io/en/blog/noise-seed-reproducibility/)
+**Related BotBrowser blogs:**
+
+- [Noise Seed Reproducibility for Repeatable Fingerprint Runs](https://botbrowser.io/en/blog/noise-seed-reproducibility/)
+- [Deterministic Mode: Reproducible Browser Fingerprints](https://botbrowser.io/en/blog/deterministic-mode/)
+- [CreepJS Canvas Seed Cycle: How Many Rounds Stay Distinct](https://botbrowser.io/en/blog/creepjs-canvas-seed-cycle/)

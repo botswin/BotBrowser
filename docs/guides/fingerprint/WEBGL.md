@@ -91,6 +91,8 @@ WebGL and WebGL2 capability checks also follow the active profile across support
 
 WebGL2 multisample support also follows the profile. Per-format sample counts, `MAX_SAMPLES`, renderbuffer allocation, and context-loss recovery use the same default or high-performance capability tier. If a profile does not record a format's sample counts, that format keeps the host behavior.
 
+For NVIDIA profiles, renderer identity, limits, supported extensions, and multisample capability remain tied to the target device on software-rendered hosts. Antialiased WebGL on Windows hosts without dedicated graphics hardware also follows NVIDIA edge rounding. Recorded rendered-image baselines for this combination can differ after the upgrade.
+
 ---
 
 <a id="how-botbrowser-protects"></a>
@@ -145,4 +147,9 @@ To verify protection is active:
 
 ---
 
-**Related BotBrowser blog:** [WebGL fingerprinting and `WEBGL_debug_renderer_info`](https://botbrowser.io/en/blog/webgl-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [WebGL fingerprinting and `WEBGL_debug_renderer_info`](https://botbrowser.io/en/blog/webgl-fingerprinting/)
+- [BrowserLeaks WebGL Report: Collection and Missing States](https://botbrowser.io/en/blog/browserleaks-webgl-report-collection-and-missing-states/)
+- [CreepJS WebGL Report: Contexts and Capability Signals](https://botbrowser.io/en/blog/creepjs-webgl-report-context-and-capability-signals/)
+- [WebGL Renderer Missing: Privacy or Context State?](https://botbrowser.io/en/blog/webgl-renderer-privacy-missing-values-and-context-state/)

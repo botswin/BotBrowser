@@ -326,4 +326,7 @@ For the full list of CDP commands you can send via `chrome.debugger.sendCommand(
 
 ---
 
-**Related BotBrowser blog:** [Browser Automation Signals and Consistency in Playwright](https://botbrowser.io/en/blog/automation-detection-prevention/)
+**Related BotBrowser blogs:**
+
+- [Browser Automation Signals and Consistency in Playwright](https://botbrowser.io/en/blog/automation-detection-prevention/)
+- [Lightweight Browser Automation with Chrome DevTools Protocol](https://botbrowser.io/en/blog/bot-script-automation/)

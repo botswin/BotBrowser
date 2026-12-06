@@ -302,4 +302,8 @@ Pick the release that gives you the newer Mesa, install the same `libnss3`/`libg
 
 ---
 
-**Related BotBrowser blog:** [Browser Automation Performance: Optimization Guide for Scale](https://botbrowser.io/en/blog/performance-optimization/)
+**Related BotBrowser blogs:**
+
+- [Browser Automation Performance: Optimization Guide for Scale](https://botbrowser.io/en/blog/performance-optimization/)
+- [BrowserContext Capacity Planning for Memory and Long-Running Sessions](https://botbrowser.io/en/blog/browser-context-capacity-planning/)
+- [Standard or Trimmed Build on Linux x64](https://botbrowser.io/en/blog/trimmed-edition-linux-x64-performance/)

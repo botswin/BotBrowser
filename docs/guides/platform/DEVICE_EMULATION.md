@@ -283,4 +283,7 @@ To verify device emulation is working correctly:
 
 ---
 
-**Related BotBrowser blog:** [Device Profile Testing for Mobile, Tablet, and Desktop](https://botbrowser.io/en/blog/device-emulation/)
+**Related BotBrowser blogs:**
+
+- [Device Profile Testing for Mobile, Tablet, and Desktop](https://botbrowser.io/en/blog/device-emulation/)
+- [Playwright Mobile Emulation: What It Changes](https://botbrowser.io/en/blog/playwright-mobile-emulation-what-it-changes/)

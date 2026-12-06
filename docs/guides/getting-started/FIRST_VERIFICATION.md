@@ -234,4 +234,7 @@ console.log("Verification complete. Review the screenshots.");
 
 ---
 
-**Related BotBrowser blog:** [Browser Interaction Validation After Browser and Profile Changes](https://botbrowser.io/en/blog/browser-interaction-validation/)
+**Related BotBrowser blogs:**
+
+- [Browser Interaction Validation After Browser and Profile Changes](https://botbrowser.io/en/blog/browser-interaction-validation/)
+- [How to Verify a Browser Fingerprint: A Privacy-Aware Testing Guide](https://botbrowser.io/en/blog/verify-browser-fingerprint/)

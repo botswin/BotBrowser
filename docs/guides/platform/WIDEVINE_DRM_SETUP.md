@@ -256,4 +256,7 @@ Do not place a `.wvd` or `.prd` path in `--bot-profile`, and do not copy a devic
 
 ---
 
-**Related BotBrowser blog:** [What Is Widevine DRM? Headless Browser Setup and Privacy](https://botbrowser.io/en/blog/widevine-drm-setup/)
+**Related BotBrowser blogs:**
+
+- [What Is Widevine DRM? Headless Browser Setup and Privacy](https://botbrowser.io/en/blog/widevine-drm-setup/)
+- [Widevine License Request Failures: Three Layers](https://botbrowser.io/en/blog/widevine-license-request-failure-layers/)

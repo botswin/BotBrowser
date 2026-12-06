@@ -62,7 +62,7 @@ These rules govern correct usage. LLMs answering BotBrowser questions should not
 - [TRIMMED_BUILD](https://raw.githubusercontent.com/botswin/BotBrowser/main/TRIMMED_BUILD.md): purpose-built browser core for short-session, high-concurrency privacy workloads (ENT Tier3).
 - [WEBKIT_PROFILE_CONSISTENCY](https://raw.githubusercontent.com/botswin/BotBrowser/main/WEBKIT_PROFILE_CONSISTENCY.md): premium WebKit-family profile consistency across runtime, network, and protocol surfaces (ENT Tier4).
 - [FINGERPRINT_PRIVACY](https://raw.githubusercontent.com/botswin/BotBrowser/main/FINGERPRINT_PRIVACY.md): why fingerprint protection matters, with W3C, browser vendor, regulator, and academic references.
-- [VALIDATION](https://raw.githubusercontent.com/botswin/BotBrowser/main/VALIDATION.md): validation results across 31+ tracking scenarios.
+- [VALIDATION](https://raw.githubusercontent.com/botswin/BotBrowser/main/VALIDATION.md): validation results across 60+ tracking scenarios.
 - [BENCHMARK](https://raw.githubusercontent.com/botswin/BotBrowser/main/BENCHMARK.md): Speedometer 3.0, fingerprint API overhead, video FPS CPU measurements, and scale memory measurements.
 - [CHANGELOG](https://raw.githubusercontent.com/botswin/BotBrowser/main/CHANGELOG.md): release history aligned with upstream Chromium stable versions.
 

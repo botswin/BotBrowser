@@ -172,6 +172,10 @@ await client.send("BotBrowser.setBrowserContextFlags", {
 });
 ```
 
+### First-page frame readiness on Linux
+
+With GPU emulation enabled on Linux, rendering can settle shortly after the first navigation completes. Wait for the page to finish painting, for example two animation frames or a stable target-element position, before clicking inside a cross-origin frame.
+
 ### Combining all protections
 
 For maximum consistency with Playwright:
@@ -234,4 +238,9 @@ await page.goto("https://example.com");
 
 ---
 
-**Related BotBrowser blog:** [Browser Interaction Validation](https://botbrowser.io/en/blog/browser-interaction-validation/)
+**Related BotBrowser blogs:**
+
+- [Browser Interaction Validation](https://botbrowser.io/en/blog/browser-interaction-validation/)
+- [Headless and Headed Browser Profile Consistency](https://botbrowser.io/en/blog/headless-headed-profile-consistency/)
+- [Browser Patch Plugins: What They Change and Cannot Reach](https://botbrowser.io/en/blog/puppeteer-playwright-stealth-patch-gap/)
+- [Rebrowser Patches: What Changes After a Proxy Works?](https://botbrowser.io/en/blog/rebrowser-patches-vs-engine-level-browser-layer/)

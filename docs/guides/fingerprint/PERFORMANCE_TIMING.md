@@ -65,4 +65,7 @@ These flags address different timing surfaces and can be used together when the 
 
 ---
 
-**Related BotBrowser blog:** [Performance Timing Fingerprinting](https://botbrowser.io/en/blog/performance-timing-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Performance Timing Fingerprinting](https://botbrowser.io/en/blog/performance-timing-fingerprinting/)
+- [--bot-performance-timing: Browser Timing Signals and Fingerprinting](https://botbrowser.io/en/blog/performance-timing-flag-for-browser-fingerprinting/)

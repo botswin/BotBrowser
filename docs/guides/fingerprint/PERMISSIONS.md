@@ -86,4 +86,7 @@ Profile-backed keyboard behavior follows the same rule. It is available only whe
 
 ---
 
-**Related BotBrowser blog:** [Browser Permission Fingerprinting: Privacy and Consistency](https://botbrowser.io/en/blog/browser-permission-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Browser Permission Fingerprinting: Privacy and Consistency](https://botbrowser.io/en/blog/browser-permission-fingerprinting/)
+- [Browser Geolocation Permissions and Location Accuracy](https://botbrowser.io/en/blog/geolocation-permission-and-location-accuracy/)

@@ -121,4 +121,7 @@ To verify storage and memory protection is active:
 
 ---
 
-**Related BotBrowser blog:** [Memory and Storage Signals in Browser Profiles](https://botbrowser.io/en/blog/storage-quota-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Memory and Storage Signals in Browser Profiles](https://botbrowser.io/en/blog/storage-quota-fingerprinting/)
+- [IndexedDB Lifecycle: Versions, Quota, and Data Cleanup](https://botbrowser.io/en/blog/indexeddb-lifecycle-and-application-data/)

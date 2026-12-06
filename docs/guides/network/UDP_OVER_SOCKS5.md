@@ -42,6 +42,8 @@ If your deployment should avoid QUIC/HTTP/3, add the standard `--disable-quic` f
 
 HTTP/3 over SOCKS5 supports first-navigation readiness and relay compatibility without an additional flag.
 
+UDP capability is checked automatically. Proxies that cannot sustain UDP use the normal SOCKS5 TCP path without surfacing cancellation or abort errors in the page.
+
 ---
 
 <a id="how-it-works"></a>
@@ -191,4 +193,7 @@ const page = await ctx.newPage();
 
 ---
 
-**Related BotBrowser blog:** [UDP over SOCKS5: Private QUIC and WebRTC Routing](https://botbrowser.io/en/blog/udp-over-socks5/)
+**Related BotBrowser blogs:**
+
+- [UDP over SOCKS5: Private QUIC and WebRTC Routing](https://botbrowser.io/en/blog/udp-over-socks5/)
+- [MASQUE and CONNECT-UDP for Web Operators](https://botbrowser.io/en/blog/masque-connect-udp-concepts-for-web-operators/)

@@ -60,6 +60,7 @@ Configuration, deployment, and verification guides. Each guide includes prerequi
 |-------|-------------|
 | [Browser Fingerprinting Explained](fingerprint/BROWSER_OVERVIEW.md) | Learn core fingerprinting techniques and how BotBrowser keeps browser signals consistent. |
 | [Canvas Fingerprinting](fingerprint/CANVAS.md) | Control Canvas readback behavior and noise for consistent, privacy-protective output. |
+| [Canvas Text Rendering Consistency](fingerprint/CANVAS_TEXT_RENDERING.md) | Keep Canvas text rasterization and placement aligned with the active profile across hosts. |
 | [WebGL Fingerprinting](fingerprint/WEBGL.md) | Manage GPU-exposed WebGL parameters and rendering output consistency. |
 | [Font Fingerprinting](fingerprint/FONT.md) | Control font availability and text metrics for cross-platform consistency. |
 | [CSS Signal Consistency](fingerprint/CSS_SIGNAL_CONSISTENCY.md) | Reduce CSS media-query and feature-detection fingerprint leakage. |

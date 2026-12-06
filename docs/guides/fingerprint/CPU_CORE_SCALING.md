@@ -150,4 +150,7 @@ Each browser instance is constrained independently based on its profile. A 4-cor
 
 ---
 
-**Related BotBrowser blog:** [How navigator.hardwareConcurrency Exposes Your Real CPU Core Count](https://botbrowser.io/en/blog/cpu-core-scaling/)
+**Related BotBrowser blogs:**
+
+- [How navigator.hardwareConcurrency Exposes Your Real CPU Core Count](https://botbrowser.io/en/blog/cpu-core-scaling/)
+- [navigator.hardwareConcurrency: Size Worker Pools From Measurement](https://botbrowser.io/en/blog/hardware-concurrency-and-worker-planning/)

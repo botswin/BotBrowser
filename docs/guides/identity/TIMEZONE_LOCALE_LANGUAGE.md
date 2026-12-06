@@ -241,4 +241,9 @@ await page.goto("https://example.com");
 
 ---
 
-**Related BotBrowser blog:** [Timezone, Locale, and Language in Browser APIs](https://botbrowser.io/en/blog/timezone-locale-language/)
+**Related BotBrowser blogs:**
+
+- [Timezone, Locale, and Language in Browser APIs](https://botbrowser.io/en/blog/timezone-locale-language/)
+- [ICU Timezone Aliases and the TZ You Actually Report](https://botbrowser.io/en/blog/icu-timezone-aliases-and-process-env-identity/)
+- [CreepJS Timezone Report: Offsets and Location](https://botbrowser.io/en/blog/creepjs-timezone-report-offset-and-location-boundaries/)
+- [Intl API Locale Data and Portable Browser Formatting](https://botbrowser.io/en/blog/intl-api-locale-data-and-portable-formatting/)

@@ -296,4 +296,8 @@ args.push(`--bot-cookies='${JSON.stringify(cookies)}'`);
 
 ---
 
-**Related BotBrowser blog:** [Browser Cookie Management for Multi-Identity Workflows](https://botbrowser.io/en/blog/cookie-management/)
+**Related BotBrowser blogs:**
+
+- [Browser Cookie Management for Multi-Identity Workflows](https://botbrowser.io/en/blog/cookie-management/)
+- [Partitioned Cookies: What It Means in Cookies](https://botbrowser.io/en/blog/browser-cookie-partitioning-and-chips/)
+- [Scraping Cookies: Keep State Across Browser Runs](https://botbrowser.io/en/blog/session-and-cookie-continuity-across-scraping-runs/)

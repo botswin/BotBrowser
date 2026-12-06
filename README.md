@@ -3,7 +3,13 @@
 <h4 align="center">Advanced Privacy Browser Core with Profile-Driven Fingerprint Protection</h4>
 
 <p align="center">
-  Profile-backed privacy policy across supported hosts • Cross-platform profiles and WebView control • Fingerprint protection validated across 31+ tracking scenarios
+  For privacy researchers, security and compliance teams, and infrastructure builders.<br>
+  Profile-backed privacy policy across supported hosts • Cross-platform profiles and WebView control • Validated across 60+ tracking scenarios
+</p>
+
+<p align="center">
+  <a href="https://botbrowser.io/enterprise/"><b>Request an enterprise evaluation</b></a> &nbsp;|&nbsp;
+  <a href="https://botbrowser.io/pricing/">See pricing</a>
 </p>
 
 <p align="center">
@@ -40,22 +46,25 @@
 </p>
 
 ---
+
 ## What Is BotBrowser?
 
-BotBrowser is a privacy-first browser core designed to protect users from browser fingerprinting, a technique recognized as a privacy threat by W3C, major browser vendors, privacy regulators, and academic research ([see references](FINGERPRINT_PRIVACY.md)). It applies the selected profile's browser and hardware identity to supported fingerprint surfaces, reducing host-derived differences while preserving normal browser APIs. Use the same profile and launch configuration to compare the protected posture across supported hosts.
+BotBrowser is a privacy-first browser core designed to protect users from browser fingerprinting, a technique recognized as a privacy threat by W3C, major browser vendors, privacy regulators, and academic research ([see references](FINGERPRINT_PRIVACY.md)). It applies the selected profile's browser and hardware identity to supported fingerprint surfaces, reducing host-derived differences while preserving normal browser APIs.
 
-All engineering focuses on privacy research, cross-platform tracking-resistance validation, and maintaining protected environments for authorized defensive benchmarking. Review the project [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md) before using the software.
+All engineering focuses on privacy research, cross-platform tracking-resistance validation, and maintaining protected environments for authorized defensive benchmarking. See [Responsible Use](#responsible-use).
 
 ---
 
 ## Why BotBrowser
 
-> **What makes BotBrowser different:** Cross-platform privacy browser core with profile-driven fingerprint controls and per-context isolation.
-
 <table cellspacing="0" cellpadding="8">
   <tr>
     <td width="50%"><strong>High-Fidelity, Always-Current Profiles</strong> including <a href="docs/guides/platform/ANDROID_WEBVIEW.md">Android WebView</a> and <a href="WEBKIT_PROFILE_CONSISTENCY.md">WebKit-family profile consistency</a>, built on the latest stable Chromium so fingerprints stay aligned with current browser behavior and reduce stale-engine correlation risk</td>
-    <td width="50%"><strong>Network Stack Control</strong> with <a href="ADVANCED_FEATURES.md#network-fingerprint-control">proxied QUIC/STUN</a> (UDP over SOCKS5) keeps supported UDP traffic on the configured relay path</td>
+    <td width="50%"><strong>Network Stack Control</strong>: QUIC/HTTP3 and UDP traffic stay on the configured relay path, with <a href="docs/guides/network/UDP_OVER_SOCKS5.md">UDP over SOCKS5</a> carrying QUIC and STUN and <a href="docs/guides/network/QUIC_PROXY.md">MASQUE CONNECT-UDP</a> support, so proxies see the same protocol mix a real browser produces</td>
+  </tr>
+  <tr>
+    <td width="50%"><strong>Windows Text Rendering on Linux</strong>: run a Windows profile on a Linux host and render page and Canvas text through the target Windows text stack, with DirectWrite-style glyph rasterization and ClearType subpixel rendering. <a href="docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md">Guide</a> and <a href="https://botbrowser.io/blog/canvas-text-rendering-consistency/">worked BrowserLeaks example</a></td>
+    <td width="50%"><strong>GPU and Rendering Fidelity</strong>: profile-declared NVIDIA graphics keep <a href="docs/guides/fingerprint/WEBGL.md">WebGL</a> and <a href="docs/guides/fingerprint/WEBGPU.md">WebGPU</a> identity, limits, and multisample behavior aligned with the target device, including on hosts without dedicated graphics hardware</td>
   </tr>
   <tr>
     <td width="50%"><strong>Advanced Programmatic Control</strong> offers <a href="examples/">Playwright/Puppeteer integration</a> with CDP leak blocking so privacy tooling leaves no telemetry residue</td>
@@ -69,8 +78,8 @@ All engineering focuses on privacy research, cross-platform tracking-resistance 
 
 ### Cross-Platform Fingerprint Protection
 
-- Single profile, multiple hosts: profile-backed UA, screen metrics, touch surfaces, fonts, and device APIs for consistent browser identity across Windows, macOS, Linux (ENT Tier1), Android (PRO), WebView (ENT Tier3), and WebKit-family profile bundles (ENT Tier4). Text layout and glyph rendering can retain platform-specific differences; see [Font Fingerprinting](docs/guides/fingerprint/FONT.md).
-- Built-in configuration handles touch simulation, device metrics, and locale/timezone detection from the proxy IP while still allowing CLI overrides when privacy experiments require them.
+- Single profile, multiple hosts: profile-backed UA, screen metrics, touch surfaces, fonts, and device APIs for consistent browser identity across Windows, macOS, Linux (ENT Tier1), Android (PRO), WebView (ENT Tier3), and WebKit-family profile bundles (ENT Tier4). See [Font Fingerprinting](docs/guides/fingerprint/FONT.md) and [Canvas Text Rendering Consistency](docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md) for the Windows text path on non-Windows hosts.
+- Built-in configuration handles touch simulation and device metrics, with CLI overrides when privacy experiments require them.
 - Quick demos: [▶️ CreepJS Android](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-creepjs-creepjs-Android) • [▶️ Iphey](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-iphey-iphey-Android) • [▶️ Pixelscan](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-pixelscan-pixelscan-Android)
 
 ---
@@ -93,8 +102,6 @@ All engineering focuses on privacy research, cross-platform tracking-resistance 
 
 **Step 3: Verify**
 - Visit [CreepJS](https://abrahamjuliot.github.io/creepjs/) or your preferred tracking observatory to confirm the profile-backed privacy posture.
-- Timezone/locale/language auto-derive from your proxy/IP; override via CLI only when needed.
-
 
 **[Complete Installation Guide →](INSTALLATION.md)**
 
@@ -141,7 +148,7 @@ BotBrowser ships in two builds. Both share the same fingerprint protection model
 
 **Linux x64 benchmark (400 official samples, `1..20 contexts × 10 repeats × 2 builds`)**: Trimmed Build cuts wall time by **62%**, per-context creation by **85%**, first navigation by **38%**, CPU peak by **68%**, PSS peak by **31%** versus Standard, with **100% success rate** and **0 residual processes** for both builds.
 
-Trimmed Build is the right choice when context spin-up dominates total wall time, when CPU peak per context limits density, or when shared memory is the binding constraint. Standard Build remains the right choice for interactive workflows and scenarios that exercise the full browser feature surface.
+Choose Trimmed Build when context spin-up, CPU peak, or shared memory limits density. Choose Standard Build for interactive workflows and the full browser feature surface.
 
 Product overview, engineering design, FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md). Full performance table: [BENCHMARK.md#trimmed-build](BENCHMARK.md#trimmed-build). Access: [Enterprise](https://botbrowser.io/enterprise/) or [Pricing](https://botbrowser.io/pricing/).
 
@@ -236,8 +243,7 @@ This reference maps privacy protection goals to BotBrowser implementation detail
 | Execution environment protection | Isolated execution context limits framework artifacts in page context | [ADVANCED_FEATURES#Playwright/Puppeteer Integration](ADVANCED_FEATURES.md#playwright-puppeteer-integration) |
 | Graphics rendering consistency | Deterministic noise across Canvas, WebGL, WebGPU, and audio protects supported graphics readback paths | [ADVANCED_FEATURES#Graphics & Rendering Engine](ADVANCED_FEATURES.md#graphics-rendering-engine) |
 | GPU fingerprint consistency | Canvas and WebGPU rendering apply profile-backed graphics policy across supported software and hardware paths | [CHANGELOG#2025-12-08](CHANGELOG.md#2025-12-08) |
-| Typography consistency | Embedded font engines apply the profile's target font selection, fallback order, and text measurement behavior across supported hosts | [ADVANCED_FEATURES#Cross-Platform Font Engine](ADVANCED_FEATURES.md#cross-platform-font-engine) |
-| Font availability consistency | Profile-backed font lookup applies the target platform's inventory and fallback policy across supported hosts | [ADVANCED_FEATURES#Cross-Platform Font Engine](ADVANCED_FEATURES.md#cross-platform-font-engine) |
+| Typography consistency | Embedded font engines apply the profile's target font inventory, selection, fallback order, and text measurement behavior across supported hosts | [ADVANCED_FEATURES#Cross-Platform Font Engine](ADVANCED_FEATURES.md#cross-platform-font-engine) |
 | Device capabilities | Profile-based device properties apply the selected device policy across supported hosts | [Profile Configs](profiles/PROFILE_CONFIGS.md) |
 | Network topology privacy | WebRTC signaling follows profile-backed SDP and ICE controls on supported paths | [ADVANCED_FEATURES#WebRTC Leak Protection](ADVANCED_FEATURES.md#webrtc-leak-protection) |
 | User agent coherence | Browser brand and version settings keep the User-Agent and Client Hints aligned with the selected profile policy | [CLI_FLAGS#Profile Configuration Override Flags](CLI_FLAGS.md#profile-configuration-override-flags) |
@@ -250,24 +256,13 @@ This reference maps privacy protection goals to BotBrowser implementation detail
 | DRM capability consistency | Profile-backed Widevine policy controls supported license-challenge and EME capability surfaces | [ADVANCED_FEATURES](ADVANCED_FEATURES.md#complete-fingerprint-control) |
 | Authentication capability consistency | WebAuthn client capabilities follow the profile's target platform on supported surfaces | [ADVANCED_FEATURES](ADVANCED_FEATURES.md#complete-fingerprint-control) |
 
-**Fingerprint Protection Matrix: Cross-Platform Coverage**
-
-| Category | Sample Capabilities |
-|----------|---------------------|
-| **Graphics** | Canvas/WebGL rendering, GPU micro-benchmarks, texture hash configuration |
-| **Network** | WebRTC SDP configuration, proxy auth, connection management |
-| **Platform** | Font fallback chains, cross-worker protection, OS-specific features |
-| **Performance** | FPS simulation, memory timing, animation frame optimization |
-
 **[Advanced Features (architecture & design) →](ADVANCED_FEATURES.md)** | **[CLI Flags (all options) →](CLI_FLAGS.md)**
-
-
 
 ---
 
 ## Fingerprint Protection Validation
 
-Fingerprint protection validated across 31+ tracking scenarios. See [DISCLAIMER](DISCLAIMER.md) for authorized use.
+Fingerprint protection validated across 60+ tracking scenarios. See [DISCLAIMER](DISCLAIMER.md) for authorized use.
 
 <table cellspacing="0" cellpadding="8">
   <tr>
@@ -313,10 +308,8 @@ BotBrowser's engine is built in-house on top of Chromium, with no forks or exter
 - [Research blog](https://botbrowser.io/blog/) - Deep dives on fingerprint surfaces, proxy configuration, and deployment practices
 - [llms.txt](llms.txt) - Indexed entry point for LLMs (project summary plus links to core docs and guides)
 - [Installation Guide](INSTALLATION.md) - Platform-specific setup, Docker deployment, troubleshooting
-- [Advanced Features](ADVANCED_FEATURES.md) - Architecture and design details
-- [CLI Flags Reference](CLI_FLAGS.md) - Core and extended runtime flags with examples
 - [Profile Configuration](profiles/PROFILE_CONFIGS.md) - Profile JSON field reference
-- [Validation Results](VALIDATION.md) - Research data across 31+ tracking scenarios
+- [Validation Results](VALIDATION.md) - Research data across 60+ tracking scenarios
 - [Performance Benchmark](BENCHMARK.md) - Speedometer 3.0, fingerprint API overhead, and scale performance data
 
 ### Support Channels
@@ -329,6 +322,7 @@ BotBrowser's engine is built in-house on top of Chromium, with no forks or exter
 
 ---
 
+<a id="responsible-use"></a>
 ## Responsible Use
 
 - Review the detailed [Responsible Use Guidelines](RESPONSIBLE_USE.md) and [Legal Disclaimer](DISCLAIMER.md) before requesting binaries or premium profiles.

@@ -185,4 +185,8 @@ await client.send("BotBrowser.setBrowserContextProxy", {
 
 ---
 
-**Related BotBrowser blog:** [Dynamic proxy switching for separate browser contexts](https://botbrowser.io/en/blog/dynamic-proxy-switching/)
+**Related BotBrowser blogs:**
+
+- [Dynamic proxy switching for separate browser contexts](https://botbrowser.io/en/blog/dynamic-proxy-switching/)
+- [Proxy Failover and User-Visible Continuity](https://botbrowser.io/en/blog/proxy-failover-and-user-visible-continuity/)
+- [Proxy Rotation for Web Scraping: Session Boundaries](https://botbrowser.io/en/blog/rotating-proxy-with-browser-profile-consistency/)

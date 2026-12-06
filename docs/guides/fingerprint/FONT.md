@@ -34,6 +34,14 @@ Chrome macOS profiles use the target system's CoreText fallback order when they 
 
 Text measurement follows the target browser engine as well. DOM and Canvas measurements use the target's font-size precision, intrinsic-size rounding, synthetic weight behavior, and variable-font instance selection. A desktop or mobile target can therefore return different fractional bounds for the same family and text without exposing the host renderer. Profiles using `--bot-fonts=real` keep the host browser's font and measurement path.
 
+Windows profiles use DirectWrite-style text rasterization and ClearType subpixel rendering when they run on another host. Common system fonts and color emoji follow the target profile more closely in DOM and Canvas output. `--bot-fonts=real` remains on the host path.
+
+Use [Canvas Text Rendering Consistency](CANVAS_TEXT_RENDERING.md) for the Canvas-specific scope, verification method, and remaining differences.
+
+The macOS font inventory, system-interface fallback, Apple color emoji, Android line metrics, and handwritten-face weight selection have been updated for profile-backed rendering. Cross-host macOS and Android profiles can therefore produce different text bounds and rendered-text baselines after an upgrade.
+
+`--bot-fonts=real` preserves the user's configured default fonts and minimum font size. When it is used with a high-DPR profile on a lower-DPR host, set `--bot-dpr=real` as well if text line heights must match the host exactly.
+
 ### Face and alias lookup
 
 Font-family and face lookup follows the target profile's catalog and alias policy. This keeps named fonts and fallback selection aligned when a profile runs on another host.
@@ -142,6 +150,7 @@ To verify protection is active:
 - [CJK Font Rendering](../platform/CJK_FONT_RENDERING.md). Chinese, Japanese, and Korean font rendering consistency across platforms.
 - [CSS Signal Consistency](CSS_SIGNAL_CONSISTENCY.md). How CSS features reveal platform information through fonts and system colors.
 - [Canvas Fingerprinting](CANVAS.md). Font rendering affects Canvas fingerprints.
+- [Canvas Text Rendering Consistency](CANVAS_TEXT_RENDERING.md). Cross-host Canvas text rasterization and compatibility boundaries.
 - [Browser Fingerprinting Explained](BROWSER_OVERVIEW.md). The broader fingerprinting landscape.
 - [CLI Flags Reference](../../../CLI_FLAGS.md). All font and noise configuration flags.
 
@@ -155,4 +164,7 @@ To verify protection is active:
 
 ---
 
-**Related BotBrowser blog:** [Font fingerprinting across platforms](https://botbrowser.io/en/blog/font-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Font fingerprinting across platforms](https://botbrowser.io/en/blog/font-fingerprinting/)
+- [CreepJS Font Tables: 51 Names and 14 Possible Returns](https://botbrowser.io/en/blog/creepjs-font-table-version-inference/)

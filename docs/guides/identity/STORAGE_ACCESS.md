@@ -166,4 +166,8 @@ Handle extracted data responsibly:
 
 ---
 
-**Related BotBrowser blog:** [Profile Management](https://botbrowser.io/en/blog/profile-management/)
+**Related BotBrowser blogs:**
+
+- [Profile Management](https://botbrowser.io/en/blog/profile-management/)
+- [Browser Storage Partitioning and Privacy](https://botbrowser.io/en/blog/browser-storage-partitioning-privacy/)
+- [Storage Access API for Embedded Content](https://botbrowser.io/en/blog/storage-access-api-and-embedded-content/)

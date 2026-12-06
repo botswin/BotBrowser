@@ -103,4 +103,7 @@ Use [UDP over SOCKS5](UDP_OVER_SOCKS5.md) when the proxy endpoint uses SOCKS5 UD
 
 ---
 
-**Related BotBrowser blog:** [QUIC Proxy Routing for HTTPS and HTTP/3](https://botbrowser.io/en/blog/quic-proxy-routing/)
+**Related BotBrowser blogs:**
+
+- [QUIC Proxy Routing for HTTPS and HTTP/3](https://botbrowser.io/en/blog/quic-proxy-routing/)
+- [HTTP/3 and QUIC Browser Compatibility Basics](https://botbrowser.io/en/blog/http3-quic-browser-compatibility-basics/)

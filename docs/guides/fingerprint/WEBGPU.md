@@ -71,7 +71,7 @@ In `profile` mode, adapter limits and features come from the active BrowserConte
 
 Use `real` when the host adapter should be returned without profile-backed capability claims. Use `disabled` when page code should not see the WebGPU entry point at all. Apply the mode before the context creates its first page.
 
-On software-rendered hosts, profile mode also provides the backing needed by the capabilities it reports. Texture format tiers, rendering, blending, multisample resolve, and Canvas readback remain usable within the active context's declared capability policy. On Windows, Canvas readback is available in both service and interactive sessions. `real` keeps the host backend and does not add profile-only software support. Disabling GPU emulation returns host support to the native path while leaving the selected profile mode's capability policy unchanged.
+On software-rendered hosts, profile mode also provides the backing needed by the capabilities it reports. NVIDIA profiles keep adapter identity, limits, features, texture format tiers, rendering, multisample resolve, and Canvas readback aligned with the declared device. On Windows, Canvas readback is available in both service and interactive sessions. `real` keeps the host backend and does not add profile-only software support. Disabling GPU emulation returns host support to the native path while leaving the selected profile mode's capability policy unchanged.
 
 ---
 
@@ -152,4 +152,7 @@ chromium-browser \
 
 ---
 
-**Related BotBrowser blog:** [WebGPU fingerprinting and GPU tracking](https://botbrowser.io/en/blog/webgpu-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [WebGPU fingerprinting and GPU tracking](https://botbrowser.io/en/blog/webgpu-fingerprinting/)
+- [WebGPU Adapter Information and User Privacy](https://botbrowser.io/en/blog/webgpu-adapter-information-and-user-privacy/)

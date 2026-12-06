@@ -342,4 +342,7 @@ Expected. Different software rasterizers produce different pixel output for the 
 
 ---
 
-**Related BotBrowser blog:** [Mesa llvmpipe vs SwiftShader for Chromium on Linux](https://botbrowser.io/en/blog/mesa-llvmpipe-vs-swiftshader-chromium-linux/)
+**Related BotBrowser blogs:**
+
+- [Mesa llvmpipe vs SwiftShader for Chromium on Linux](https://botbrowser.io/en/blog/mesa-llvmpipe-vs-swiftshader-chromium-linux/)
+- [WebGL Software Rendering, Capability Fallbacks, and Privacy](https://botbrowser.io/en/blog/webgl-software-rendering-and-privacy/)

@@ -217,4 +217,9 @@ To verify protection is active, visit [BrowserLeaks WebRTC test](https://browser
 
 ---
 
-**Related BotBrowser blog:** [WebRTC network identity and privacy](https://botbrowser.io/en/blog/webrtc-network-identity-privacy/)
+**Related BotBrowser blogs:**
+
+- [WebRTC network identity and privacy](https://botbrowser.io/en/blog/webrtc-network-identity-privacy/)
+- [BrowserLeaks WebRTC Test Report Fields](https://botbrowser.io/en/blog/browserleaks-webrtc-test-report/)
+- [CreepJS WebRTC Report: Trace the Fields](https://botbrowser.io/en/blog/creepjs-webrtc-report-field-provenance/)
+- [WebRTC mDNS Candidates and Local-Network Privacy](https://botbrowser.io/en/blog/webrtc-mdns-candidates-and-local-network-privacy/)

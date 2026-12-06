@@ -38,4 +38,8 @@ For Widevine CDM setup, playback configuration, and platform-specific details, s
 
 ---
 
-**Related BotBrowser blog:** [DRM fingerprinting and EME queries](https://botbrowser.io/en/blog/drm-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [DRM fingerprinting and EME queries](https://botbrowser.io/en/blog/drm-fingerprinting/)
+- [DRM Capability Checks: Key System, Robustness, Output](https://botbrowser.io/en/blog/drm-capability-overview/)
+- [Widevine in Automated Browsers: Why EME Fails and How to Check](https://botbrowser.io/en/blog/widevine-cdm-availability-in-automated-browsers/)

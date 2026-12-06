@@ -145,4 +145,7 @@ await client.send("BotBrowser.setBrowserContextFlags", {
 
 ---
 
-**Related BotBrowser blog:** [Getting Started Playwright](https://botbrowser.io/en/blog/getting-started-playwright/)
+**Related BotBrowser blogs:**
+
+- [Getting Started Playwright](https://botbrowser.io/en/blog/getting-started-playwright/)
+- [Playwright Proxy: Routing, Auth and Unchanged Signals](https://botbrowser.io/en/blog/playwright-proxy-configuration-and-bypass/)

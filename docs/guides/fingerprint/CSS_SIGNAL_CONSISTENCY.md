@@ -52,6 +52,22 @@ Control the reported color scheme:
 
 `--bot-color-scheme` accepts `profile`, `real`, `light`, and `dark`; values are case-insensitive. With `profile`, the scheme comes from the profile's declared setting. Use `real` when the host operating system setting should pass through without profile color protection. A page's own color-scheme declaration still selects the matching light or dark system colors at render time. Selection, form-control, and other system color keywords follow the active scheme.
 
+### User-Interface Media Preferences
+
+Use `--bot-media-queries` to select how user-interface media preferences are evaluated:
+
+```bash
+# Use the profile-backed preferences (default)
+--bot-media-queries=profile
+
+# Use the host's user-interface preferences
+--bot-media-queries=real
+```
+
+In `profile` mode, profile-backed preferences stay consistent across hosts. In `real` mode, the user-preference group follows the host while input and display-color traits remain profile-backed. Automation media overrides continue to work in both modes. The setting is applied independently before each BrowserContext creates its first page.
+
+Use the `--bot-media-queries` form. A `--bot-config-` alias is not accepted.
+
 ### Font System
 
 The font configuration controls how system font keywords resolve:
@@ -117,4 +133,8 @@ Profile-backed browser-family consistency covers CSS interface shape, supported 
 
 ---
 
-**Related BotBrowser blog:** [CSS Fingerprinting: How Stylesheets Track You](https://botbrowser.io/en/blog/css-based-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [CSS Fingerprinting: How Stylesheets Track You](https://botbrowser.io/en/blog/css-based-fingerprinting/)
+- [CreepJS CSS Media Queries: Two Channels, One Preference](https://botbrowser.io/en/blog/creepjs-css-media-query-channel-split/)
+- [CreepJS CSS Computed Style Collector: What It Reads](https://botbrowser.io/en/blog/creepjs-css-computed-style-collector/)

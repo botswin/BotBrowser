@@ -112,4 +112,7 @@ chromium-browser \
 
 ---
 
-**Related BotBrowser blog:** [Browser Port Scanning Protection for Localhost Services](https://botbrowser.io/en/blog/port-protection/)
+**Related BotBrowser blogs:**
+
+- [Browser Port Scanning Protection for Localhost Services](https://botbrowser.io/en/blog/port-protection/)
+- [Chrome Remote Debugging Port: What It Exposes](https://botbrowser.io/en/blog/chrome-remote-debugging-port-what-it-exposes/)

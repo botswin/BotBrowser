@@ -196,4 +196,7 @@ const browser = await chromium.launch({
 
 ---
 
-**Related BotBrowser blog:** [User-Agent and Client Hints: Keeping One Identity Consistent](https://botbrowser.io/en/blog/custom-user-agent/)
+**Related BotBrowser blogs:**
+
+- [User-Agent and Client Hints: Keeping One Identity Consistent](https://botbrowser.io/en/blog/custom-user-agent/)
+- [Client Hints Fingerprinting: HTTP Headers as Identity](https://botbrowser.io/en/blog/client-hints-fingerprinting/)

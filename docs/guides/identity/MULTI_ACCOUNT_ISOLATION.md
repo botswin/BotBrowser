@@ -321,4 +321,7 @@ for (const loc of locations) {
 
 ---
 
-**Related BotBrowser blog:** [Multi-Account Browser Isolation: Independent Identity Settings](https://botbrowser.io/en/blog/multi-account-browser-isolation/)
+**Related BotBrowser blogs:**
+
+- [Multi-Account Browser Isolation: Independent Identity Settings](https://botbrowser.io/en/blog/multi-account-browser-isolation/)
+- [Multiple Browser Profiles: What Stays Separate](https://botbrowser.io/en/blog/multiple-browser-profiles-what-stays-separate/)

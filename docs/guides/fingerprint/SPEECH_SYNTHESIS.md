@@ -54,6 +54,8 @@ When the selected voice cannot be served directly, playback uses an available lo
 
 On Windows, playback can also complete when no default audio output is available. The same utterance is synthesized to an in-memory stream and start, end, and progress events follow playback timing. Pause, resume, and cancellation preserve their normal event order. A machine with a working audio output keeps the standard host playback path.
 
+On Linux, profile-backed speech completes without using the host speech service, and page events remain available. `--bot-speech-voices=real` uses the host speech service. This mode does not emit word-boundary events.
+
 ---
 
 <a id="how-botbrowser-controls"></a>
@@ -95,4 +97,7 @@ BotBrowser generates the voice list at the browser engine level from the profile
 
 ---
 
-**Related BotBrowser blog:** [Speech Synthesis Voice Lists: A Safe Troubleshooting Guide](https://botbrowser.io/en/blog/speech-synthesis-fingerprinting/)
+**Related BotBrowser blogs:**
+
+- [Speech Synthesis Voice Lists: A Safe Troubleshooting Guide](https://botbrowser.io/en/blog/speech-synthesis-fingerprinting/)
+- [Speech Synthesis Voices and Accessible Browser Playback](https://botbrowser.io/en/blog/speech-synthesis-voices-and-accessibility/)
