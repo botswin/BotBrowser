@@ -29,6 +29,7 @@
 ### Compatibility Notes
 - Profiles must match the BotBrowser Chrome major. Patch and minor versions can differ.
 - Font, audio, media-query, proxy, graphics, and window settings should be configured before the first page in a BrowserContext.
+- Chromium 159, headless Linux without a GPU: when running without a profile or in real WebGL mode, add `--enable-unsafe-swiftshader` to keep WebGL available. Stock Chrome 159 behaves the same. Profile-backed default mode is not affected. See [Headless Server Setup](docs/guides/deployment/HEADLESS_SERVER_SETUP.md#troubleshooting).
 
 ## [2026-11-30]
 ### Major

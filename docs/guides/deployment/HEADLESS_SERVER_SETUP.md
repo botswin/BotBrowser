@@ -208,6 +208,7 @@ Add to cron for periodic checks:
 |---------|----------|
 | Crash on startup with missing `.so` files | Install all required packages listed above. Run `ldd chromium-browser` to identify missing libraries. |
 | "Cannot open display" error | Ensure Xvfb is running and `DISPLAY=:10.0` is set. Verify with `echo $DISPLAY`. |
+| WebGL unavailable on Chromium 159 headless (no GPU, no profile or real WebGL mode) | Add `--enable-unsafe-swiftshader`. Stock Chrome 159 behaves the same. |
 | GPU process crashes in logs | Expected on servers without a GPU. Switch to the Mesa llvmpipe backend (`--use-angle=gl --bot-gpu-emulation=false`) for stable WebGL/WebGPU. Do **not** add `--disable-gpu` on current Chromium: it disables WebGPU adapter discovery and both WebGL contexts. See [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md). |
 | Screenshot timeouts | Confirm the virtual display is running. Increase the Xvfb resolution if the profile's screen dimensions exceed 1920x1080. |
 | High memory usage with many instances | Each instance uses 200-500 MB. Use `--bot-profile-dir` for random profile selection instead of launching extra instances. |
