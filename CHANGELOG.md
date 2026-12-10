@@ -2,6 +2,22 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-10]
+### Improvements
+- **WebKit Profile Fidelity**: Improved desktop and mobile WebKit profile consistency across frames, error handling, styling, form controls, request headers, and workers. Chromium-engine profiles are unchanged. See [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md).
+- **Dark-Mode Color Consistency**: Dark-mode system colors now follow the profile's target platform on every host, including workers and canvas.
+- **Noise Consistency**: Improved WebGL, WebGPU, audio, and layout noise so each stays consistent across related readings.
+- **WebRTC Timing Consistency**: Improved WebRTC timing consistency when the proxy does not support UDP.
+- **Port Protection**: Protected local ports now behave closer to closed ports, including peer-to-peer connections. See [Port Protection](docs/guides/network/PORT_PROTECTION.md).
+- **Chromium 159 Headless Graphics**: Chromium 159 headless sessions on Linux hosts without a GPU now keep WebGL available by default.
+- **Window Title Prefix (`--bot-title`)**: `--bot-title` now prefixes the title of every browser window and popup instead of replacing it. See [`--bot-title`](CLI_FLAGS.md#flag-bot-title).
+
+### Compatibility Notes
+- Profiles must match the BotBrowser Chrome major. Patch and minor versions can differ.
+- Scripts that match browser windows by exact title should match the `--bot-title` prefix instead.
+- With noise enabled, some noise-backed values differ from earlier releases and stay stable for the same profile and seed.
+- Chromium 159, headless Linux without a GPU: with `--bot-webgl=real`, add `--enable-unsafe-swiftshader` to keep WebGL available.
+
 ## [2026-12-06]
 ### Major
 - **Chromium Core -> 158.0.8127.108**: Updated the BotBrowser 158 release line with the latest validated Chromium 158 build.

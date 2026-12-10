@@ -424,7 +424,7 @@ Custom browser identification and session management.
 
 **Primary guide:** [CLI Recipes](docs/guides/getting-started/CLI_RECIPES.md)
 
-Sets custom browser window title and taskbar/dock icon label.
+Adds a prefix to the browser window title and sets the taskbar/dock icon label. The window shows `<value> <page title>`, and the prefix stays when the page changes its title.
 
 ```bash
 --bot-title="MyBot Session 1"
@@ -432,7 +432,9 @@ Sets custom browser window title and taskbar/dock icon label.
 ```
 
 **Features:**
-- Appears in the window title bar
+- Appears as a prefix in the title bar of the first window, later windows, and `window.open` popups
+- Not visible to page content: `document.title` is unchanged
+- DevTools, app, and picture-in-picture windows keep their normal titles
 - Shows on the taskbar/dock icon
 - Displays as a label next to the Refresh button
 - Useful for managing multiple instances
