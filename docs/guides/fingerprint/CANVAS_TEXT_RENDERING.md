@@ -10,9 +10,9 @@
 
 Canvas text output depends on font selection, glyph shaping, rasterization, subpixel positioning, and antialiasing. Matching only the installed font list is therefore not enough for cross-host consistency.
 
-For Windows profiles running on non-Windows hosts, BotBrowser uses the target Windows text rendering path for Canvas and page text: DirectWrite-style glyph rasterization with ClearType-style subpixel rendering. Common system fonts and color emoji follow the target profile instead of the host. Same-host profiles and `--bot-fonts=real` keep their existing host rendering path.
+For Windows profiles running on non-Windows hosts, BotBrowser uses the target Windows text rendering path for Canvas and page text: DirectWrite-style glyph rasterization with ClearType-style subpixel rendering. Common system fonts, East Asian monospace fonts, color emoji, outlined and synthetic-bold text, and rotated text follow the target profile instead of the host. Same-host profiles and `--bot-fonts=real` keep their existing host rendering path.
 
-The result is a Canvas text path that is consistent with the active profile across supported hosts. A few uncommon cases, including some synthetic bold measurements, stroked text, and GPU-composited page text, can still differ. Validate the exact workload when pixel equality is required.
+The result is a Canvas text path that is consistent with the active profile across supported hosts. A few uncommon cases, including small bitmap-font sizes, some rotated outline fonts, and GPU-composited page text, can still differ. Validate the exact workload when pixel equality is required.
 
 ---
 
@@ -51,7 +51,7 @@ When confirming Canvas text behavior, compare the profile-backed workload agains
 - Profile-backed Windows text rendering applies when a Windows profile runs on a non-Windows host.
 - Same-host profiles and `--bot-fonts=real` remain on the host path.
 - Canvas text bounds and rendered-image baselines can change after an upgrade because the target text path is more accurate.
-- Common system fonts and color emoji are covered; uncommon synthetic, stroked, and GPU-composited cases should be validated for the deployment workload.
+- Common system fonts, East Asian monospace fonts, color emoji, outlined text, and rotated text are covered; small bitmap-font sizes and GPU-composited cases should be validated for the deployment workload.
 
 ---
 

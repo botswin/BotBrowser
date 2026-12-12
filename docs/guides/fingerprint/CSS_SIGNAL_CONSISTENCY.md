@@ -99,6 +99,10 @@ BotBrowser normalizes all CSS-related signals at the browser engine level. Color
 
 Profile-backed browser-family consistency covers CSS interface shape, supported feature inventory, computed style output, system colors, system fonts, and mobile CSS behavior. WebKit-family profiles apply their own profile family rules without changing Chromium-family sessions.
 
+CSS math functions follow the profile's target platform in computed styles and layout on every supported host. WebKit-family profiles also follow WebKit rules for units and arguments inside math functions.
+
+Form controls follow the target platform as well: text, number, and date and time inputs use the target platform's sizing and date formats, and follow the context language.
+
 ---
 
 <a id="troubleshooting"></a>

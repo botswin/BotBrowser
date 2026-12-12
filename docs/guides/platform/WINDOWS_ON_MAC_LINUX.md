@@ -44,7 +44,7 @@ Optional geo alignment:
 
 This guide is the Windows-profile specialization of [Cross-Platform Profiles](CROSS_PLATFORM_PROFILES.md).
 
-For a Windows-target profile, BotBrowser keeps Windows-facing signals aligned (platform metadata, Windows-oriented font behavior, screen/device surfaces, and related headers) even when host OS is macOS or Linux.
+For a Windows-target profile, BotBrowser keeps Windows-facing signals aligned (platform metadata, Windows-oriented font behavior and text rasterization, calculation results, screen/device surfaces, and related headers) even when host OS is macOS or Linux. See [Canvas Text Rendering Consistency](../fingerprint/CANVAS_TEXT_RENDERING.md) for the text rendering scope.
 
 ---
 

@@ -48,7 +48,7 @@ In `profile` mode, audio node structure and analyser parameters follow the profi
 
 ### Platform Audio Processing
 
-Mac ARM profiles preserve the target architecture's audio math and resampling behavior when BotBrowser runs on other supported hosts. Keep the host toolchain and the profile on supported versions when comparing results.
+Mac ARM profiles preserve the target architecture's audio math and resampling behavior when BotBrowser runs on other supported hosts. Windows and Android profiles follow their target platform's audio math as well, so audio analysis output on another host matches the target device. Keep the host toolchain and the profile on supported versions when comparing results.
 
 ### Audio Buffer and Latency Preference
 

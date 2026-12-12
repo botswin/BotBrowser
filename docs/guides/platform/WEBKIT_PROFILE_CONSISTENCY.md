@@ -6,7 +6,7 @@
 
 WebKit-family Profile Consistency is profile-backed. The encrypted profile carries the browser-family data, and the browser loads it before the page starts.
 
-The profile coordinates WebKit-family browser surfaces, Worker identity, runtime behavior, CSS and system UI values, font loading, canvas output, media capabilities, permission states, property ordering, mobile profile surfaces, TLS, and HTTP/2 behavior so the selected browser-family identity remains consistent across supported hosts. Profile-aware notification and accessibility preferences remain isolated from Chromium-family services.
+The profile coordinates WebKit-family browser surfaces, Worker identity, runtime behavior, navigation behavior, CSS and system UI values, form controls, font loading, canvas output, media capabilities, permission states, property ordering, mobile profile surfaces, TLS, and HTTP/2 behavior so the selected browser-family identity remains consistent across supported hosts. Profile-aware notification and accessibility preferences remain isolated from Chromium-family services.
 
 For supported HTTPS paths, Chromium's network stack executes the profile family's TLS and HTTP/2 policy. Keep the profile major aligned with the binary when comparing network behavior.
 

@@ -96,6 +96,11 @@ console.log({
 
 `navigator.userAgentData.platform` reports `Android` while `navigator.platform` reports `Linux armv81`. That split matches real Android Chrome; it is not an inconsistency to fix. A profile that returns `Win32` or `MacIntel` for `navigator.platform` is a desktop profile, and `--bot-mobile=true` alone will not make it an Android identity.
 
+<a id="memory-and-process-model"></a>
+### Memory and Process Model
+
+Android profiles report JavaScript memory limits that match the device's memory class and follow Android Chrome's process isolation behavior, including on lower-memory devices. Desktop profiles are unchanged. `--bot-js-heap-size-limit` overrides the reported value only.
+
 ### Touch and Input
 
 - **Touch events enabled.** Touch event support and touch point count reflect the profile value.

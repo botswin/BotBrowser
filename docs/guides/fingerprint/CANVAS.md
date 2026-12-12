@@ -61,6 +61,8 @@ The noise seed affects Canvas 2D, WebGL, WebGPU, text metrics, and other surface
 
 When a Windows profile runs on a non-Windows host, Canvas 2D text now uses target-Windows glyph rasterization and subpixel text rendering instead of the host platform's text output. Common system fonts and color emoji follow the target profile more closely. Same-host sessions and `--bot-fonts=real` keep their host rendering path. See [Canvas Text Rendering Consistency](CANVAS_TEXT_RENDERING.md) for scope, verification, and remaining differences.
 
+On Linux and Windows hosts without a dedicated GPU, Canvas 2D uses the emulated GPU path when GPU emulation is active, so canvas output follows a GPU-backed device instead of software rendering. Small differences between host operating systems can remain; compare canvas output on the same host OS when pixel equality matters.
+
 <a id="canvas-color-spaces"></a>
 
 ### Canvas Color Spaces

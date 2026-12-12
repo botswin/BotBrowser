@@ -42,6 +42,7 @@ Cross-platform profiles are profile-driven, not host-driven:
 1. Identity surfaces come from profile data (UA, screen, fonts, GPU, language stack).
 2. BotBrowser applies profile values at engine level before page scripts run.
 3. Host OS differences are constrained so the profile remains the primary identity source.
+4. JavaScript math, CSS math functions, and audio calculations follow the profile's target platform, so the same workload produces the same values on every supported host.
 
 Use this guide as the portability overview. For Windows-profile specifics, see [Windows on macOS/Linux](WINDOWS_ON_MAC_LINUX.md).
 

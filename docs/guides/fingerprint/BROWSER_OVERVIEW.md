@@ -65,6 +65,7 @@ BotBrowser applies the active profile at the browser engine level across the fin
 | CSS Features | Media queries, feature support, and system preferences | [CSS](CSS_SIGNAL_CONSISTENCY.md) |
 | Speech Synthesis | Available text-to-speech voices | [Speech](SPEECH_SYNTHESIS.md) |
 | WebAuthn | Authenticator capabilities and platform credential support | - |
+| Barcode Detection | Detector availability and supported formats on every host | - |
 | Storage and Memory | Storage quota, heap size values, and runtime policy overrides | [Storage Quota](STORAGE_QUOTA.md) |
 | Console Behavior | CDP domain activation consistency | [Console Suppression](CONSOLE_SUPPRESSION.md) |
 

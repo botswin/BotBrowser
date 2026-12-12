@@ -38,6 +38,8 @@ BotBrowser can reduce these differences with profile-backed CJK font bundles and
 
 BotBrowser uses the CJK fonts available in the profile's embedded bundle when the profile and host support that mode. A Windows-target profile does not by itself make every host behave like Windows: cross-platform profile portability for Linux hosts requires ENT Tier1, and Android font support is PRO. Fallback can also change the result: `--bot-fonts=profile` keeps the profile inventory authoritative, `--bot-fonts=expand` permits host-system fallback, and `--bot-fonts=real` uses system fonts without profile font protection.
 
+Windows profiles on non-Windows hosts render East Asian monospace fonts with Windows character widths, so localized date and time form controls keep the same width as on Windows.
+
 Supported text-rendering paths integrate platform font fallback and shaping controls, but coverage is not identical across every CJK surface or host. Canvas and DOM measurements should therefore be verified with the exact profile, host, entitlement, and font mode used in production.
 
 ---

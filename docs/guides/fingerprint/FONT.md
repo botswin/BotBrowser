@@ -34,13 +34,15 @@ Chrome macOS profiles use the target system's CoreText fallback order when they 
 
 Text measurement follows the target browser engine as well. DOM and Canvas measurements use the target's font-size precision, intrinsic-size rounding, synthetic weight behavior, and variable-font instance selection. A desktop or mobile target can therefore return different fractional bounds for the same family and text without exposing the host renderer. Profiles using `--bot-fonts=real` keep the host browser's font and measurement path.
 
-Windows profiles use DirectWrite-style text rasterization and ClearType subpixel rendering when they run on another host. Common system fonts and color emoji follow the target profile more closely in DOM and Canvas output. `--bot-fonts=real` remains on the host path.
+Windows profiles use DirectWrite-style text rasterization and ClearType subpixel rendering when they run on another host. Common system fonts, East Asian monospace fonts, color emoji, outlined and synthetic-bold text, and rotated text follow the target profile more closely in DOM and Canvas output. `--bot-fonts=real` remains on the host path.
 
 Use [Canvas Text Rendering Consistency](CANVAS_TEXT_RENDERING.md) for the Canvas-specific scope, verification method, and remaining differences.
 
 The macOS font inventory, system-interface fallback, Apple color emoji, Android line metrics, and handwritten-face weight selection have been updated for profile-backed rendering. Cross-host macOS and Android profiles can therefore produce different text bounds and rendered-text baselines after an upgrade.
 
 `--bot-fonts=real` preserves the user's configured default fonts and minimum font size. When it is used with a high-DPR profile on a lower-DPR host, set `--bot-dpr=real` as well if text line heights must match the host exactly.
+
+In per-context sessions, each BrowserContext uses the default font families and minimum font size of its own target platform and language. A context whose profile matches the host platform, or that uses `--bot-fonts=real`, keeps the host font families. macOS, Android, and WebKit profiles on Windows hosts report the target platform's font metrics. See [Per-Context Fingerprint](../../../PER_CONTEXT_FINGERPRINT.md).
 
 ### Face and alias lookup
 

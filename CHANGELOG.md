@@ -2,6 +2,29 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-12]
+### Major
+- **Chromium Core -> 158.0.8127.109**: Updated the BotBrowser 158 release line with the latest validated Chromium 158 build.
+- **Chromium Core -> 159.0.8154.59**: Updated the BotBrowser 159 release line with the corresponding Chromium 159 build.
+
+### New
+- **Barcode Detection**: Barcode detection is now available on Linux and Windows hosts, with supported formats following the profile. See [Browser Fingerprinting Overview](docs/guides/fingerprint/BROWSER_OVERVIEW.md).
+
+### Improvements
+- **Cross-Host Windows Typography**: Windows profiles on non-Windows hosts now render more fonts and text styles closer to real Windows, including OpenType outline fonts, East Asian monospace fonts, and outlined, bold, and rotated text. See [Canvas Text Rendering Consistency](docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md).
+- **Per-Context Font Defaults**: Default font families and minimum font size now follow each BrowserContext's target platform and language. See [Font Fingerprinting](docs/guides/fingerprint/FONT.md).
+- **Cross-Host Font Metrics**: macOS, Android, and WebKit profiles on Windows hosts now report the target platform's font metrics.
+- **JavaScript Math Consistency**: JavaScript math results now follow the profile's target platform on every host, for Windows, macOS, Android, and WebKit profiles. See [Cross-Platform Profiles](docs/guides/platform/CROSS_PLATFORM_PROFILES.md).
+- **CSS Math Consistency**: CSS math functions now follow the target platform in computed styles and layout, including WebKit-specific parsing for WebKit profiles. See [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md).
+- **Audio Consistency**: Web Audio output now follows the target platform for Windows, macOS, and Android profiles running on other hosts. See [Audio Fingerprinting](docs/guides/fingerprint/AUDIO.md).
+- **Form Control Fidelity**: Text, number, and date and time form controls now follow the target platform in size and date formats, and follow the context language. Desktop and mobile WebKit profiles use WebKit form-control layout.
+- **Canvas GPU Rendering**: On hosts without a dedicated GPU, Canvas 2D now uses the emulated GPU path, so GPU-backed profiles keep GPU-style canvas output. See [Canvas Fingerprinting](docs/guides/fingerprint/CANVAS.md).
+- **Media Input Consistency**: Media capture constraint handling now follows the target platform.
+- **Browser Brand Alignment**: Built-in browser URL schemes now follow the active browser brand. See [Browser Brand Alignment](docs/guides/identity/BROWSER_BRAND_ALIGNMENT.md).
+- **WebKit Profile Fidelity**: Continued desktop and mobile WebKit profile improvements across worker interfaces, text measurement, frame security context, and navigation behavior. See [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md).
+- **Android Profile Fidelity**: Android profiles now follow Android memory and process isolation behavior, and Android device data now keeps device models and graphics hardware consistent. See [Android Emulation](docs/guides/platform/ANDROID_EMULATION.md#memory-and-process-model).
+- **Automation Compatibility**: Recent automation library versions no longer change profile-backed identity or built-in features through their default launch arguments or user agent handling. See [Automation Consistency](docs/guides/getting-started/AUTOMATION_CONSISTENCY.md).
+
 ## [2026-12-10]
 ### Improvements
 - **WebKit Profile Fidelity**: Improved desktop and mobile WebKit profile consistency across frames, error handling, styling, form controls, request headers, and workers. Chromium-engine profiles are unchanged. See [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md).

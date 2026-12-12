@@ -108,6 +108,8 @@ This must be called after creating the page but before navigating.
 Puppeteer does not inject the same bindings as Playwright. The primary concern is:
 
 - **`defaultViewport: null`**: Always set this so Puppeteer does not override the profile's screen dimensions. A mismatched viewport is a consistency signal.
+- **Default launch arguments**: Puppeteer's default feature-disable arguments do not turn off BotBrowser's built-in features, so `ignoreDefaultArgs` is not required for that purpose.
+- **Resending the browser's own user agent**: Recent Puppeteer versions may send the current user agent back through `page.setUserAgent()`. BotBrowser treats that as no override, so pages, workers, and request headers keep the profile values. A different user agent string is applied as before.
 
 ### Using --bot-script for framework-less automation
 

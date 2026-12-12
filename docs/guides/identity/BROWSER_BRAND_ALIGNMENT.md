@@ -77,7 +77,7 @@ When you set `--bot-browser-brand`, BotBrowser modifies the following surfaces:
 
 4. **Full version list.** When `--bot-brand-full-version` is provided, the brand-specific version appears in high-entropy Client Hints results, separate from the base Chromium version.
 
-These changes apply across the main thread, supported Worker paths, and related HTTP request headers.
+These changes apply across the main thread, supported Worker paths, and related HTTP request headers. Built-in browser URL schemes also follow the selected brand.
 
 ### Supported Brands
 
