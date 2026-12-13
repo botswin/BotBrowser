@@ -18,10 +18,12 @@
 - **CSS Math Consistency**: CSS math functions now follow the target platform in computed styles and layout, including WebKit-specific parsing for WebKit profiles. See [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md).
 - **Audio Consistency**: Web Audio output now follows the target platform for Windows, macOS, and Android profiles running on other hosts. See [Audio Fingerprinting](docs/guides/fingerprint/AUDIO.md).
 - **Form Control Fidelity**: Text, number, and date and time form controls now follow the target platform in size and date formats, and follow the context language. Desktop and mobile WebKit profiles use WebKit form-control layout.
+- **WebGL Rendering Fidelity**: NVIDIA Windows profiles on Linux hosts without a GPU now draw antialiased WebGL lines like the target device, and `--bot-webgl=real` on Linux hosts now matches stock Chrome on the same host, including per-context use. See [WebGL Fingerprinting](docs/guides/fingerprint/WEBGL.md).
+- **Background Network Privacy**: Background push-service connections stay off by default, including with existing user data directories.
 - **Canvas GPU Rendering**: On hosts without a dedicated GPU, Canvas 2D now uses the emulated GPU path, so GPU-backed profiles keep GPU-style canvas output. See [Canvas Fingerprinting](docs/guides/fingerprint/CANVAS.md).
 - **Media Input Consistency**: Media capture constraint handling now follows the target platform.
 - **Browser Brand Alignment**: Built-in browser URL schemes now follow the active browser brand. See [Browser Brand Alignment](docs/guides/identity/BROWSER_BRAND_ALIGNMENT.md).
-- **WebKit Profile Fidelity**: Continued desktop and mobile WebKit profile improvements across worker interfaces, text measurement, frame security context, and navigation behavior. See [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md).
+- **WebKit Profile Fidelity**: Continued desktop and mobile WebKit profile improvements across worker interfaces, text measurement, WebGL context settings, frame security context, and navigation behavior. See [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md).
 - **Android Profile Fidelity**: Android profiles now follow Android memory and process isolation behavior, and Android device data now keeps device models and graphics hardware consistent. See [Android Emulation](docs/guides/platform/ANDROID_EMULATION.md#memory-and-process-model).
 - **Automation Compatibility**: Recent automation library versions no longer change profile-backed identity or built-in features through their default launch arguments or user agent handling. See [Automation Consistency](docs/guides/getting-started/AUTOMATION_CONSISTENCY.md).
 

@@ -80,6 +80,8 @@ Use `--bot-noise-seed` for reproducible WebGL image output:
 
 On headless Linux servers without a physical GPU, BotBrowser provides full GPU context simulation (ENT Tier2). The profile's GPU information is presented to WebGL regardless of the host's actual hardware.
 
+Rendering follows the simulated device as well. For example, NVIDIA Windows profiles draw antialiased lines with the target device's line width. When a launch or a single BrowserContext uses `--bot-webgl=real` on a Linux host, WebGL drawing matches stock Chrome on the same host instead. WebGL readback and image hashes can change after an upgrade because the output is closer to the target.
+
 ### Translated shader source
 
 When the `WEBGL_debug_shaders` extension is available, the translated shader source follows the
