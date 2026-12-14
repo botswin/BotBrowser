@@ -64,15 +64,15 @@ The setting is resolved before a page or worker starts and remains isolated per 
 Use `--bot-time-scale` to compress high-resolution timing intervals (ENT Tier2):
 
 ```bash
-# Scale down timing intervals (range 0.80-0.99)
+# Scale down timing intervals (supported range 0.80-0.99)
 --bot-time-scale=0.92
 ```
 
-This emulates lower system load and reduces timing skew signals.
+`performance.now()` advances at the given fraction of wall-clock speed; `Date.now()` is unchanged. This emulates lower system load and reduces timing skew signals. Only values from `0.80` to `0.99` are supported; use values in that range.
 
 ### Frame Rate Control
 
-Control display/runtime frame rate behavior with `--bot-fps` (ENT Tier2):
+Control `requestAnimationFrame` timestamp cadence with `--bot-fps` (ENT Tier2). It does not change actual callback frequency or `performance.now()`; see [FPS Control](FPS_CONTROL.md#scope):
 
 ```bash
 # Use profile-defined frame rate

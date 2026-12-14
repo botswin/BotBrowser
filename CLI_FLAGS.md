@@ -839,7 +839,7 @@ Runtime toggles that don’t rely on profile `configs` but still override behavi
 <a id="flag-bot-noise-seed"></a>
 - `--bot-noise-seed` (ENT Tier2): Integer seed (1-UINT32_MAX) for reproducible Canvas, WebGL, WebGPU, text, ClientRect, and audio protection. `0` keeps profile defaults. Guide: [Noise Seed Reproducibility](docs/guides/fingerprint/NOISE_SEED_REPRODUCIBILITY.md).
 <a id="flag-bot-fps"></a>
-- `--bot-fps` (ENT Tier2): Control frame rate behavior. Accepts `profile`, `real`, or a number such as `60`. Guide: [FPS Control](docs/guides/fingerprint/FPS_CONTROL.md).
+- `--bot-fps` (ENT Tier2): Control the timestamp cadence of `requestAnimationFrame` callbacks. Accepts `profile`, `real`, or a number such as `60`. Actual callback frequency, `performance.now()`, and `Date.now()` follow the host; use `real` when they must agree with frame timestamps. Guide: [FPS Control](docs/guides/fingerprint/FPS_CONTROL.md).
 <a id="--bot-video-fps"></a>
 <a id="flag-bot-video-fps"></a>
 - `--bot-video-fps=<actual>[:<reported>]` (ENT Tier2): Control video playback cadence separately from media FPS reporting on profiles with Video FPS Control enabled. Examples: `1`, `1:30`, `1:real`. Guide: [FPS Control](docs/guides/fingerprint/FPS_CONTROL.md#video-fps-control).
@@ -850,7 +850,7 @@ Runtime toggles that don’t rely on profile `configs` but still override behavi
 <a id="flag-bot-storage-quota"></a>
 - `--bot-storage-quota=profile|real|<bytes>`: Control the storage quota policy. Guide: [Storage and Memory](docs/guides/fingerprint/STORAGE_QUOTA.md).
 <a id="flag-bot-time-scale"></a>
-- `--bot-time-scale` (ENT Tier2): Float below `1.0` for timing scale policy. Guide: [Performance Fingerprinting](docs/guides/fingerprint/PERFORMANCE.md).
+- `--bot-time-scale` (ENT Tier2): Scales `performance.now()` relative to wall-clock time. Supported range `0.80` to `0.99`, for example `0.92`. Guide: [Performance Fingerprinting](docs/guides/fingerprint/PERFORMANCE.md).
 <a id="flag-bot-time-seed"></a>
 - `--bot-time-seed` (ENT Tier2): Integer seed (1-UINT32_MAX) for reproducible execution timing policy. `0` disables the feature. Guide: [Performance Fingerprinting](docs/guides/fingerprint/PERFORMANCE.md).
 <a id="flag-bot-performance-timing"></a>

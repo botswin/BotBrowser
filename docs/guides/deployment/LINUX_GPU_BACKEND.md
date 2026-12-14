@@ -1,6 +1,6 @@
 # Linux GPU Backend Selection
 
-> Choose the right software rendering backend on Linux servers so WebGL1, WebGL2, and WebGPU stay available with consistent output, without depending on deprecation-gated Chromium flags. CPU behavior varies significantly by deployment mode, see the profile table below for realistic expectations.
+> Choose the software rendering backend on Linux servers without a GPU. BotBrowser's built-in software rendering is the default and keeps WebGL, WebGL2, and WebGPU available with consistent output. System Mesa (llvmpipe) is an opt-in alternative for faster WebGL rendering.
 
 ---
 
@@ -11,7 +11,7 @@
 - **Ubuntu 20.04 or later** (22.04 recommended). Debian 11/12 also works.
 - **BotBrowser Ubuntu binary** installed via `.deb` or the install script. See [Installation Guide](../../../INSTALLATION.md).
 - **A profile file** (`.enc` for production).
-- **Xvfb** for headless servers. See [Headless Server Setup](HEADLESS_SERVER_SETUP.md).
+- **Xvfb** for headed sessions on servers. See [Headless Server Setup](HEADLESS_SERVER_SETUP.md).
 
 > **Note:** Ubuntu/Linux binaries require an ENT Plan Tier 1 or higher subscription. `--bot-gpu-emulation` requires ENT Tier 2.
 
@@ -21,20 +21,9 @@
 
 ## Quick Start
 
-### 1. Install Mesa software rendering packages
+### Default: built-in software rendering
 
-```bash
-sudo apt-get update
-sudo apt-get install -y \
-    libgl1-mesa-dri \
-    libglx-mesa0 \
-    libegl-mesa0 \
-    libvulkan1
-```
-
-### 2. Launch BotBrowser with the Mesa llvmpipe backend
-
-For the default (new) headless mode, no `DISPLAY` is required:
+No GPU flags are needed. On a host without a GPU, BotBrowser uses its built-in software rendering in both headed and headless sessions:
 
 ```bash
 chromium-browser \
@@ -42,24 +31,30 @@ chromium-browser \
     --no-sandbox \
     --user-data-dir="$(mktemp -d)" \
     --bot-profile="/path/to/profile.enc" \
-    --use-angle=gl \
-    --bot-gpu-emulation=false \
     --proxy-server=socks5://user:pass@proxy.example.com:1080
 ```
 
-For a headed / Xvfb session (screenshots, manual QA, or the legacy `--headless=old` path), run without `--headless` and provide an Xvfb display:
+WebGL, WebGL2, and WebGPU stay available, and rendering output is the same across headed and headless sessions and across hosts. This is deliberate: BotBrowser keeps the built-in path even when Mesa is installed, so installing or removing system graphics packages does not change your output.
+
+### Optional: system Mesa (llvmpipe) for faster WebGL
+
+Install the Mesa packages and add `--use-angle=gl`:
 
 ```bash
-DISPLAY=:10.0 chromium-browser \
+sudo apt-get update
+sudo apt-get install -y libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+
+chromium-browser \
+    --headless \
     --no-sandbox \
     --user-data-dir="$(mktemp -d)" \
     --bot-profile="/path/to/profile.enc" \
-    --use-angle=gl \
-    --bot-gpu-emulation=false \
-    --proxy-server=socks5://user:pass@proxy.example.com:1080
+    --use-angle=gl
 ```
 
-`--use-angle=gl` routes ANGLE through the system OpenGL stack, and Mesa loads `llvmpipe` (its multi-threaded LLVM JIT rasterizer) automatically when no hardware GPU is present. `--bot-gpu-emulation=false` tells BotBrowser to let the real GL driver render WebGL output while keeping Canvas 2D noise and the `--bot-noise-seed` variance layer active.
+With `--use-angle=gl`, WebGL rendering runs on Mesa llvmpipe. In our tests on a Debian 12 container without a GPU, WebGL-heavy pages rendered roughly 1.7 to 2 times faster than with the default. The GPU vendor and renderer reported to pages still come from the profile.
+
+Do not add `--bot-gpu-emulation=false` to this setup. See [`--bot-gpu-emulation` modes](#gpu-emulation-modes).
 
 ---
 
@@ -67,50 +62,29 @@ DISPLAY=:10.0 chromium-browser \
 
 ## How It Works
 
-Servers without a physical GPU have three different software rendering paths available through Chromium. They are not equivalent.
-
 <a id="backend-comparison"></a>
 
 ### Backend Comparison
 
-| Backend | Required Flags | WebGPU adapter | WebGL1 | WebGL2 | Forward compatible |
-|---------|----------------|----------------|--------|--------|--------------------|
-| **Mesa llvmpipe** (recommended) | `--use-angle=gl --bot-gpu-emulation=false` | yes | yes | yes | yes |
-| SwiftShader | `--disable-gpu --enable-unsafe-swiftshader --use-gl=angle --ignore-gpu-blocklist` | yes | yes | yes | deprecated and unsafe-gated |
-| Mesa lavapipe (bare metal, Ubuntu 22.04) | `--use-angle=vulkan --enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE` | no (null) | yes | no | yes on Ubuntu 24.04+ |
-| Mesa lavapipe (Docker, any distro) | same as above | no (null) | no | no | not production-viable |
-| Bare `--disable-gpu` (no other flags) | `--disable-gpu` alone | no (null) | no | no | yes but unusable |
+| Setup | Flags | WebGL / WebGL2 | WebGPU adapter | Output |
+|-------|-------|----------------|----------------|--------|
+| **Built-in software rendering** (default) | none | yes | yes | Same across headed, headless, and hosts |
+| **Mesa llvmpipe** | `--use-angle=gl` | yes | yes (adapter and device) | WebGL image output and some WebGL2 values differ from the default |
+| Mesa lavapipe (bare metal) | `--use-angle=vulkan --enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE` | WebGL1 only on Ubuntu 22.04 | no | not production-viable |
+| Mesa lavapipe (Docker) | same as above | no | no | not production-viable |
+| `--bot-gpu-emulation=false` | `--bot-gpu-emulation=false` | can be unavailable on software-rendered hosts | yes | not recommended without a GPU |
 
-Note: `navigator.gpu` (the property) is present on all five rows. The column above tracks whether `navigator.gpu.requestAdapter()` returns a usable adapter.
+Backend selection rules:
 
-**Mesa llvmpipe via ANGLE GL** is the recommended default. It uses ANGLE's OpenGL backend to talk to the system `libGL`, which Mesa binds to `llvmpipe` when no hardware GPU is present. WebGL1, WebGL2, and WebGPU entry points all stay available, and the configuration does not depend on any Chromium flag labelled `unsafe`.
+- **Without GPU flags**, BotBrowser always picks its built-in software rendering on a host without a GPU. Installed Mesa, EGL, or Vulkan packages do not change this.
+- **Any explicit GPU flag** (`--use-angle`, `--use-gl`, `--enable-gpu`, or `--disable-gpu`) turns off BotBrowser's automatic selection and uses what you specified.
+- **Switching backends changes WebGL output.** Different software rasterizers produce different pixels for the same shader. Canvas 2D output did not change in our tests, and the GPU identity reported to pages stays profile-controlled.
 
-**SwiftShader** remains functional on current Chromium but only through `--enable-unsafe-swiftshader`, which Chromium has publicly labelled as a deprecation-gated path. If that flag is removed in a future Chromium release, pipelines that still rely on SwiftShader will lose WebGL altogether. Migrating to Mesa llvmpipe ahead of any such change avoids a forced cutover.
+The legacy SwiftShader flag set (`--enable-unsafe-swiftshader`, `--use-gl=swiftshader`, `--ignore-gpu-blocklist`) is not needed with BotBrowser's default. The exception is `--bot-webgl=real` on Chromium 159 headless Linux without a GPU, see [Headless Server Setup](HEADLESS_SERVER_SETUP.md#troubleshooting).
 
-When the browser starts in profile WebGL mode on SwiftShader, it compiles and links shaders in parallel. This shortens shader-heavy page startup and keeps completion checks from occupying the renderer. Real WebGL mode keeps the host driver's native scheduling.
+**Mesa lavapipe** is the Vulkan software rasterizer. On Ubuntu 22.04 the packaged Mesa lacks Vulkan extensions ANGLE needs for WebGL2. Inside Docker, Vulkan driver loading is fragile and WebGL1 can also fail. Avoid this path.
 
-**Mesa lavapipe** is the Vulkan software rasterizer. On Ubuntu 22.04 the packaged Mesa (23.2) does not ship every Vulkan extension ANGLE needs for WebGL2, so WebGL2 context creation fails on bare metal (WebGL1 still works, but `navigator.gpu.requestAdapter()` returns null). Inside Docker containers Vulkan ICD loading is additionally fragile, and lavapipe commonly fails to come up at all, so WebGL1 also stops working. On Ubuntu 24.04 with Mesa 24.2 or later the bare-metal story improves, but the container behavior is still unreliable today.
-
-**Bare `--disable-gpu`** without any other flags disables WebGPU adapter discovery and both WebGL contexts on current Chromium. If you had a working `--disable-gpu` based setup before, it was only working because SwiftShader unsafe-gated flags were present alongside it.
-
-<a id="cpu-profile"></a>
-
-### CPU profile: headed vs headless
-
-Measured on an Ubuntu 22.04 x86_64 server with a standard Windows 11 profile, 25-30 second Canvas 2D + WebGL2 workload, `ps pcpu` summed across all Chromium processes, two repeat runs averaged:
-
-| Mode | Backend | CPU mean | Notes |
-|------|---------|----------|-------|
-| Headed (`Xvfb`) | SwiftShader | ~999% | baseline |
-| Headed (`Xvfb`) | Mesa llvmpipe | ~513% | about 49% lower than SwiftShader |
-| Headed (`Xvfb`) | Mesa lavapipe | ~153% | WebGL2 disabled, not a valid production option |
-| Headless (default) | SwiftShader (with full unsafe-gated set) | 713.5% | baseline |
-| Headless (default) | Mesa llvmpipe | 713.3% | roughly equal, RSS peak ~100 MB higher |
-
-The primary reason to choose Mesa llvmpipe is **consistent WebGL / WebGL2 / WebGPU availability without relying on `--enable-unsafe-*` flags**, not CPU. Two supporting observations about CPU:
-
-1. **In the default headless mode, the CPU cost of SwiftShader and Mesa llvmpipe is essentially identical.** Under headless compositing, rendering goes into an offscreen buffer regardless of the backend, so the Canvas / WebGL workload itself dominates. Don't expect CPU savings when migrating if you were already running the new headless mode.
-2. **In headed mode (real Xvfb session, screenshot workflows, or the legacy `--headless=old` path), Mesa llvmpipe runs at roughly half the CPU of SwiftShader** for the same workload. If any part of your pipeline is headed, the resource gain is real.
+**Bare `--disable-gpu`** disables WebGL and the WebGPU adapter on current Chromium. Do not use it.
 
 ---
 
@@ -122,10 +96,10 @@ The primary reason to choose Mesa llvmpipe is **consistent WebGL / WebGL2 / WebG
 
 ### Migrate from a SwiftShader + `--disable-gpu` setup
 
-A common legacy configuration uses `--disable-gpu` paired with several escape-hatch flags to keep SwiftShader working on modern Chromium:
+A common legacy configuration:
 
 ```bash
-# Legacy, works but depends on unsafe-gated, deprecated flags
+# Legacy: not needed with BotBrowser
 chromium-browser \
     --disable-gpu \
     --enable-unsafe-swiftshader \
@@ -136,70 +110,55 @@ chromium-browser \
     --bot-profile="/path/to/profile.enc"
 ```
 
-Replace with:
+Replace with the default:
 
 ```bash
-# Recommended: Mesa llvmpipe via ANGLE GL
 chromium-browser \
     --headless \
-    --use-angle=gl \
-    --bot-gpu-emulation=false \
     --bot-profile="/path/to/profile.enc"
 ```
 
-Flags to remove when you migrate:
+Add `--use-angle=gl` only if you want the Mesa llvmpipe path.
+
+Flags to remove:
 
 | Remove | Reason |
 |--------|--------|
-| `--disable-gpu` | On current Chromium it disables WebGPU adapter discovery and both WebGL contexts, and it wins over `--use-angle=gl` regardless of headed / headless mode. Keeping it means Mesa llvmpipe never takes effect. |
-| `--enable-unsafe-swiftshader` | Unsafe-gated, only needed to keep SwiftShader alive. Remove once you leave SwiftShader. |
-| `--use-gl=swiftshader` | Explicit SwiftShader opt-in, superseded when you switch to Mesa llvmpipe. |
-| `--use-gl=angle` | Older flag form superseded by `--use-angle=gl` in current Chromium. Keeping both risks conflicting selection of the ANGLE backend. |
-| `--ignore-gpu-blocklist` | No longer needed: Mesa llvmpipe is not on the blocklist. |
-| `--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE` | Pins the Vulkan (lavapipe) path, which disables WebGL2 on Ubuntu 22.04 bare metal and collapses WebGL entirely inside Docker. |
-| `--use-angle=vulkan` | Same reason, forces the lavapipe path. |
+| `--disable-gpu` | Disables WebGL and WebGPU, and overrides BotBrowser's backend selection. |
+| `--enable-unsafe-swiftshader` | Not needed; BotBrowser's default keeps WebGL available. |
+| `--use-gl=swiftshader`, `--use-gl=angle` | Explicit backend flags turn off automatic selection. |
+| `--ignore-gpu-blocklist` | Not needed with the default or `--use-angle=gl`. |
+| `--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE`, `--use-angle=vulkan` | Forces the lavapipe path. |
 | `--disable-vulkan-surface` | Only relevant to the Vulkan path. |
+| `--bot-gpu-emulation=false` | Leaves GPU setup to Chromium, which can make WebGL unavailable on software-rendered hosts. |
 
-Flags you keep:
-
-- `--headless` (the browser's default headless mode is already the `new` implementation, no explicit value needed)
-- `--no-sandbox` (if you were using it)
-- All `--bot-*` flags, including `--bot-profile`, `--bot-noise-seed`, `--bot-webrtc-ice`, `--bot-inject-random-history`, etc.
-- `--proxy-server`, `--proxy-ip`, `--user-data-dir`
+Keep `--headless`, `--no-sandbox` (if used), all `--bot-*` flags, `--proxy-server`, and `--user-data-dir`.
 
 <a id="gpu-emulation-modes"></a>
 
 ### `--bot-gpu-emulation` modes
 
-`--bot-gpu-emulation` accepts three values:
-
 | Value | Behavior |
 |-------|----------|
-| `false` | Disable BotBrowser's GPU emulation. Hand WebGL rendering to the real GL driver (Mesa llvmpipe via ANGLE GL on Linux). Recommended for the Linux software-rendering path described above. |
-| `true` (default) | Standard emulation mode. Historical default and unchanged. |
-| `priority` | Standard emulation plus prioritized GPU/WebGPU command-buffer scheduling. Opt-in mode for workloads running many concurrent BrowserContexts under one browser instance, where GPU work from sibling contexts can otherwise stall latency-sensitive challenges. |
-
-When to use `priority`:
-
-- Running high-concurrency automation (for example, one browser instance with 20+ per-context fingerprints under residential proxies) and observing GPU/WebGPU work delays affecting interactive challenges.
-- Default behavior is unchanged. Existing setups continue to use the standard `true` mode unless they explicitly opt in.
+| `true` (default) | Standard GPU emulation. Use this for profile-backed sessions. |
+| `priority` | Standard emulation plus prioritized GPU and WebGPU command scheduling. For many concurrent BrowserContexts in one browser instance, where GPU work from sibling contexts can delay latency-sensitive pages. |
+| `false` | BotBrowser does not apply its GPU emulation or backend configuration, and Chromium's native GPU behavior applies. On software-rendered hosts, including Mesa llvmpipe with `--use-angle=gl`, Chromium can then block WebGL. Not recommended on hosts without a GPU. |
 
 ```bash
 chromium-browser \
     --headless \
     --no-sandbox \
-    --use-angle=gl \
     --bot-gpu-emulation=priority \
     --bot-profile="/path/to/profile.enc"
 ```
 
-Combine with the Linux software-rendering setup as needed: `priority` operates on the GPU scheduler layer and is independent from the GL backend selection. If you have already moved to `--bot-gpu-emulation=false` for Mesa llvmpipe, you do not need `priority` because the real GL driver handles GPU work directly.
+`priority` works with both the default backend and `--use-angle=gl`.
 
 <a id="docker-deployment"></a>
 
 ### Docker deployment
 
-Add the Mesa packages to your Dockerfile and pass the two backend flags at launch. Example fragment for an image based on [Docker Deployment](DOCKER_DEPLOYMENT.md):
+The default backend needs no extra graphics packages. For the Mesa path, add the Mesa packages to your Dockerfile. Example fragment for an image based on [Docker Deployment](DOCKER_DEPLOYMENT.md):
 
 ```dockerfile
 FROM --platform=linux/amd64 ubuntu:22.04
@@ -213,7 +172,7 @@ RUN apt-get update && apt-get install -y \
     libgtk-3-0 libpangocairo-1.0-0 libpango-1.0-0 \
     libwayland-client0 libwayland-server0 libdbus-1-3 \
     libatspi2.0-0 libasound2 libxss1 fonts-liberation libcurl4 \
-    libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libvulkan1 \
+    libgl1-mesa-dri libglx-mesa0 libegl-mesa0 \
     xvfb curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
@@ -229,7 +188,6 @@ chromium-browser \
     --headless \
     --no-sandbox \
     --use-angle=gl \
-    --bot-gpu-emulation=false \
     --bot-profile=/app/profiles/profile.enc \
     --user-data-dir="$(mktemp -d)" \
     --remote-debugging-port=9222
@@ -243,29 +201,22 @@ docker run --rm --shm-size=2g your-botbrowser-image
 
 <a id="with-noise-seed"></a>
 
-### Keeping `--bot-noise-seed` reproducibility under Mesa llvmpipe
+### Keeping `--bot-noise-seed` reproducibility
 
-`--bot-gpu-emulation=false` turns off BotBrowser's internal WebGL noise layers, but it does not disable the global noise RNG or Canvas 2D noise. `--bot-noise-seed` continues to produce deterministic, seed-dependent output for Canvas 2D, WebGL readback, text metrics, ClientRect measurements, and offline audio hashes:
+`--bot-noise-seed` stays deterministic on either backend: the same seed on the same backend repeats its output, and different seeds produce different output. Because WebGL output depends on the backend, keep the backend fixed across a fleet when you compare seeded WebGL results:
 
 ```bash
-# Same seed and backend: repeatable hashes for Canvas 2D and WebGL readback
-chromium-browser --use-angle=gl --bot-gpu-emulation=false \
+chromium-browser --use-angle=gl \
     --bot-noise-seed=100 --bot-profile="/path/to/profile.enc" ...
-
-# Different seed: different, stable hashes
-chromium-browser --use-angle=gl --bot-gpu-emulation=false \
-    --bot-noise-seed=200 --bot-profile="/path/to/profile.enc" ...
 ```
 
-The reproducibility contract described in [Noise Seed Reproducibility](../fingerprint/NOISE_SEED_REPRODUCIBILITY.md) is unchanged when you switch to Mesa llvmpipe.
+See [Noise Seed Reproducibility](../fingerprint/NOISE_SEED_REPRODUCIBILITY.md).
 
 <a id="verify-backend"></a>
 
 ### Verify the active backend
 
-Open `chrome://gpu` inside the running session and look at the "Graphics Feature Status" table. Under Mesa llvmpipe, the WebGL, WebGL2, and WebGPU rows should report `Software only (via ANGLE/OpenGL)` rather than `Disabled`. The top of the same page also shows the active ANGLE and driver string, which lets you confirm Mesa llvmpipe is in use.
-
-For a deployment smoke test that does not require visual inspection, run your existing Playwright or Puppeteer flow against the new flag set and confirm it completes without the WebGL-related launch errors you may have seen under a broken backend. See [Playwright](../getting-started/PLAYWRIGHT.md) and [Puppeteer](../getting-started/PUPPETEER.md) for launch patterns.
+Open `chrome://gpu` in the running session and check the GL renderer string near the top: it names SwiftShader for the default and llvmpipe for the Mesa path. Pages cannot tell you this, because the WebGL vendor and renderer they see come from the profile.
 
 ---
 
@@ -273,59 +224,34 @@ For a deployment smoke test that does not require visual inspection, run your ex
 
 ## Troubleshooting
 
-### `navigator.gpu.requestAdapter()` returns `null`, and WebGL1 + WebGL2 both fail
+### WebGL is unavailable
 
-`navigator.gpu` itself (the property) is still present, but no adapter can be acquired and neither `getContext('webgl')` nor `getContext('webgl2')` succeeds. Two common causes:
+- **`--bot-gpu-emulation=false` is set.** Chromium's native GPU behavior then applies, which can block WebGL on software-rendered hosts. Remove it.
+- **`--disable-gpu` is set.** Remove it.
+- **You are on the Vulkan (lavapipe) path.** Remove `--use-angle=vulkan` and `--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE`.
+- **Chromium 159 headless with `--bot-webgl=real`.** Add `--enable-unsafe-swiftshader`, see [Headless Server Setup](HEADLESS_SERVER_SETUP.md#troubleshooting).
 
-- **`--disable-gpu` is present on its own** (without the unsafe-gated SwiftShader flags alongside it). On current Chromium it disables WebGPU adapter discovery and both WebGL contexts, and it wins over `--use-angle=gl` regardless of mode, so adding the Mesa flag without removing `--disable-gpu` does not help.
-- **You are on the Vulkan (lavapipe) path inside a Docker container.** Vulkan ICD loading under container isolation is fragile, and lavapipe frequently fails to come up at all, leaving the adapter null and WebGL unusable.
+### Mesa is installed but `chrome://gpu` still shows SwiftShader
 
-Fix:
-
-- Remove `--disable-gpu`.
-- Remove `--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE`, `--use-angle=vulkan`, `--use-gl=swiftshader`, `--use-gl=angle`.
-- Keep only `--use-angle=gl --bot-gpu-emulation=false`.
-
-### WebGL1 works, `canvas.getContext('webgl2')` returns `null`, and `requestAdapter()` also returns `null`
-
-You are on the Vulkan (lavapipe) path on a **bare-metal** Linux host (not Docker). On bare metal, lavapipe comes up far enough to serve WebGL1, but your distribution's Mesa version does not advertise every Vulkan extension ANGLE needs for WebGL2, and the WebGPU adapter also fails to initialize. Common on Ubuntu 22.04 (Mesa 23.2). Ubuntu 24.04 with Mesa 24.2+ fixes the extension coverage, but most production fleets are still on 22.04.
-
-- Remove `--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE`.
-- Remove `--use-angle=vulkan`.
-- Switch to `--use-angle=gl` (Mesa llvmpipe via ANGLE GL covers WebGL2 and WebGPU even on Ubuntu 22.04).
+Expected. BotBrowser uses its built-in software rendering by default even when Mesa is installed. Installing more packages (for example `libegl1` or `libvulkan1`) does not change this. Add `--use-angle=gl` to use Mesa.
 
 ### `libGL error: failed to load driver: swrast`
 
-Mesa userspace is missing.
+Mesa userspace is missing for the `--use-angle=gl` path:
 
 ```bash
 sudo apt-get install -y libgl1-mesa-dri libglx-mesa0 libegl-mesa0
 ```
 
-### `chrome://gpu` still shows SwiftShader after the migration
+### WebGL pixel output changed after switching backends
 
-Some flag is forcing SwiftShader back. Check for and remove:
-
-- `--use-gl=swiftshader`
-- `--enable-unsafe-swiftshader`
-- `--disable-gpu`
-
-Restart the process: flag changes are only read at launch.
-
-### CPU did not drop after migrating
-
-You are running in the default headless mode, and your workload is dominated by the cost of the Canvas / WebGL work itself rather than the GL backend. This matches the measurements in the [CPU profile table](#cpu-profile) above: the two backends run at nearly identical CPU in the default headless path. The primary value of the migration is consistent WebGL / WebGPU availability and a smaller, forward-compatible flag set. CPU reductions appear in headed / Xvfb / legacy-headless scenarios.
-
-### WebGL pixel output changed after migrating
-
-Expected. Different software rasterizers produce different pixel output for the same shader, so the exact bytes coming out of `readPixels` or `toDataURL` will differ between SwiftShader and Mesa llvmpipe. Fingerprint identity fields exposed to the web (User-Agent, platform, UNMASKED vendor and renderer strings) stay controlled by your profile and are unchanged by the migration. `--bot-noise-seed` reproducibility behavior is also unchanged: same seed still produces the same output on the new backend, different seeds still produce different output.
+Expected. Different software rasterizers produce different pixel output for the same shader, so `readPixels` and `toDataURL` results differ between the default backend and Mesa llvmpipe. Some WebGL2 values differ as well. The GPU identity reported to pages and `--bot-noise-seed` determinism are unchanged, and Canvas 2D output did not change in our tests.
 
 ---
 
 <a id="related-documentation"></a>
 
 ## Related Documentation
-
 
 - [Headless Server Setup](HEADLESS_SERVER_SETUP.md) - base Xvfb and system package setup
 - [Docker Deployment](DOCKER_DEPLOYMENT.md) - full container template

@@ -124,11 +124,11 @@ chromium-browser \
 
 | Problem | Solution |
 |---------|----------|
-| `requestAdapter()` returns `null` | On headless Linux servers, ensure GPU emulation is active (default). If you set `--bot-gpu-emulation=false`, use `--use-angle=gl` with `libgl1-mesa-dri` installed so ANGLE picks up Mesa llvmpipe. Do not add `--disable-gpu`: it disables WebGPU adapter discovery on current Chromium. Full backend matrix in [Linux GPU Backend Selection](../deployment/LINUX_GPU_BACKEND.md). |
+| `requestAdapter()` returns `null` | On headless Linux servers, keep the default backend. Do not add `--disable-gpu`: it disables WebGPU adapter discovery on current Chromium. Full backend matrix in [Linux GPU Backend Selection](../deployment/LINUX_GPU_BACKEND.md). |
 | WebGPU shows host GPU info | Check that `--bot-webgpu` is set to `profile` (default) and not `real`. |
 | `requestDevice()` rejects a limit that the page requested | Compare the request with the active profile's declared limit. In `profile` mode, the profile claim is the upper bound even when the host can provide more. |
 | One context sees another context's adapter limits | Set `--bot-webgpu` in each context's `botbrowserFlags` before its first page is created. WebGPU claims are per-context. |
-| High CPU during WebGPU operations | Expected on software-rendered environments. See [Linux GPU Backend Selection](../deployment/LINUX_GPU_BACKEND.md#cpu-profile) for CPU behavior across SwiftShader, Mesa llvmpipe, and lavapipe. |
+| High CPU during WebGPU operations | Expected on software-rendered environments. See [Linux GPU Backend Selection](../deployment/LINUX_GPU_BACKEND.md#backend-comparison) for the available backends. |
 
 ---
 
@@ -138,7 +138,7 @@ chromium-browser \
 
 - [WebGL Fingerprint Protection](WEBGL.md). Control WebGL parameters and rendering consistency.
 - [Canvas Fingerprint Protection](CANVAS.md). Deterministic noise for Canvas 2D rendering.
-- [Linux GPU Backend Selection](../deployment/LINUX_GPU_BACKEND.md). Pick and migrate between Mesa llvmpipe, SwiftShader, and lavapipe software rendering backends on Linux servers.
+- [Linux GPU Backend Selection](../deployment/LINUX_GPU_BACKEND.md). Default built-in software rendering and the optional Mesa path on Linux servers.
 - [Performance Optimization](../deployment/PERFORMANCE_OPTIMIZATION.md). General performance tuning for production workloads.
 - [`--bot-webgpu`](../../../CLI_FLAGS.md#flag-bot-webgpu). CLI values and availability.
 

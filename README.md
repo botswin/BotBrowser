@@ -227,7 +227,7 @@ Product overview, engineering design, FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md).
 | Always-active windows (anti-focus-tracking) | [Active Window](ADVANCED_FEATURES.md#active-window-emulation) | [Guide](docs/guides/fingerprint/ACTIVE_WINDOW.md) |
 | Custom HTTP headers (CLI + CDP) | [--bot-custom-headers](CLI_FLAGS.md#flag-bot-custom-headers) | [Guide](docs/guides/network/CUSTOM_HTTP_HEADERS.md) |
 | Plaintext storage access (cookies, localStorage) | [Storage Access](examples/storage-access/) | [Guide](docs/guides/identity/STORAGE_ACCESS.md) |
-| Precision FPS simulation | [--bot-fps](CLI_FLAGS.md#flag-bot-fps) | [Guide](docs/guides/fingerprint/FPS_CONTROL.md) |
+| Frame timestamp cadence | [--bot-fps](CLI_FLAGS.md#flag-bot-fps) | [Guide](docs/guides/fingerprint/FPS_CONTROL.md) |
 | Timing scale (performance.now compression) | [--bot-time-scale](CLI_FLAGS.md#flag-bot-time-scale) | [Guide](docs/guides/fingerprint/PERFORMANCE.md) |
 | Window/screen dimension control | [--bot-window](CLI_FLAGS.md#flag-bot-window) | [Guide](docs/guides/fingerprint/SCREEN_WINDOW.md) |
 | Mobile screen orientation control | [--bot-orientation](CLI_FLAGS.md#flag-bot-orientation) | [Guide](docs/guides/platform/DEVICE_EMULATION.md) |

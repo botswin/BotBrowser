@@ -49,7 +49,7 @@ BotBrowser performance is influenced by several factors:
 
 2. **Profile loading.** Each profile contains fingerprint data (fonts, GPU info, screen properties) that controls the browser's protected identity. Loading happens once at startup. Keeping profiles on fast local storage (SSD) reduces startup time.
 
-3. **GPU rendering.** On servers without a physical GPU, BotBrowser automatically selects the best available software rendering backend. If your system has GPU or GL drivers installed (e.g., Mesa on Linux), BotBrowser will use them for better performance. Otherwise it falls back to its built-in software renderer. You can control this with [`--bot-gpu-emulation`](../../../CLI_FLAGS.md#flag-bot-gpu-emulation) (ENT Tier2). For Linux-specific backend selection (Mesa llvmpipe vs SwiftShader vs lavapipe) and the flags to remove when migrating off `--disable-gpu`, see [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md).
+3. **GPU rendering.** On servers without a physical GPU, BotBrowser uses its built-in software rendering by default, in both headed and headless sessions, so output stays the same across hosts. Installed Mesa drivers are not picked up automatically. On Linux, add `--use-angle=gl` to render WebGL with Mesa llvmpipe, which is faster for WebGL-heavy pages but changes WebGL image output. For backend selection and the flags to remove when migrating off `--disable-gpu`, see [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md).
 
    When the browser starts in profile WebGL mode on a software-rendered host, it compiles and links shaders in parallel. Shader-heavy pages reach a usable state sooner, and completion checks stay responsive under load. Real WebGL mode leaves shader scheduling with the host driver.
 
@@ -214,27 +214,27 @@ Tips for reducing memory consumption:
 
 ### GPU rendering backend on Linux
 
-On headless Linux servers without a physical GPU, BotBrowser automatically detects and uses your system's GL drivers (e.g., Mesa GL drivers) when available. This typically delivers better performance than the built-in fallback renderer.
+On Linux servers without a physical GPU, BotBrowser uses its built-in software rendering by default, even when Mesa is installed. This keeps rendering output the same across headed and headless sessions and across hosts. To render WebGL with Mesa llvmpipe instead, install the Mesa packages and add `--use-angle=gl`:
 
 ```bash
-# Default: BotBrowser auto-detects the best backend (recommended)
+# Default: built-in software rendering, consistent output
 chromium-browser \
     --headless \
     --bot-profile="/path/to/profile.enc" \
     --user-data-dir="$(mktemp -d)"
 
-# If you have your own GPU or GL driver and want BotBrowser
-# to skip all rendering backend configuration:
+# Opt in to Mesa llvmpipe for faster WebGL rendering
+sudo apt-get install -y libgl1-mesa-dri libglx-mesa0 libegl-mesa0
 chromium-browser \
     --headless \
     --bot-profile="/path/to/profile.enc" \
-    --bot-gpu-emulation=false \
+    --use-angle=gl \
     --user-data-dir="$(mktemp -d)"
 ```
 
-When `--bot-gpu-emulation=false` is set, BotBrowser does not configure any GPU rendering flags. Chrome's own GPU process handles backend selection. WebGL and Canvas fingerprint protection still work normally.
+With `--use-angle=gl`, WebGL-heavy pages rendered roughly 1.7 to 2 times faster in our tests on a Debian 12 container. The GPU vendor and renderer reported to pages still follow the profile, but WebGL image output and some WebGL2 values differ from the default backend, so keep one backend across a fleet.
 
-> **Note:** If you disable GPU emulation and your system has no GL drivers, WebGL may become unavailable. Ensure your environment provides GPU or GL support (e.g., `apt install mesa-utils libegl-mesa0 mesa-vulkan-drivers` on Debian/Ubuntu).
+> **Note:** Do not set `--bot-gpu-emulation=false` on hosts without a GPU. BotBrowser then leaves GPU setup to Chromium's native behavior, which can block WebGL on software-rendered hosts, with or without `--use-angle=gl`. See [`--bot-gpu-emulation` modes](LINUX_GPU_BACKEND.md#gpu-emulation-modes).
 
 ### Optimized browser flags for production
 
@@ -256,15 +256,15 @@ chromium-browser \
 
 ### Debian vs Ubuntu for headless browser performance
 
-The distribution name is not the variable that decides headless performance; the Mesa version is. BotBrowser ships one Linux binary for both, and the rendering backend it selects comes from the installed GL/Vulkan stack, so a Debian 12 host with Mesa 22.3 and an Ubuntu 22.04 host with Mesa 23.2 land on the same software-rendering path and measure within noise of each other.
+With BotBrowser's default backend, neither the distribution nor its Mesa version decides the rendering path. BotBrowser ships one Linux binary for both, and by default it uses the same built-in software rendering on both, so a Debian 12 host and an Ubuntu 22.04 host land on the same rendering path. The Mesa version only matters when you opt in to a system backend with `--use-angle`.
 
 What actually differs:
 
-- **Ubuntu 22.04** ships Mesa 23.2, whose Vulkan coverage is too small for ANGLE's WebGL2 path on bare metal. Stay on the default auto-detection (llvmpipe via ANGLE GL) and do not pin `--use-angle=vulkan --enable-features=Vulkan,...`.
+- **Ubuntu 22.04** ships Mesa 23.2, whose Vulkan coverage is too small for ANGLE's WebGL2 path on bare metal. Use the default backend or `--use-angle=gl`, and do not pin `--use-angle=vulkan --enable-features=Vulkan,...`.
 - **Ubuntu 24.04 and later** ship Mesa 24.0 or newer, whose Vulkan coverage includes the extensions ANGLE needs, so lavapipe becomes usable on bare metal.
 - **Debian 11/12** is supported and behaves like the Ubuntu release with the same Mesa generation. Debian 11 (Mesa 20/21) is the weakest option; Debian 12 is the practical floor.
 
-Pick the release that gives you the newer Mesa, install the same `libnss3`/`libgbm1`/`libgtk-3-0` set as on Ubuntu, and keep BotBrowser's default backend selection. Backend benchmarks, flags to remove, and per-path measurements are in [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md).
+Install the same `libnss3`/`libgbm1`/`libgtk-3-0` set on either distribution and keep BotBrowser's default backend. If you opt in to Mesa, prefer the release with the newer Mesa. Backend benchmarks, flags to remove, and per-path measurements are in [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md).
 
 ---
 
@@ -279,7 +279,7 @@ Pick the release that gives you the newer Mesa, install the same `libnss3`/`libg
 | CPU spikes during idle | Disable background features: `--disable-background-networking`, `--disable-sync`. |
 | Slow screenshot capture | Ensure a virtual display is running on Linux. Consider reducing profile screen resolution for faster rendering. |
 | Profile loading takes too long | Store profiles on SSD, not network-mounted storage. Profile files are small but read on every startup. |
-| GPU process consuming CPU | Install Mesa GL drivers (`apt install libegl-mesa0 mesa-utils`) for better software rendering performance. If your server has a GPU, set `--bot-gpu-emulation=false` to use it directly. |
+| GPU process consuming CPU | On Linux, install Mesa (`libgl1-mesa-dri libglx-mesa0 libegl-mesa0`) and add `--use-angle=gl` for faster WebGL rendering. Installing Mesa alone does not change the backend. See [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md). |
 
 ---
 

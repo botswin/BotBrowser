@@ -24,7 +24,7 @@ chromium-browser \
 
 Frame rate is a privacy-relevant signal tied to display hardware, compositor timing, and media playback. BotBrowser provides two ENT Tier2 controls:
 
-- `--bot-fps` controls display/runtime frame-rate behavior such as `requestAnimationFrame` timing.
+- `--bot-fps` controls the frame timestamps that `requestAnimationFrame` callbacks receive.
 - `--bot-video-fps` controls video playback cadence and media FPS reporting for video-heavy workloads on profiles with Video FPS Control enabled.
 
 ---
@@ -45,7 +45,7 @@ chromium-browser \
   --bot-fps=profile
 ```
 
-The profile contains the target device's refresh rate, and BotBrowser matches `requestAnimationFrame` timing to that rate.
+The profile contains the target device's refresh rate, and `requestAnimationFrame` callback timestamps advance at that rate.
 
 ### Real Mode
 
@@ -57,7 +57,7 @@ chromium-browser \
   --bot-fps=real
 ```
 
-Useful when the host hardware matches the profile target.
+`requestAnimationFrame` timestamps, actual callback frequency, and `performance.now()` all follow the host and stay consistent with each other. Use this when the host hardware matches the profile target, or when a page compares frame timestamps with other clocks.
 
 ### Fixed FPS
 
@@ -75,7 +75,13 @@ chromium-browser \
   --bot-fps=120
 ```
 
-Frame timing and rendering intervals match the target FPS on any host hardware.
+Callback timestamps advance at the target FPS on any host hardware.
+
+<a id="scope"></a>
+
+### What `--bot-fps` changes
+
+`--bot-fps` sets the cadence of the timestamps passed to `requestAnimationFrame` callbacks. It does not change how often callbacks actually run, which follows the host's real rendering rate, and it does not change `performance.now()` or `Date.now()`. With `profile` or a fixed value, a page that compares callback timestamps with `performance.now()` can see the two advance at different rates. Use `--bot-fps=real` when they must agree.
 
 ---
 
@@ -123,7 +129,7 @@ The benchmark page includes a video-heavy CPU comparison: [Video FPS Control Ben
 
 ### Reproducing a 60Hz profile on mixed hardware
 
-Use `--bot-fps=60` when your deployment fleet includes high-refresh displays or headless hosts with inconsistent native timing.
+Use `--bot-fps=60` when your deployment fleet includes high-refresh displays or headless hosts with inconsistent native timing. Actual callback frequency still follows each host, see [What `--bot-fps` changes](#scope).
 
 ### Matching high-refresh profiles
 
@@ -197,7 +203,7 @@ await page.goto("https://example.com");
 To verify FPS control is active:
 
 1. Launch BotBrowser with a profile and visit a fingerprint testing site such as [BrowserLeaks](https://browserleaks.com/) or [CreepJS](https://abrahamjuliot.github.io/creepjs/).
-2. Confirm that the reported frame rate matches the `--bot-fps` value, not the host display's native refresh rate.
+2. Confirm that the frame rate derived from `requestAnimationFrame` timestamps matches the `--bot-fps` value. A frame rate derived from `performance.now()` or a callback counter reflects the host's real rendering rate.
 3. Compare results between `--bot-fps=60` and `--bot-fps=120` to confirm the display/runtime flag takes effect.
 4. For video workloads, compare CPU usage and visible video cadence with and without `--bot-video-fps`.
 
@@ -209,7 +215,7 @@ To verify FPS control is active:
 
 | Problem | Solution |
 |---|---|
-| Measured FPS drifts from configured value | Check CPU/GPU saturation on the host. Heavy rendering load can still introduce jitter around the target rate. |
+| Measured FPS drifts from configured value | `--bot-fps` sets callback timestamps only. Callback counts and `performance.now()` follow the host's real rendering rate, which drops under heavy load. Use `--bot-fps=real` if the measurements must agree. |
 | Profile says 120Hz but measured near 60Hz | Ensure `--bot-fps` is not pinned to `60` and confirm the active launch args in the running process. |
 | Video reports 30 FPS but visually updates slowly | This is expected for settings like `--bot-video-fps=1:30`; reported FPS and visual cadence are intentionally separate. |
 | Pixel sampling sees the lower video cadence | Pixel output follows the actual FPS. Use a higher actual value if frame-by-frame video pixels are part of the workflow. |
