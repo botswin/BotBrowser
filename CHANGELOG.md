@@ -2,6 +2,17 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-14]
+### Major
+- **Chromium Core -> 160.0.8195.7**: BotBrowser 160 is now available on the Chrome 160 early-stable release, carrying the protections of the current 158 and 159 releases. See [Linux GPU Backend Selection](docs/guides/deployment/LINUX_GPU_BACKEND.md) for the updated Linux rendering guidance.
+
+### Improvements
+- **Browser-Family Compatibility**: Updated supported browser-family profile behavior for Chromium 160, including the new Chromium 160 interfaces and request headers.
+
+### Compatibility Notes
+- Chromium 160 is an early stable release. BotBrowser 158 and 159 remain the recommended production lines.
+- BotBrowser 160 requires Chrome 160 profiles.
+
 ## [2026-12-12]
 ### Major
 - **Chromium Core -> 158.0.8127.109**: Updated the BotBrowser 158 release line with the latest validated Chromium 158 build.

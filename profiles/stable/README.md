@@ -1,25 +1,33 @@
 # BotBrowser Stable Profiles
 
-BotBrowser 150 and newer profiles are delivered through subscription or support at [support@botbrowser.io](mailto:support@botbrowser.io) or [@botbrowser_support](https://t.me/botbrowser_support), and are not published as public demo bundles in this repository.
+Profiles for BotBrowser 150 and newer are delivered through subscription. Contact [support@botbrowser.io](mailto:support@botbrowser.io) or [@botbrowser_support](https://t.me/botbrowser_support) to get them.
 
-| Release line | Matching BotBrowser build | Profile files |
-|--------------|---------------------------|---------------|
-| v159 | 159.0.8154.59 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v158 | 158.0.8127.109 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v157 | 157.0.8103.78 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v156 | 156.0.8078.47 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v155 | 155.0.8059.79 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v154 | 154.0.8037.99 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v153 | 153.0.8010.53 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v152 | 152.0.7977.76 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v151 | 151.0.7922.174 | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v150 | [150.0.7871.182](https://github.com/botswin/BotBrowser/releases/tag/150.0.7871.182) | Subscription profiles: [support@botbrowser.io](mailto:support@botbrowser.io), [@botbrowser_support](https://t.me/botbrowser_support) |
-| v149 | [149.0.7827.200](https://github.com/botswin/BotBrowser/releases/tag/149.0.7827.200) | Legacy public demo files: `chrome149_*.enc`, `webkit26_*.enc` |
-| v148 | [148.0.7778.97](https://github.com/botswin/BotBrowser/releases/tag/148.0.7778.97) | Legacy public demo files: `chrome148_*.enc` |
+Use a profile with the same major version as your BotBrowser binary. For example, v160 profiles require a v160 binary. Patch and minor versions can differ.
 
-Use a profile package with the matching BotBrowser major version. For example, v151 profiles require a v151 BotBrowser binary, and v154-v159 profiles require the corresponding BotBrowser major version. Patch and minor versions can differ.
+## Subscription Release Lines
 
-> **Access:** BotBrowser 150 and newer profile packages are available through subscription or support at [support@botbrowser.io](mailto:support@botbrowser.io) or [@botbrowser_support](https://t.me/botbrowser_support). Legacy demo profiles can still be launched via [CLI](../../INSTALLATION.md#download--installation) or [BotBrowser Control](https://github.com/botswin/BotBrowser-Control).
+| Release line | Latest BotBrowser build | Status |
+|--------------|-------------------------|--------|
+| v160 | 160.0.8195.7 | Early stable |
+| v159 | 159.0.8154.59 | Recommended |
+| v158 | 158.0.8127.109 | Recommended |
+| v157 | 157.0.8103.78 | Previous |
+| v156 | 156.0.8078.47 | Previous |
+| v155 | 155.0.8059.79 | Previous |
+| v154 | 154.0.8037.99 | Previous |
+| v153 | 153.0.8010.53 | Previous |
+| v152 | 152.0.7977.76 | Previous |
+| v151 | 151.0.7922.174 | Previous |
+| v150 | [150.0.7871.182](https://github.com/botswin/BotBrowser/releases/tag/150.0.7871.182) | Previous |
+
+## Legacy Public Demo Profiles
+
+| Release line | BotBrowser build | Demo files |
+|--------------|------------------|------------|
+| v149 | [149.0.7827.200](https://github.com/botswin/BotBrowser/releases/tag/149.0.7827.200) | `chrome149_*.enc`, `webkit26_*.enc` |
+| v148 | [148.0.7778.97](https://github.com/botswin/BotBrowser/releases/tag/148.0.7778.97) | `chrome148_*.enc` |
+
+Legacy demo profiles can be launched via [CLI](../../INSTALLATION.md#download--installation) or [BotBrowser Control](https://github.com/botswin/BotBrowser-Control).
 
 ---
 
