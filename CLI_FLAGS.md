@@ -44,7 +44,7 @@ Configuration priority remains CLI flags, then profile `configs`, then profile d
 
 Jump to [Profiles](#flag-group-profiles), [Network](#flag-group-network), [Session](#flag-group-session), [Identity](#flag-group-identity), [Display](#flag-group-display), [Rendering](#flag-group-rendering), or [Mirror](#flag-group-mirror).
 
-Each entry shows availability and the primary guide. The guide documents startup, BrowserContext, and runtime paths where supported.
+Each entry lists the flag's availability and its primary guide, which covers startup, BrowserContext, and runtime use where supported.
 
 <a id="flag-group-profiles"></a>
 ### Profiles and Startup
@@ -666,7 +666,7 @@ Flags that override profile-backed settings at runtime.
 
 #### Compatibility
 
-The `--bot-*` names in this guide are canonical. Existing commands that use the corresponding `--bot-config-*` spelling remain supported, so integrations can migrate incrementally. Use one spelling per option in a launch command.
+The `--bot-*` names are canonical. Existing commands that use the corresponding `--bot-config-*` spelling remain supported, so integrations can migrate incrementally. Use one spelling per option in a launch command.
 
 **Identity & Locale**
 

@@ -1,6 +1,6 @@
 # BotBrowser Installation Guide
 
-This guide provides step-by-step installation, troubleshooting, and deployment options across operating systems. Usage remains subject to the project [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md).
+Step-by-step installation, troubleshooting, and deployment options for every supported operating system. Usage remains subject to the project [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md).
 
 <a id="choosing-a-build"></a>
 

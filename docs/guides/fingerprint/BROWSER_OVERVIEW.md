@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-No technical prerequisites. This guide provides an overview of fingerprint-based tracking and how BotBrowser addresses it.
+No technical prerequisites.
 
 ---
 
@@ -24,8 +24,6 @@ chromium-browser \
 ## Overview
 
 Browser fingerprinting is a tracking technique that identifies users by collecting attributes from their browser and device. Unlike cookies, which store explicit identifiers that users can clear, fingerprinting assembles a composite identifier from dozens of properties that the browser exposes during normal operation. Users have no visibility into when this collection occurs and no standard mechanism to reset or opt out.
-
-This guide covers what BotBrowser protects, why the technique is classified as a privacy violation by standards bodies and regulators, and how BotBrowser's approach works.
 
 ---
 
