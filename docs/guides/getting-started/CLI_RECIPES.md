@@ -62,7 +62,7 @@ chromium-browser \
 
 ## How It Works
 
-This guide is a command cookbook. Pick the recipe that matches your scenario, then combine only the flags you need.
+Each recipe below targets one scenario. Pick the one that matches yours, then combine only the flags you need.
 
 <a id="proxy-configurations"></a>
 
@@ -407,7 +407,7 @@ For Per-Context Fingerprint, pass the same flag through `botbrowserFlags` when c
 
 ## Common Scenarios
 
-- Start from the Quick Start command and add only the cli recipes settings shown in this guide.
+- Start from the Quick Start command and add only the recipe settings your scenario needs.
 - Re-run the same test page at least twice with the same profile to confirm stable output.
 - Keep proxy, locale/timezone, and launch args documented so this setup is reproducible.
 

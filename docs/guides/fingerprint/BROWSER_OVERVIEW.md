@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-No technical prerequisites.
+None. The overview explains what browser fingerprinting collects, why it is a privacy concern, and how BotBrowser keeps a profile's signals consistent, so no setup is needed to follow it.
 
 ---
 

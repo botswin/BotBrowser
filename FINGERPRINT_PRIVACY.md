@@ -1,6 +1,6 @@
 # Browser Fingerprinting: A Recognized Privacy Threat
 
-This document compiles authoritative references from web standards bodies, major browser vendors, regulatory authorities, and academic research that classify browser fingerprinting as a privacy violation. It also presents empirical data on the scale and prevalence of fingerprint-based tracking across the web.
+Web standards bodies, major browser vendors, regulatory authorities, and academic research classify browser fingerprinting as a privacy violation. The references below collect those positions, along with empirical data on the scale and prevalence of fingerprint-based tracking across the web.
 
 ---
 

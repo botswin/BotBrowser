@@ -181,7 +181,7 @@ Continuous create/destroy cycle test (200 iterations):
 <a id="trimmed-build"></a>
 ## Trimmed Build: Linux x64 Short-Session Performance
 
-Controlled comparison of **BotBrowser 148 Standard Build** vs **BotBrowser 148 Trimmed Build** on the same Linux x64 host using the same benchmark matrix. For positioning, engineering design, when-to-choose guidance, and FAQ, see the [Trimmed Build product page](TRIMMED_BUILD.md). This section is the performance evidence.
+Controlled comparison of **BotBrowser 148 Standard Build** vs **BotBrowser 148 Trimmed Build** on the same Linux x64 host using the same benchmark matrix. For positioning, engineering design, when-to-choose guidance, and FAQ, see the [Trimmed Build product page](TRIMMED_BUILD.md). The results below are the performance evidence.
 
 ### Test Inputs
 
@@ -265,7 +265,7 @@ Wall time, context creation, and first navigation at every context count from `1
 ### Next Steps
 
 - Product overview, engineering design, and FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md)
-- Access: [Enterprise](https://botbrowser.io/enterprise/) or [Pricing](https://botbrowser.io/pricing/)
+- Access: [Enterprise](https://botbrowser.io/en/enterprise/) or [Pricing](https://botbrowser.io/en/pricing/)
 - Public mirror with extended commentary: [Trimmed Build on botbrowser.io](https://botbrowser.io/docs/deployment/trimmed-build/)
 
 ---

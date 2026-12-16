@@ -42,9 +42,21 @@ Optional geo alignment:
 
 ## How It Works
 
-This guide is the Windows-profile specialization of [Cross-Platform Profiles](CROSS_PLATFORM_PROFILES.md).
+Windows on macOS/Linux applies [Cross-Platform Profiles](CROSS_PLATFORM_PROFILES.md) to Windows profiles specifically.
 
 For a Windows-target profile, BotBrowser keeps Windows-facing signals aligned (platform metadata, Windows-oriented font behavior and text rasterization, calculation results, screen/device surfaces, and related headers) even when host OS is macOS or Linux. See [Canvas Text Rendering Consistency](../fingerprint/CANVAS_TEXT_RENDERING.md) for the text rendering scope.
+
+What still depends on the host:
+
+- **Graphics backend**: GPU or software rendering on the host can change rendering output. On Linux servers, see [Linux GPU Backend Selection](../deployment/LINUX_GPU_BACKEND.md).
+- **License tier**: Linux and Ubuntu hosts need ENT Tier1.
+- **Network**: geographic signals follow the proxy exit IP, not the host location. Set `--proxy-server` or explicit geo flags.
+
+<a id="verify"></a>
+
+### Quick Check
+
+After launch, open the page under test and confirm that `navigator.platform` and `navigator.userAgentData.platform` report Windows, and that request headers carry the Windows platform. For a fuller pass, follow [First Verification](../getting-started/FIRST_VERIFICATION.md).
 
 ---
 

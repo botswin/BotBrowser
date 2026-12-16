@@ -229,6 +229,7 @@ await page.goto("https://example.com");
 - [Proxy & Geolocation](../network/PROXY_GEOLOCATION_ALIGNMENT.md). How BotBrowser detects geographic information from proxies.
 - [Multi-Account Isolation](MULTI_ACCOUNT_ISOLATION.md). Different geographic identities per context.
 - [Cross-Platform Profiles](../platform/CROSS_PLATFORM_PROFILES.md). Consistent profiles across operating systems.
+- [Google Translate](../getting-started/GOOGLE_TRANSLATE.md). Page translation with your own Google Cloud API key.
 - [Identity flags](../../../CLI_FLAGS.md#flag-group-identity). CLI values and availability.
 
 ---

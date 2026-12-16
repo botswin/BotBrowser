@@ -656,7 +656,7 @@ await cdpSession.send('BotBrowser.setCustomHeaders', {
 
 High-priority configuration overrides: these CLI flags supersede profile settings.
 
-Most flags in this section override profile `configs` properties. Display-scale policy is selected separately with `--bot-dpr`; it has no corresponding `configs.dpr` field.
+Most profile configuration override flags map to profile `configs` properties. Display-scale policy is selected separately with `--bot-dpr`; it has no corresponding `configs.dpr` field.
 
 > Recommended: Use CLI flags instead of modifying profiles. They carry the highest priority and don’t require editing encrypted files. License tiers are indicated in parentheses where applicable.
 

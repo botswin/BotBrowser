@@ -44,7 +44,7 @@ Cross-platform profiles are profile-driven, not host-driven:
 3. Host OS differences are constrained so the profile remains the primary identity source.
 4. JavaScript math, CSS math functions, and audio calculations follow the profile's target platform, so the same workload produces the same values on every supported host.
 
-Use this guide as the portability overview. For Windows-profile specifics, see [Windows on macOS/Linux](WINDOWS_ON_MAC_LINUX.md).
+Cross-Platform Profiles is the portability overview. For Windows-profile specifics, see [Windows on macOS/Linux](WINDOWS_ON_MAC_LINUX.md).
 
 ---
 
@@ -96,6 +96,7 @@ Move workloads between cloud hosts without regenerating identity profiles.
 ## Next Steps
 
 - [Windows on macOS/Linux](WINDOWS_ON_MAC_LINUX.md). Windows-profile focused workflow.
+- [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md). WebKit-family identity on BotBrowser.
 - [Android Emulation](ANDROID_EMULATION.md). Android identity on desktop hosts.
 - [CJK Font Rendering](CJK_FONT_RENDERING.md). East Asian typography consistency.
 - [Profile Management](../getting-started/PROFILE_MANAGEMENT.md). Profile lifecycle and versioning.

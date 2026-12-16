@@ -24,6 +24,34 @@ For Widevine CDM setup, playback configuration, and platform-specific details, s
 
 ---
 
+<a id="license-policy"></a>
+
+## License Request Policy (ENT Tier2)
+
+[`--bot-widevine`](../../../CLI_FLAGS.md#flag-bot-widevine) selects how each browser context handles Widevine license challenges:
+
+| Mode | Behavior |
+|---|---|
+| `stub` | Default. Profile-backed answers without sending a license challenge. |
+| `send` | Sends the normal license challenge when the host supports it. Use when playback must actually start. |
+| `block` | Suppresses license requests. |
+| `no-cdm` | Hides the CDM from the context, as on a device without Widevine. |
+
+The active profile and license tier determine which modes are available.
+
+---
+
+<a id="common-scenarios"></a>
+
+## Common Scenarios
+
+- **Windows or macOS profile on a Linux server**: EME capability answers follow the profile's platform, not the Linux host. Actual playback still needs a Widevine CDM on the host and `send` mode.
+- **Pages that only check DRM support**: keep the default `stub`. Capability queries match the profile and no license traffic leaves the browser.
+- **Workflows that must never contact a license server**: use `block`, or `no-cdm` when the context should look like a device without Widevine.
+- **Per-context identities**: each context can carry its own `--bot-widevine` mode through [Per-Context Fingerprint](../../../PER_CONTEXT_FINGERPRINT.md).
+
+---
+
 <a id="next-steps"></a>
 
 ## Next Steps

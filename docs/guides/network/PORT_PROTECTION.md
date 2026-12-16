@@ -46,6 +46,13 @@ You can also enable it via profile JSON by setting `configs.portProtection` to `
 
 When port protection is enabled, BotBrowser prevents remote pages from detecting which services are running on localhost. Connection attempts to commonly-probed ports behave consistently across all loopback addresses, protecting your local environment from being profiled by remote pages.
 
+Coverage:
+
+- 30 commonly-probed ports, such as remote desktop (VNC, RDP) and local development servers.
+- The full IPv4 loopback range (`127.0.0.0/8`), IPv6 loopback (`::1`), and the `localhost` hostname.
+
+Enable it on hosts that run services a page could fingerprint: remote desktop for manual review, local proxies or tunnels, development servers, or debugging endpoints. Without protection, response timing and errors on these ports can reveal which tools the host runs, which differs from one machine to the next and links sessions back to the same host.
+
 ---
 
 <a id="common-scenarios"></a>

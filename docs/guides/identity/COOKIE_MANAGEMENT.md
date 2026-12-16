@@ -282,6 +282,7 @@ args.push(`--bot-cookies='${JSON.stringify(cookies)}'`);
 
 - [Bookmark Seeding](BOOKMARK_SEEDING.md). Pre-populate bookmarks for session authenticity.
 - [History Seeding](HISTORY_SEEDING.md). Add browsing history for privacy protection.
+- [Storage Access](STORAGE_ACCESS.md). Read cookies and other stored data from disk after a session.
 - [`--bot-cookies`](../../../CLI_FLAGS.md#flag-bot-cookies). CLI values and availability.
 - [Playwright Guide](../getting-started/PLAYWRIGHT.md). Framework integration basics.
 - [Per-Context Fingerprint](../../../PER_CONTEXT_FINGERPRINT.md). Context-scoped profile and session state.

@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://botbrowser.io/enterprise/"><b>Request an enterprise evaluation</b></a> &nbsp;|&nbsp;
-  <a href="https://botbrowser.io/pricing/">See pricing</a>
+  <a href="https://botbrowser.io/en/enterprise/"><b>Request an enterprise evaluation</b></a> &nbsp;|&nbsp;
+  <a href="https://botbrowser.io/en/pricing/">See pricing</a>
 </p>
 
 <p align="center">
@@ -150,7 +150,7 @@ BotBrowser ships in two builds. Both share the same fingerprint protection model
 
 Choose Trimmed Build when context spin-up, CPU peak, or shared memory limits density. Choose Standard Build for interactive workflows and the full browser feature surface.
 
-Product overview, engineering design, FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md). Full performance table: [BENCHMARK.md#trimmed-build](BENCHMARK.md#trimmed-build). Access: [Enterprise](https://botbrowser.io/enterprise/) or [Pricing](https://botbrowser.io/pricing/).
+Product overview, engineering design, FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md). Full performance table: [BENCHMARK.md#trimmed-build](BENCHMARK.md#trimmed-build). Access: [Enterprise](https://botbrowser.io/en/enterprise/) or [Pricing](https://botbrowser.io/en/pricing/).
 
 ## Feature Reference
 

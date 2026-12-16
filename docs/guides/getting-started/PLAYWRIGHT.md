@@ -60,6 +60,8 @@ Playwright integration has one key requirement in addition to normal BotBrowser 
 2. Run `addInitScript()` before first navigation to remove Playwright-injected bindings.
 3. Keep profile-managed identity surfaces unchanged (no custom viewport overrides unless required).
 
+Pass the proxy through `--proxy-server` in `args`, not Playwright's `proxy` launch or context option. BotBrowser derives timezone, locale, and languages from the proxy exit IP only when the proxy goes through its own network layer; credentials can stay in the URL. See [Proxy Configuration](../network/PROXY_CONFIGURATION.md).
+
 For shared automation guidance (runtime consistency, bot-script fallback, troubleshooting baseline), see [Automation Consistency](AUTOMATION_CONSISTENCY.md).
 
 ---
@@ -83,6 +85,28 @@ const browser = await chromium.launch({
   ],
 });
 ```
+
+### Persistent profile directory
+
+Keep cookies, storage, and cache between runs with a persistent context. Register the cleanup script on the context so every page gets it:
+
+```javascript
+const context = await chromium.launchPersistentContext("/data/bb-user-1", {
+  executablePath: process.env.BOTBROWSER_EXEC_PATH,
+  headless: true,
+  args: [`--bot-profile=${process.env.BOT_PROFILE_PATH}`],
+});
+
+await context.addInitScript(() => {
+  delete window.__playwright__binding__;
+  delete window.__pwInitScripts;
+});
+
+const page = context.pages()[0] ?? await context.newPage();
+await page.goto("https://example.com");
+```
+
+Use one directory per identity. Reusing a directory with a different profile mixes stored state from two identities.
 
 ### Per-context fingerprint assignment
 

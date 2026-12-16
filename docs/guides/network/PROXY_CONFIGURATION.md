@@ -198,7 +198,7 @@ const browser = await chromium.launch({
 | Remote DNS for SOCKS5 | `socks5h://` in the URL | `socks5h://` in the URL | Use `socks5://` when local resolution is acceptable |
 | Headless and headful runs | same flag | same flag | The proxy layer does not depend on `headless` |
 
-This page leads with the Puppeteer launch path. The Playwright example exists to show the one framework difference that matters: whether the proxy URL reaches `--proxy-server` unchanged.
+The Puppeteer launch path comes first. The Playwright example shows the one framework difference that matters: whether the proxy URL reaches `--proxy-server` unchanged.
 
 `socks5://` versus `socks5h://` is the only difference between the two snippets above. It changes who resolves the hostname, not which port or credentials you use. If a run works in a browser started by hand but fails under Puppeteer, compare the resolved `--proxy-server` value first: a framework-level proxy object usually strips it back to `http://`.
 

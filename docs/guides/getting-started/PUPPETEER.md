@@ -55,6 +55,11 @@ Puppeteer integration has three key requirements in addition to normal BotBrowse
 2. Set `defaultViewport: null` so profile dimensions remain authoritative.
 3. Use BotBrowser flags in `args` (`--bot-profile`, optional `--proxy-server`).
 
+Why each option matters:
+
+- Without `defaultViewport: null`, Puppeteer forces an 800x600 viewport on every page, which overrides the screen and window size from the profile.
+- Proxy settings belong in `--proxy-server`, with credentials in the URL, instead of `page.authenticate()`. BotBrowser derives timezone, locale, and languages from the proxy exit IP only when the proxy goes through its own network layer. See [Proxy Configuration](../network/PROXY_CONFIGURATION.md).
+
 For shared automation guidance (runtime consistency, console behavior, bot-script fallback), see [Automation Consistency](AUTOMATION_CONSISTENCY.md).
 
 ---
@@ -80,6 +85,23 @@ const browser = await puppeteer.launch({
   ],
 });
 ```
+
+### Persistent profile directory
+
+Keep cookies, storage, and cache between runs with `userDataDir`:
+
+```javascript
+const browser = await puppeteer.launch({
+  browser: "chrome",
+  executablePath: process.env.BOTBROWSER_EXEC_PATH,
+  headless: true,
+  defaultViewport: null,
+  userDataDir: "/data/bb-user-1",
+  args: [`--bot-profile=${process.env.BOT_PROFILE_PATH}`],
+});
+```
+
+Use one directory per identity, and do not open the same directory from two running instances.
 
 ### Browser-level CDP call
 

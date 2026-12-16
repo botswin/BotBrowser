@@ -2,7 +2,7 @@
 
 A purpose-built browser core for short-session, high-concurrency privacy testing and automation workloads. It uses the same fingerprint protection model, profile format, and CLI surface as Standard Build, with faster context spin-up and lower CPU and shared-memory overhead.
 
-> Trimmed Build is distributed through the [enterprise channel](https://botbrowser.io/enterprise/). Standard Build remains the public download on [Releases](https://github.com/botswin/BotBrowser/releases) and is what the installation guide describes.
+> Trimmed Build is distributed through the [enterprise channel](https://botbrowser.io/en/enterprise/). Standard Build remains the public download on [Releases](https://github.com/botswin/BotBrowser/releases) and is what the installation guide describes.
 
 <a id="why-a-separate-build"></a>
 ## Why a Separate Build
@@ -140,8 +140,8 @@ Yes. The two builds are independent binaries with independent install paths. Man
 
 Trimmed Build ships through the enterprise distribution channel. For access:
 
-- [Enterprise page](https://botbrowser.io/enterprise/) for track structure and engagement model
-- [Pricing page](https://botbrowser.io/pricing/) for ENT Tier 3 details
+- [Enterprise page](https://botbrowser.io/en/enterprise/) for track structure and engagement model
+- [Pricing page](https://botbrowser.io/en/pricing/) for ENT Tier 3 details
 - Contact enterprise sales directly for the distribution package matching your deployment shape
 
 <a id="related-documentation"></a>

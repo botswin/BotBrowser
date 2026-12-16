@@ -210,7 +210,7 @@ console.log("Verification complete. Review the screenshots.");
 
 | Problem | Solution |
 |---|---|
-| Quick Start works but advanced setup fails | Add one option at a time from this guide and verify after each change. |
+| Quick Start works but advanced setup fails | Add one option at a time and verify after each change. |
 | Same config behaves differently on another machine | Verify BotBrowser version, profile file, and full launch args match, then compare the host rendering path separately. |
 | I need strict comparability between runs | Keep proxy/locale/timezone fixed and avoid changing profile or seed values mid-test. |
 
@@ -237,4 +237,4 @@ console.log("Verification complete. Review the screenshots.");
 **Related BotBrowser blogs:**
 
 - [Browser Interaction Validation After Browser and Profile Changes](https://botbrowser.io/en/blog/browser-interaction-validation/)
-- [How to Verify a Browser Fingerprint: A Privacy-Aware Testing Guide](https://botbrowser.io/en/blog/verify-browser-fingerprint/)
+- [How to Verify a Browser Fingerprint: A Privacy-Aware Testing Guide](https://botbrowser.io/en/proof-center/)

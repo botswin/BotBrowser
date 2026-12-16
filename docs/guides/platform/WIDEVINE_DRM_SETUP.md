@@ -19,7 +19,7 @@
 
 ## License request and device-file scope
 
-Use this page for the operational path behind a Widevine license request and for the role of a device file. When a site requires protected playback, the browser needs a Widevine Content Decryption Module (CDM), and the page must complete the EME sequence before a license challenge leaves the browser.
+A Widevine license request follows a fixed operational path, and the device file has a defined role in it. When a site requires protected playback, the browser needs a Widevine Content Decryption Module (CDM), and the page must complete the EME sequence before a license challenge leaves the browser.
 
 For the definition of Widevine DRM and how the concept fits protected playback, read [What Is Widevine DRM?](https://botbrowser.io/en/blog/widevine-drm-setup/). This documentation page keeps the narrower operational scope: CDM loading, license-request evidence, and device-file boundaries.
 

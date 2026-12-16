@@ -42,7 +42,7 @@ chromium-browser \
 
 ## How It Works
 
-This guide focuses on **configuration strategy**:
+Alignment is a **configuration strategy**:
 
 1. Launch with proxy (`--proxy-server`).
 2. BotBrowser derives geographic signals from the proxy exit IP.
