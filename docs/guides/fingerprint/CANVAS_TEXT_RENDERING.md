@@ -12,6 +12,8 @@ Canvas text output depends on font selection, glyph shaping, rasterization, subp
 
 For Windows profiles running on non-Windows hosts, BotBrowser uses the target Windows text rendering path for Canvas and page text: DirectWrite-style glyph rasterization with ClearType-style subpixel rendering. Common system fonts, East Asian monospace fonts, color emoji, outlined and synthetic-bold text, and rotated text follow the target profile instead of the host. Same-host profiles and `--bot-fonts=real` keep their existing host rendering path.
 
+For macOS profiles running on Windows and Linux hosts, BotBrowser uses the target macOS text rendering path for Canvas text, including small text sizes and smoothed text. macOS hosts and `--bot-fonts=real` keep the host path.
+
 The result is a Canvas text path that is consistent with the active profile across supported hosts. A few uncommon cases, including small bitmap-font sizes, some rotated outline fonts, and GPU-composited page text, can still differ. Validate the exact workload when pixel equality is required.
 
 ---

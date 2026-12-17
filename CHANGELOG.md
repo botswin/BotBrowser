@@ -2,6 +2,17 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-16]
+### Improvements
+- **Cross-Host macOS Typography**: macOS profiles on Windows and Linux hosts now render Canvas text through the target macOS text path, including small sizes and smoothed text. See [Canvas Text Rendering](docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md).
+- **Storage Quota Consistency**: Chrome profiles now report a storage quota that follows Chrome's own behavior as the session stores data, and browser contexts opened through Playwright or CDP now match a regular window for storage. See [Storage and Memory](docs/guides/fingerprint/STORAGE_QUOTA.md).
+- **WebRTC Media Capability**: WebRTC encoding capability answers for Chrome profiles now follow the profile instead of the host encoders.
+- **WebGPU Consistency**: WebGPU adapter availability and WGSL language features now follow the profile, and profiles without a recorded adapter no longer expose a host adapter. See [WebGPU](docs/guides/fingerprint/WEBGPU.md).
+- **Android Profile Fidelity**: Android profiles now produce Android-device Web Audio output on x86 and macOS hosts, and WebGL debug shader output follows Android Chrome. See [Android Emulation](docs/guides/platform/ANDROID_EMULATION.md).
+- **Frame Timing Consistency**: Animation frame callbacks in the same frame now share one timestamp, and timestamps keep pace with real time on hosts that render slower than the target frame rate. See [FPS Control](docs/guides/fingerprint/FPS_CONTROL.md#scope).
+- **Canvas Readback Performance**: `--bot-gpu-emulation=priority` now shortens the first 2D Canvas readback after page load on Linux hosts. See [Linux GPU Backend Selection](docs/guides/deployment/LINUX_GPU_BACKEND.md).
+- **WebKit Profile Fidelity**: DevTools now opens normally with WebKit-family profiles. See [WebKit Profile Consistency](docs/guides/platform/WEBKIT_PROFILE_CONSISTENCY.md).
+
 ## [2026-12-14]
 ### Major
 - **Chromium Core -> 160.0.8195.7**: BotBrowser 160 is now available on the Chrome 160 early-stable release, carrying the protections of the current 158 and 159 releases. See [Linux GPU Backend Selection](docs/guides/deployment/LINUX_GPU_BACKEND.md) for the updated Linux rendering guidance.

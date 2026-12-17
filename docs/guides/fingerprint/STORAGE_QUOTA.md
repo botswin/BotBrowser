@@ -55,7 +55,9 @@ The default policy is `profile`: BotBrowser uses the active profile for storage 
 
 ### Storage Quota
 
-Storage quota values are consistent with the profile's target hardware, not the actual host disk size.
+Storage quota values do not reflect the actual host disk size. Chrome profiles report a quota that follows Chrome's own rule and grows as the session stores data. WebKit-family profiles report the fixed quota of the target device.
+
+Browser contexts opened through Playwright `newContext()` or CDP `Target.createBrowserContext` report the same storage quota and usage behavior as a regular window.
 
 ### Heap Memory
 

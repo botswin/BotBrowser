@@ -34,7 +34,7 @@ chromium-browser \
     --user-data-dir="$(mktemp -d)"
 ```
 
-By default, BotBrowser uses the profile's WebGPU adapter data. No extra flags needed.
+By default, BotBrowser uses the profile's WebGPU adapter data. No extra flags needed. When a profile records that its device had no WebGPU adapter, `navigator.gpu.requestAdapter()` returns `null` instead of exposing a host adapter, and WGSL language features follow the profile's browser family.
 
 ---
 

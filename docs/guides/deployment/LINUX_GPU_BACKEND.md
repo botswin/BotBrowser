@@ -152,7 +152,7 @@ chromium-browser \
     --bot-profile="/path/to/profile.enc"
 ```
 
-`priority` works with both the default backend and `--use-angle=gl`.
+`priority` works with both the default backend and `--use-angle=gl`. On Linux hosts it also shortens the first 2D canvas readback after a page loads.
 
 <a id="docker-deployment"></a>
 

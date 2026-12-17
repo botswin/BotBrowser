@@ -101,6 +101,10 @@ console.log({
 
 Android profiles report JavaScript memory limits that match the device's memory class and follow Android Chrome's process isolation behavior, including on lower-memory devices. Desktop profiles are unchanged. `--bot-js-heap-size-limit` overrides the reported value only.
 
+### Audio and Graphics
+
+Android profiles produce Android-device Web Audio output on x86 and macOS hosts, and WebGL debug shader output follows Android Chrome. Desktop profiles and `real` modes are unchanged.
+
 ### Touch and Input
 
 - **Touch events enabled.** Touch event support and touch point count reflect the profile value.

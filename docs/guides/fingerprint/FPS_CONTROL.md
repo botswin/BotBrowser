@@ -81,7 +81,9 @@ Callback timestamps advance at the target FPS on any host hardware.
 
 ### What `--bot-fps` changes
 
-`--bot-fps` sets the cadence of the timestamps passed to `requestAnimationFrame` callbacks. It does not change how often callbacks actually run, which follows the host's real rendering rate, and it does not change `performance.now()` or `Date.now()`. With `profile` or a fixed value, a page that compares callback timestamps with `performance.now()` can see the two advance at different rates. Use `--bot-fps=real` when they must agree.
+`--bot-fps` sets the cadence of the timestamps passed to `requestAnimationFrame` callbacks. It does not change how often callbacks actually run, which follows the host's real rendering rate, and it does not change `performance.now()` or `Date.now()`.
+
+Callbacks that run in the same frame receive the same timestamp, and timestamps keep pace with real time when the host renders slower than the target frame rate. `--bot-fps=real` keeps native timestamps. With `profile` or a fixed value, a page that compares callback timestamps with `performance.now()` can see the two advance at different rates. Use `--bot-fps=real` when they must agree.
 
 ---
 
