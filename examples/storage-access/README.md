@@ -1,10 +1,10 @@
-# Storage Access Examples (ENT Tier1)
+# Storage Access Examples (PRO)
 
 Read browser storage data (cookies, passwords, credit cards, LocalStorage) directly from disk after a BotBrowser session.
 
 ## Overview
 
-ENT Tier1 profiles enable plaintext storage mode, allowing direct programmatic access to browser data without decryption. This is useful for:
+PRO and ENT profiles enable plaintext storage mode, allowing direct programmatic access to browser data without decryption. This is useful for:
 
 - Extracting session cookies for API replay
 - Migrating credentials across machines

@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- **BotBrowser ENT Tier1** or higher. Plaintext storage mode is only available on ENT Tier1+.
+- **BotBrowser PRO** or higher. Plaintext storage mode is available on PRO and all ENT tiers.
 - **A profile file** (`.enc`) loaded via `--bot-profile`.
 - **Node.js** with `better-sqlite3` and `level` packages installed.
 
@@ -48,7 +48,7 @@ Example scripts are available in [examples/storage-access/](../../../examples/st
 
 Standard Chromium encrypts browser storage (cookies, passwords, credit cards) using OS-level credential managers (DPAPI on Windows, Keychain on macOS, Secret Service on Linux). This makes it impossible to read storage data programmatically from disk.
 
-ENT Tier1 profiles enable plaintext storage mode. Data is stored with a `v00` prefix followed by the raw value, allowing direct programmatic access without decryption:
+PRO and ENT profiles enable plaintext storage mode. Data is stored with a `v00` prefix followed by the raw value, allowing direct programmatic access without decryption:
 
 ```
 v00<actual_value>
@@ -127,7 +127,7 @@ node read_localstorage.js "/tmp/bb-session" "https://example.com"
 
 | Problem | Solution |
 |---------|----------|
-| Cookie values are encrypted (not `v00` prefix) | Verify your license is ENT Tier1 or above. Plaintext storage is only available on ENT Tier1+. |
+| Cookie values are encrypted (not `v00` prefix) | Verify your license is PRO or above. |
 | `SQLITE_BUSY` or locked database | Ensure the browser is fully closed before reading. Chromium holds a lock on SQLite databases while running. |
 | `better-sqlite3` installation fails | The package requires native compilation. Install build tools: `apt install build-essential` (Linux) or Xcode Command Line Tools (macOS). |
 | LocalStorage empty for expected origin | LocalStorage uses LevelDB, which may compact data. Check that the origin matches exactly (including protocol). |
