@@ -447,7 +447,7 @@
         }
         case 'draw': {
           if (e.gl_method) {
-            // BotBrowser(#776): bufferData with recorded vertex data
+            // Replay bufferData with recorded vertex data
             if (e.gl_method === 'bufferData') {
               const t = glFormatValue('target', a.target);
               const u = glFormatValue('usage', a.usage);

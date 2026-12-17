@@ -81,7 +81,7 @@ async def process(playwright):
     await page.locator("input#FirstName").press_sequentially("Einstein", delay=100)
     await page.locator("input#LastName").press_sequentially("Albert", delay=100)
     await page.locator("input#Phone").press_sequentially("+380346558760", delay=100)
-    await page.locator("input#Email").press_sequentially("einsteinalbert18791955@gmail.com", delay=100)
+    await page.locator("input#Email").press_sequentially("einstein.albert@example.com", delay=100)
     await page.locator("input#Company").press_sequentially("Special relativity Inc.", delay=100)
 
     await page.locator("input#react-select-2-input").press_sequentially("C-Level", delay=100)
