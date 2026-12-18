@@ -107,6 +107,14 @@ Controls the browser's reported language preferences.
 
 All language-related JavaScript properties and HTTP headers reflect the configured language list.
 
+<a id="automatic-language-selection"></a>
+
+#### Automatic language selection
+
+In `auto` mode, the list follows what the profile's browser family selects on its target platform for the proxy region. Desktop Chrome, Android Chrome, and WebKit-family profiles can therefore report different lists for the same region, and each BrowserContext uses the rule of its own profile.
+
+The interface language and the region are handled separately. Date and number controls in Windows and macOS profiles follow the region, while default formatting follows the interface language. Set `--bot-languages` to keep a fixed list.
+
 ### Configuration Priority
 
 Settings are resolved in this order (highest priority first):

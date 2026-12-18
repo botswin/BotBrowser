@@ -2,6 +2,18 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-19]
+### Major
+- **Chromium Core -> 160.0.8195.44**: Updated the BotBrowser 160 early-stable line to the latest validated Chromium 160 build.
+- **Chromium Core -> 159.0.8154.112**: Updated the recommended BotBrowser 159 line to the latest validated Chromium 159 build.
+
+### Improvements
+- **Small-Size East Asian Typography**: Windows profiles on non-Windows hosts now render Japanese and Chinese system fonts at small sizes like real Windows. See [Canvas Text Rendering Consistency](docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md).
+- **Outlined and Bold Web Fonts**: Outlined and synthetic-bold text in web fonts now follows the Windows text path in Windows profiles on non-Windows hosts, extending the earlier system-font coverage.
+- **Font Sizing and Layout**: Fractional font sizes, line heights, and font-relative CSS units now follow Windows rounding in Windows profiles on non-Windows hosts.
+- **Audio Output Timing**: `AudioContext` output latency now behaves like a live audio output, including during startup, and stays consistent across related timing readings. See [Audio Fingerprinting](docs/guides/fingerprint/AUDIO.md#audio-buffer-and-latency).
+- **WebKit Form Control Fidelity**: Form controls in WebKit-family profiles now report overflow styles that follow the page's own CSS, and read-only fields in mobile profiles use the target platform's border color. See [CSS Signal Consistency](docs/guides/fingerprint/CSS_SIGNAL_CONSISTENCY.md).
+
 ## [2026-12-16]
 ### Improvements
 - **Cross-Host macOS Typography**: macOS profiles on Windows and Linux hosts now render Canvas text through the target macOS text path, including small sizes and smoothed text. See [Canvas Text Rendering](docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md).
@@ -10,8 +22,10 @@
 - **WebGPU Consistency**: WebGPU adapter availability and WGSL language features now follow the profile, and profiles without a recorded adapter no longer expose a host adapter. See [WebGPU](docs/guides/fingerprint/WEBGPU.md).
 - **Android Profile Fidelity**: Android profiles now produce Android-device Web Audio output on x86 and macOS hosts, and WebGL debug shader output follows Android Chrome. See [Android Emulation](docs/guides/platform/ANDROID_EMULATION.md).
 - **Frame Timing Consistency**: Animation frame callbacks in the same frame now share one timestamp, and timestamps keep pace with real time on hosts that render slower than the target frame rate. See [FPS Control](docs/guides/fingerprint/FPS_CONTROL.md#scope).
-- **Canvas Readback Performance**: `--bot-gpu-emulation=priority` now shortens the first 2D Canvas readback after page load on Linux hosts. See [Linux GPU Backend Selection](docs/guides/deployment/LINUX_GPU_BACKEND.md).
-- **WebKit Profile Fidelity**: DevTools now opens normally with WebKit-family profiles. See [WebKit Profile Consistency](docs/guides/platform/WEBKIT_PROFILE_CONSISTENCY.md).
+- **Canvas Readback Performance**: `--bot-gpu-emulation=priority` now shortens the first 2D Canvas readbacks after launch on Linux and Windows hosts. See [Linux GPU Backend Selection](docs/guides/deployment/LINUX_GPU_BACKEND.md#gpu-emulation-modes).
+
+### Compatibility Notes
+- BrowserContexts created through Playwright or CDP with a profile now start with their own default browser settings and no longer inherit settings changed in the main window. Configure each context explicitly if your workflow relied on that.
 
 ## [2026-12-14]
 ### Major

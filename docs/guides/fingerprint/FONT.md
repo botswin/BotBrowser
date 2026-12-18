@@ -34,7 +34,7 @@ Chrome macOS profiles use the target system's CoreText fallback order when they 
 
 Text measurement follows the target browser engine as well. DOM and Canvas measurements use the target's font-size precision, intrinsic-size rounding, synthetic weight behavior, and variable-font instance selection. A desktop or mobile target can therefore return different fractional bounds for the same family and text without exposing the host renderer. Profiles using `--bot-fonts=real` keep the host browser's font and measurement path.
 
-Windows profiles use DirectWrite-style text rasterization and ClearType subpixel rendering when they run on another host. Common system fonts, East Asian monospace fonts, color emoji, outlined and synthetic-bold text, and rotated text follow the target profile more closely in DOM and Canvas output. `--bot-fonts=real` remains on the host path.
+Windows profiles use DirectWrite-style text rasterization and ClearType subpixel rendering when they run on another host. Common system fonts, small East Asian system fonts, color emoji, outlined and synthetic-bold text, and rotated text follow the target profile more closely in DOM and Canvas output. Fractional font sizes, line heights, and font-relative CSS units follow Windows rounding. `--bot-fonts=real` remains on the host path.
 
 Use [Canvas Text Rendering Consistency](CANVAS_TEXT_RENDERING.md) for the Canvas-specific scope, verification method, and remaining differences.
 

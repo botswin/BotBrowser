@@ -93,6 +93,10 @@ Workers created within a BrowserContext automatically inherit that context's fin
 
 No additional configuration needed. Fingerprint consistency is maintained across main thread, workers, and all execution contexts.
 
+## Browser Settings
+
+A BrowserContext created with a profile starts with its own default browser settings. It does not inherit settings changed in the main window, such as default fonts or minimum font size, and its storage quota and usage behave like a regular window.
+
 ## Quick Start
 
 ### Via CDP (Runtime Configuration)
@@ -362,7 +366,7 @@ Supported live session controls remain available after identity sealing when the
 
 Per-context fingerprinting remains stable during rapid BrowserContext churn and shared graphics and request workloads under load.
 
-When running many per-context fingerprints under one browser instance (for example, 20+ concurrent BrowserContexts), launch with [`--bot-gpu-emulation=priority`](CLI_FLAGS.md#flag-bot-gpu-emulation) to prioritize GPU and WebGPU command-buffer scheduling across sibling contexts. Default behavior is unchanged; this is an opt-in mode for high-concurrency workloads. See [`--bot-gpu-emulation` modes](docs/guides/deployment/LINUX_GPU_BACKEND.md#gpu-emulation-modes).
+When running many per-context fingerprints under one browser instance (for example, 20+ concurrent BrowserContexts), launch with [`--bot-gpu-emulation=priority`](CLI_FLAGS.md#flag-bot-gpu-emulation) to prioritize GPU and WebGPU command-buffer scheduling across sibling contexts. On Linux and Windows hosts it also shortens the first 2D canvas readbacks after launch. Default behavior is unchanged; this is an opt-in mode for high-concurrency workloads. See [`--bot-gpu-emulation` modes](docs/guides/deployment/LINUX_GPU_BACKEND.md#gpu-emulation-modes).
 
 ## Related Documentation
 

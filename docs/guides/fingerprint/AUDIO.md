@@ -50,11 +50,13 @@ In `profile` mode, audio node structure and analyser parameters follow the profi
 
 Mac ARM profiles preserve the target architecture's audio math and resampling behavior when BotBrowser runs on other supported hosts. Windows and Android profiles follow their target platform's audio math as well, so audio analysis output on another host matches the target device. Keep the host toolchain and the profile on supported versions when comparing results.
 
+<a id="audio-buffer-and-latency"></a>
+
 ### Audio Buffer and Latency Preference
 
 In `profile` mode the buffer the profile declares is served per the page's latency preference, so requests that ask for a different latency profile get correspondingly different buffer sizes rather than one fixed value. If the page requests an explicit duration, that request outranks the profile value.
 
-Profile-backed audio also follows the declared device rate and output latency across hosts. `--bot-audio=real` keeps the host output delay and upstream buffer accounting.
+Profile-backed audio also follows the declared device rate across hosts. `outputLatency` reflects the active audio output device in both modes, so it can change with the output device, as in a regular browser. `--bot-audio=real` also keeps the host sample rate and buffer sizes.
 
 ### Enabling/Disabling Audio Noise
 

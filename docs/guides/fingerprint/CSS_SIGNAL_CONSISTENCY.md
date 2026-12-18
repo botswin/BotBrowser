@@ -101,7 +101,7 @@ Profile-backed browser-family consistency covers CSS interface shape, supported 
 
 CSS math functions follow the profile's target platform in computed styles and layout on every supported host. WebKit-family profiles also follow WebKit rules for units and arguments inside math functions.
 
-Form controls follow the target platform as well: text, number, and date and time inputs use the target platform's sizing and date formats, and follow the context language.
+Form controls follow the target platform as well: text, number, and date and time inputs use the target platform's sizing and date formats, and follow the context language. In WebKit-family profiles, computed overflow on form controls follows the page's own CSS, and read-only fields in mobile profiles use the target platform's border color.
 
 ---
 

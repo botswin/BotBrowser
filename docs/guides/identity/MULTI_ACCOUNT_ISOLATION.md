@@ -113,6 +113,8 @@ await browser.close();
 
 6. **Worker inheritance.** Dedicated Workers, Shared Workers, and Service Workers created within a context automatically inherit that context's fingerprint. No additional configuration is needed.
 
+7. **Browser settings.** Settings are isolated as well. A context created with a profile starts with its own defaults and does not inherit settings changed in the main window, such as default fonts or minimum font size.
+
 ---
 
 <a id="per-context-proxy"></a>

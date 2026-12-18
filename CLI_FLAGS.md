@@ -681,7 +681,7 @@ The `--bot-*` names are canonical. Existing commands that use the corresponding 
 - `--bot-ua-full-version=142.0.7444.60` (ENT Tier2): User agent version matching the Chromium major. Guide: [Custom User-Agent](docs/guides/identity/CUSTOM_USER_AGENT.md).
 <a id="flag-bot-config-languages"></a>
 <a id="flag-bot-languages"></a>
-- `--bot-languages=auto`: Languages: `auto` (IP-based, default) or a value such as `en-US,fr-FR` (ENT Tier1). Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
+- `--bot-languages=auto`: Languages: `auto` (IP-based and matched to the profile's target platform, default) or a value such as `en-US,fr-FR` (ENT Tier1). Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
 <a id="flag-bot-config-locale"></a>
 <a id="flag-bot-locale"></a>
 - `--bot-locale=auto`: Browser locale: `auto` (derived from IP/language, default) or a value such as `en-US` or `fr-FR` (ENT Tier1). Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).

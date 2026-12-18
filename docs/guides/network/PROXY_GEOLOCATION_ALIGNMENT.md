@@ -115,7 +115,7 @@ Use per-context proxy assignment. See [Per-Context Proxy](PER_CONTEXT_PROXY.md).
 | Problem | Solution |
 |---------|----------|
 | Timezone does not match proxy region | Ensure proxy is set via `--proxy-server` (or per-context proxy), not framework-only proxy options. |
-| Unexpected language list | Check whether `--bot-languages` is explicitly set. Manual value overrides auto mapping. |
+| Unexpected language list | Check whether `--bot-languages` is explicitly set. Manual value overrides auto mapping. In `auto` mode the list also depends on the profile's target platform. See [Automatic language selection](../identity/TIMEZONE_LOCALE_LANGUAGE.md#automatic-language-selection). |
 | First page load is slow | Provide `--proxy-ip` or set custom IP services via `--bot-ip-service`. |
 | Different contexts show different geo values | Expected when contexts use different proxies. |
 

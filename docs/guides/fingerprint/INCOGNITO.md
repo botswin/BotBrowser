@@ -38,7 +38,7 @@ Incognito (private browsing) changes storage lifetime and several storage-relate
 
 BotBrowser normalizes incognito-related differences at the browser engine level:
 
-1. **Storage quota consistency.** Storage quota values remain consistent regardless of browsing mode. The profile defines the quota values, and BotBrowser enforces them in both modes.
+1. **Storage quota consistency.** Browser contexts opened through Playwright or CDP report the same storage quota and usage behavior as a regular window. See [Storage and Memory](STORAGE_QUOTA.md).
 
 2. **API behavior alignment.** APIs whose capability values follow the profile use the same values in regular and private contexts. Storage contents, persistence, and access boundaries remain isolated by context.
 
@@ -79,7 +79,7 @@ await browser.close();
 
 ```javascript
 const context = await browser.newContext({
-  // Incognito-like context with no persistent storage
+  // Isolated context. Its storage is discarded when the context closes
 });
 
 const page = await context.newPage();
@@ -95,7 +95,7 @@ await context.close();
 To verify that the profile-backed policy remains active in both modes:
 
 1. Launch BotBrowser with a profile and open a fingerprint testing site such as [BrowserLeaks](https://browserleaks.com/) or [CreepJS](https://abrahamjuliot.github.io/creepjs/) in a regular context.
-2. Open the same site in a new (incognito-like) context using `browser.newContext()`.
+2. Open the same site in a new isolated context using `browser.newContext()`.
 3. Compare the reported configuration values on the same host and rendering path. Account for private-mode storage isolation and any context-specific overrides.
 
 ---

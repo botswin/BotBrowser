@@ -53,7 +53,7 @@ BotBrowser performance is influenced by several factors:
 
    When the browser starts in profile WebGL mode on a software-rendered host, it compiles and links shaders in parallel. Shader-heavy pages reach a usable state sooner, and completion checks stay responsive under load. Real WebGL mode leaves shader scheduling with the host driver.
 
-4. **Browser contexts.** Creating multiple BrowserContexts within a single browser process is more efficient than launching separate browser instances. Each context can have its own fingerprint via Per-Context Fingerprint (ENT Tier3). For workloads running many concurrent BrowserContexts under one browser, opt in to `--bot-gpu-emulation=priority` to prioritize GPU and WebGPU command-buffer scheduling across sibling contexts. See [`--bot-gpu-emulation` modes](LINUX_GPU_BACKEND.md#gpu-emulation-modes).
+4. **Browser contexts.** Creating multiple BrowserContexts within a single browser process is more efficient than launching separate browser instances. Each context can have its own fingerprint via Per-Context Fingerprint (ENT Tier3). For workloads running many concurrent BrowserContexts under one browser, opt in to `--bot-gpu-emulation=priority` to prioritize GPU and WebGPU command-buffer scheduling across sibling contexts. On Linux and Windows hosts it also shortens the first 2D canvas readbacks after launch. See [`--bot-gpu-emulation` modes](LINUX_GPU_BACKEND.md#gpu-emulation-modes).
 
 5. **Video playback cadence.** For video-heavy workloads, [`--bot-video-fps`](../../../CLI_FLAGS.md#flag-bot-video-fps) (ENT Tier2) can lower actual video decode/render cadence while keeping media reporting aligned with the selected policy. Use it only when lower visual video cadence is acceptable.
 

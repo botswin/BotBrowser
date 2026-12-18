@@ -147,7 +147,7 @@ Consistent behavior across execution modes.
 - Full GPU context simulation without physical GPU
 - WebGL and WebGPU rendering consistency
 - Hardware-accelerated video decoding simulation
-- GPU emulation on Linux via [`--bot-gpu-emulation`](CLI_FLAGS.md#flag-bot-gpu-emulation). Hosts without a GPU use BotBrowser's built-in software rendering by default for consistent output, with shader caching enabled by default; add `--use-angle=gl` to opt in to system Mesa. Optional `--bot-gpu-emulation=priority` adds prioritized GPU/WebGPU command-buffer scheduling for high-concurrency BrowserContext workloads. For backend choice and flag migration on Linux servers, see [Linux GPU Backend Selection](docs/guides/deployment/LINUX_GPU_BACKEND.md)
+- GPU emulation on Linux via [`--bot-gpu-emulation`](CLI_FLAGS.md#flag-bot-gpu-emulation). Hosts without a GPU use BotBrowser's built-in software rendering by default for consistent output, with shader caching enabled by default; add `--use-angle=gl` to opt in to system Mesa. Optional `--bot-gpu-emulation=priority` adds prioritized GPU/WebGPU command-buffer scheduling for high-concurrency BrowserContext workloads and shortens the first 2D canvas readbacks after launch on Linux and Windows hosts. For backend choice and flag migration on Linux servers, see [Linux GPU Backend Selection](docs/guides/deployment/LINUX_GPU_BACKEND.md)
 
 **Incognito-Mode Consistency:**
 - Profile-backed protection remains active in private contexts while storage contents and persistence remain isolated

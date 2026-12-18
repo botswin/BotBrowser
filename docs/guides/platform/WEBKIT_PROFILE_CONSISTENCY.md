@@ -47,7 +47,6 @@ For WebKit-family mobile profile workflows, add `--bot-mobile-keyboard` when edi
 - Keep proxy settings with the browser instance or BrowserContext that uses the profile.
 - Use BotBrowser 150.0.7871.46 or newer with a matching WebKit-family profile package.
 - Validate desktop and mobile profile bundles separately.
-- DevTools opens normally with WebKit-family profiles.
 
 **Related documentation:** [Feature Page](../../../WEBKIT_PROFILE_CONSISTENCY.md) | [Profile Management](../getting-started/PROFILE_MANAGEMENT.md) | [Per-Context Fingerprint](../../../PER_CONTEXT_FINGERPRINT.md) | [CLI Flags Reference](../../../CLI_FLAGS.md)
 
