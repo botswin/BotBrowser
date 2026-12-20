@@ -4,7 +4,7 @@
 
 <p align="center">
   For privacy researchers, security and compliance teams, and infrastructure builders.<br>
-  Profile-backed privacy policy across supported hosts • Cross-platform profiles and WebView control • Validated across 60+ tracking scenarios
+  Profile-backed privacy policy across supported hosts • Cross-platform profiles and WebView control • Validated across 60+ tracking systems
 </p>
 
 <p align="center">
@@ -18,9 +18,6 @@
   </a>
   <a href="https://github.com/botswin/BotBrowser/commits/main/">
     <img src="https://img.shields.io/github/commit-activity/m/botswin/BotBrowser?style=flat-square" alt="Commit Activity">
-  </a>
-  <a href="https://github.com/botswin/BotBrowser/issues">
-    <img src="https://img.shields.io/github/issues/botswin/BotBrowser?style=flat-square" alt="Issues">
   </a>
   <a href="https://github.com/botswin/BotBrowser/fork">
     <img src="https://img.shields.io/github/forks/botswin/BotBrowser?style=flat-square" alt="GitHub Forks">
@@ -262,7 +259,7 @@ This reference maps privacy protection goals to BotBrowser implementation detail
 
 ## Fingerprint Protection Validation
 
-Fingerprint protection validated across 60+ tracking scenarios. See [DISCLAIMER](DISCLAIMER.md) for authorized use.
+Fingerprint protection validated across 60+ tracking systems. See [DISCLAIMER](DISCLAIMER.md) for authorized use.
 
 <table cellspacing="0" cellpadding="8">
   <tr>
@@ -298,6 +295,8 @@ Fingerprint protection validated across 60+ tracking scenarios. See [DISCLAIMER]
 
 BotBrowser's engine is built in-house on top of Chromium, with no forks or external project dependencies. Selected patch examples, build configurations, and the Chromium source directory tree are published in [patches/](patches/). The full core remains proprietary.
 
+How each release moves from upstream Chromium to a signed-off build: [ENGINEERING.md](ENGINEERING.md).
+
 ---
 
 ## Resources & Support
@@ -309,7 +308,7 @@ BotBrowser's engine is built in-house on top of Chromium, with no forks or exter
 - [llms.txt](llms.txt) - Indexed entry point for LLMs (project summary plus links to core docs and guides)
 - [Installation Guide](INSTALLATION.md) - Platform-specific setup, Docker deployment, troubleshooting
 - [Profile Configuration](profiles/PROFILE_CONFIGS.md) - Profile JSON field reference
-- [Validation Results](VALIDATION.md) - Research data across 60+ tracking scenarios
+- [Validation Results](VALIDATION.md) - Research data across 60+ tracking systems
 - [Performance Benchmark](BENCHMARK.md) - Speedometer 3.0, fingerprint API overhead, and scale performance data
 
 ### Support Channels
