@@ -39,7 +39,8 @@
   <a href="CLI_FLAGS.md#flag-directory">CLI Flags</a> |
   <a href="docs/guides/README.md">Guides</a> |
   <a href="ADVANCED_FEATURES.md#capabilities-index">Advanced Features</a> |
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a> |
+  <a href="ENGINEERING.md">Engineering</a>
 </p>
 
 ---
@@ -56,7 +57,7 @@ All engineering focuses on privacy research, cross-platform tracking-resistance 
 
 <table cellspacing="0" cellpadding="8">
   <tr>
-    <td width="50%"><strong>High-Fidelity, Always-Current Profiles</strong> including <a href="docs/guides/platform/ANDROID_WEBVIEW.md">Android WebView</a> and <a href="WEBKIT_PROFILE_CONSISTENCY.md">WebKit-family profile consistency</a>, built on the latest stable Chromium so fingerprints stay aligned with current browser behavior and reduce stale-engine correlation risk</td>
+    <td width="50%"><strong>High-Fidelity, Always-Current Profiles</strong> including <a href="docs/guides/platform/ANDROID_WEBVIEW.md">Android WebView</a> and <a href="WEBKIT_PROFILE_CONSISTENCY.md">WebKit-family profile consistency</a>, built on the latest stable Chromium through a <a href="ENGINEERING.md">tested release pipeline</a> so fingerprints stay aligned with current browser behavior and reduce stale-engine correlation risk</td>
     <td width="50%"><strong>Network Stack Control</strong>: QUIC/HTTP3 and UDP traffic stay on the configured relay path, with <a href="docs/guides/network/UDP_OVER_SOCKS5.md">UDP over SOCKS5</a> carrying QUIC and STUN and <a href="docs/guides/network/QUIC_PROXY.md">MASQUE CONNECT-UDP</a> support, so proxies see the same protocol mix a real browser produces</td>
   </tr>
   <tr>
@@ -308,6 +309,7 @@ How each release moves from upstream Chromium to a signed-off build: [ENGINEERIN
 - [llms.txt](llms.txt) - Indexed entry point for LLMs (project summary plus links to core docs and guides)
 - [Installation Guide](INSTALLATION.md) - Platform-specific setup, Docker deployment, troubleshooting
 - [Profile Configuration](profiles/PROFILE_CONFIGS.md) - Profile JSON field reference
+- [Engineering Process](ENGINEERING.md) - How each release is ported, tested, audited and signed off
 - [Validation Results](VALIDATION.md) - Research data across 60+ tracking systems
 - [Performance Benchmark](BENCHMARK.md) - Speedometer 3.0, fingerprint API overhead, and scale performance data
 
