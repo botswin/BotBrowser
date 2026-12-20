@@ -49,6 +49,8 @@ sudo apt-get install -y \
     xvfb
 ```
 
+Optional: install `libspeechd2` only if you run with `--bot-speech-voices=real` and need the host's own voices. The default `profile` mode needs no speech packages. See [Speech Synthesis](../fingerprint/SPEECH_SYNTHESIS.md).
+
 ### 2. Set up a virtual display
 
 BotBrowser requires a virtual display on headless servers, even when running in headless mode. Start Xvfb on display `:10.0`:

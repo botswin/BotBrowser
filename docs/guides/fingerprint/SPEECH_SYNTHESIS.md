@@ -46,6 +46,8 @@ Control voice list behavior with `--bot-speech-voices`:
 
 When set to `profile`, BotBrowser returns a voice list based on the profile's declared platform and browser brand.
 
+On Linux, `profile` mode needs no extra packages. With `real`, voices come from the host speech service: install `libspeechd2` (`sudo apt-get install -y libspeechd2`) for host voices to appear. Without it, the host voice list is empty, the same as stock Chrome on Linux.
+
 Voice selection and ordering remain consistent when a profile targets a different host platform. Locale-specific voices are selected from the profile policy before the browser exposes the list to page content.
 
 For Android profiles, the short voice-load delay starts when page code first uses the speech API. The list does not wait for a host speech engine response, so pages that poll immediately after `getVoices()` still receive the complete profile list.

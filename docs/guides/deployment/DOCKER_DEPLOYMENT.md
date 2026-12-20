@@ -60,6 +60,8 @@ RUN chmod +x /app/entrypoint.sh
 ENTRYPOINT ["/app/entrypoint.sh"]
 ```
 
+Optional: install `libspeechd2` only if you run with `--bot-speech-voices=real` and need the host's own voices. The default `profile` mode needs no speech packages. See [Speech Synthesis](../fingerprint/SPEECH_SYNTHESIS.md).
+
 ### 2. Create the entrypoint script
 
 ```bash
