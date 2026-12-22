@@ -46,8 +46,6 @@ Control voice list behavior with `--bot-speech-voices`:
 
 When set to `profile`, BotBrowser returns a voice list based on the profile's declared platform and browser brand.
 
-On Linux, `profile` mode needs no extra packages. With `real`, voices come from the host speech service: install `libspeechd2` (`sudo apt-get install -y libspeechd2`) for host voices to appear. Without it, the host voice list is empty, the same as stock Chrome on Linux.
-
 Voice selection and ordering remain consistent when a profile targets a different host platform. Locale-specific voices are selected from the profile policy before the browser exposes the list to page content.
 
 For Android profiles, the short voice-load delay starts when page code first uses the speech API. The list does not wait for a host speech engine response, so pages that poll immediately after `getVoices()` still receive the complete profile list.
@@ -56,7 +54,7 @@ When the selected voice cannot be served directly, playback uses an available lo
 
 On Windows, playback can also complete when no default audio output is available. The same utterance is synthesized to an in-memory stream and start, end, and progress events follow playback timing. Pause, resume, and cancellation preserve their normal event order. A machine with a working audio output keeps the standard host playback path.
 
-On Linux, profile-backed speech completes without using the host speech service, and page events remain available. `--bot-speech-voices=real` uses the host speech service. This mode does not emit word-boundary events.
+On Linux, profile-backed speech completes without using the host speech service, needs no extra packages, and page events remain available. `--bot-speech-voices=real` uses the host speech service and lists the voices installed on the host, which can differ from the voice list of a default Chrome installation on Linux. Host voices require `libspeechd2`. This mode does not emit word-boundary events. Keep the default `profile` mode unless you need the host's own voices.
 
 ---
 
