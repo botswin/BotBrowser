@@ -145,7 +145,7 @@ When reviewing verification results, start with the profile-controlled propertie
 | Failure | Cause | Fix |
 |---------|-------|-----|
 | Timezone mismatch | Using framework proxy options instead of `--proxy-server` | Pass the proxy via `--proxy-server` flag so BotBrowser can auto-detect geo info. |
-| WebRTC IP leak | WebRTC is enabled and exposing the real local IP | Use `--bot-webrtc=disabled` or `--bot-webrtc-ice=google` to control ICE candidates. |
+| WebRTC IP leak | WebRTC is enabled and exposing the real local IP | With UDP proxying enabled in the profile (ENT Tier3), use a SOCKS5 proxy that supports UDP, and do not add `--bot-webrtc-ice` if the proxy does not support UDP. Without UDP proxying enabled, use `--bot-webrtc=disabled` when the page does not need WebRTC, or `--bot-webrtc-ice=google` (ENT Tier1) when it does; this limits exposure but is not full protection. See [WebRTC Leak Prevention](../network/WEBRTC_LEAK_PREVENTION.md#quick-start). |
 | navigator.webdriver is true | Profile not loaded correctly | Verify `--bot-profile` points to a valid profile file. BotBrowser handles `navigator.webdriver` automatically. |
 | Playwright bindings detected | `__playwright__binding__` visible in page context | Add `page.addInitScript()` to remove Playwright bindings. Not needed for Puppeteer. |
 | Viewport size mismatch | Playwright or Puppeteer is overriding viewport | Do not set `defaultViewport` in Puppeteer (use `null`). Do not set viewport options in Playwright. |

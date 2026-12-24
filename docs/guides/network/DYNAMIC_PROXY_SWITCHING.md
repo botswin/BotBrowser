@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- **BotBrowser ENT Tier3 license.**
+- **BotBrowser ENT Tier2 license.**
 - **BotBrowser binary** with a valid profile loaded via `--bot-profile`.
 - **A running browser instance** with at least one BrowserContext.
 
@@ -158,7 +158,7 @@ await client.send("BotBrowser.setBrowserContextProxy", {
 
 | Problem | Solution |
 |---------|----------|
-| `setBrowserContextProxy` not found | The `BotBrowser` CDP domain is only available on **browser-level** sessions. Use `browser.target().createCDPSession()` (Puppeteer) or `browser.newBrowserCDPSession()` (Playwright) instead of `page.createCDPSession()`. Also ensure you have an ENT Tier3 license. |
+| `setBrowserContextProxy` not found | The `BotBrowser` CDP domain is only available on **browser-level** sessions. Use `browser.target().createCDPSession()` (Puppeteer) or `browser.newBrowserCDPSession()` (Playwright) instead of `page.createCDPSession()`. Also ensure you have an ENT Tier2 license. |
 | Geo signals not updating after switch | Await the command before starting a navigation that depends on the updated proxy location. |
 | Slow proxy switch | Pass `proxyIp` to skip IP auto-detection on each switch. |
 | Old proxy still used for some requests | In-flight requests complete on the previous proxy. New requests use the updated proxy. |

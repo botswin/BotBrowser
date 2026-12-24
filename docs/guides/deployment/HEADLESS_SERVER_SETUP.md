@@ -209,6 +209,7 @@ Add to cron for periodic checks:
 | Problem | Solution |
 |---------|----------|
 | Crash on startup with missing `.so` files | Install all required packages listed above. Run `ldd chromium-browser` to identify missing libraries. |
+| Browser starts once, then can crash on every later start with the same `--user-data-dir` (Chromium 159, Linux) | This affects some user data directories, confirmed on 159.0.8154.112. Add `--disable-features=SharedMemorySystemProfileMinidump`. If you already pass `--disable-features`, add it to the same comma-separated list. Cookies and storage in that directory are kept, and the directory opens normally again. A fix is planned for an upcoming release. Playwright sets its own `--disable-features` list, and passing the flag replaces it. To keep both, copy the list from your Playwright version and append this name. |
 | "Cannot open display" error | Ensure Xvfb is running and `DISPLAY=:10.0` is set. Verify with `echo $DISPLAY`. |
 | WebGL unavailable on Chromium 159 headless with `--bot-webgl=real` (no GPU) | Add `--enable-unsafe-swiftshader`. Stock Chrome 159 behaves the same. Other WebGL modes keep WebGL available by default. |
 | GPU process crashes in logs | Remove explicit GPU flags and `--bot-gpu-emulation=false` so the default backend is used. Do **not** add `--disable-gpu` on current Chromium: it disables WebGPU adapter discovery and both WebGL contexts. See [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md). |

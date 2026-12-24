@@ -77,7 +77,7 @@ Control screen dimensions with `--bot-screen`:
 # Use profile's screen settings (default for headless)
 --bot-screen=profile
 
-# Use real system screen dimensions (default for desktop headful)
+# Use real system screen dimensions (default for desktop headful when the profile OS matches the host OS)
 --bot-screen=real
 
 # Direct size specification (width x height)
@@ -113,7 +113,7 @@ When active-window protection is enabled for a supported profile, moving focus t
 
 ### Headful Mode Note
 
-Desktop profiles default to `real` in headful mode, meaning the browser uses actual system window and screen dimensions. To apply profile-defined dimensions in headful mode, set both flags explicitly:
+Desktop profiles default `--bot-window` to `real` in headful mode. `--bot-screen` defaults to `real` in headful mode only when the profile OS matches the host OS; otherwise the profile's screen values apply. To apply profile-defined dimensions in headful mode, set both flags explicitly:
 
 ```bash
 --bot-window=profile
@@ -143,7 +143,7 @@ BotBrowser controls all screen and window properties at the browser engine level
 | Problem | Solution |
 |---------|----------|
 | Viewport doesn't match profile | Profile-backed viewports ignore normal Playwright or Puppeteer viewport overrides without an error. Select the size with `--bot-window=WxH`. |
-| Screen size shows host display in headful mode | Set `--bot-screen=profile` and `--bot-window=profile` explicitly for headful. |
+| Screen size shows host display in headful mode | Expected when the profile OS matches the host OS. Set `--bot-screen=profile` and `--bot-window=profile` explicitly for headful. |
 | Frame dimensions inconsistent with claimed OS | Verify the profile matches your intended platform. Frame borders are OS-specific. |
 | devicePixelRatio shows host value | Load the intended profile and select `--bot-dpr=profile`. GUI scaling is controlled separately. |
 

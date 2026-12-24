@@ -60,8 +60,8 @@ BotBrowser extends the standard `--proxy-server` flag with two key enhancements:
 |----------|-----------|-------------|
 | HTTP | `http://` | Standard HTTP proxy |
 | HTTPS | `https://` | TLS-encrypted proxy connection |
-| SOCKS5 | `socks5://` | SOCKS5 proxy with local DNS resolution |
-| SOCKS5H | `socks5h://` | SOCKS5 proxy with remote DNS resolution (hostname resolution stays within the tunnel) |
+| SOCKS5 | `socks5://` | SOCKS5 proxy. Page hostnames are resolved by the proxy unless `--bot-local-dns` is set |
+| SOCKS5H | `socks5h://` | SOCKS5 proxy with remote DNS resolution. Page hostnames stay with the proxy, also when `--bot-local-dns` is set |
 | QUIC | `quic://` | QUIC proxy with HTTPS tunneling and MASQUE CONNECT-UDP support |
 
 ### Credential Format
@@ -180,7 +180,7 @@ const browser = await puppeteer.launch({
 ```
 
 ```javascript
-// Playwright + SOCKS5H: hostnames resolve inside the tunnel, not on the local resolver
+// Playwright + SOCKS5H: page hostnames resolve through the proxy
 const browser = await chromium.launch({
   executablePath: process.env.BOTBROWSER_EXEC_PATH,
   headless: true,
@@ -195,7 +195,7 @@ const browser = await chromium.launch({
 |------|-----------|------------|-------------------|
 | Proxy URL with credentials | `args: ["--proxy-server=..."]` | `args: ["--proxy-server=..."]` | Keep the URL in launch arguments |
 | Username/password prompt | `page.authenticate()` | `launch({ proxy: { username, password } })` | Not needed; geographic derivation reads the launch argument |
-| Remote DNS for SOCKS5 | `socks5h://` in the URL | `socks5h://` in the URL | Use `socks5://` when local resolution is acceptable |
+| Remote DNS for SOCKS5 | `socks5h://` in the URL | `socks5h://` in the URL | `socks5://` also leaves page hostnames to the proxy unless `--bot-local-dns` is set |
 | Headless and headful runs | same flag | same flag | The proxy layer does not depend on `headless` |
 
 The Puppeteer launch path comes first. The Playwright example shows the one framework difference that matters: whether the proxy URL reaches `--proxy-server` unchanged.
@@ -206,7 +206,7 @@ The Puppeteer launch path comes first. The Playwright example shows the one fram
 
 1. Put `--proxy-server` in the launch arguments, not in the framework's proxy option.
 2. Check the URL format is `protocol://username:password@hostname:port` and that reserved characters in the password are percent-encoded.
-3. Choose `socks5h://` when DNS must stay inside the tunnel, `socks5://` when local resolution is acceptable, and `http://` or `https://` when the provider only exposes an HTTP CONNECT endpoint.
+3. Choose `socks5h://` or `socks5://` for SOCKS5 endpoints, and `http://` or `https://` when the provider only exposes an HTTP CONNECT endpoint. Without `--bot-local-dns`, `socks5h://`, `socks5://` and `http://` leave resolution of page hostnames to the proxy. `socks5h://` keeps it there even when `--bot-local-dns` is set.
 4. Launch once with the proxy and read the exit IP, timezone, and locale from the page before trusting the profile. See [Proxy and Geolocation](PROXY_GEOLOCATION_ALIGNMENT.md).
 
 ### Using SOCKS5H for remote DNS resolution
@@ -217,7 +217,7 @@ When privacy requires that DNS queries also go through the proxy tunnel, use `so
 --proxy-server=socks5h://user:pass@proxy.example.com:1080
 ```
 
-With `socks5h`, the proxy server resolves hostnames, so the target domain name is never visible to your local DNS resolver.
+With `socks5h`, the proxy server resolves page hostnames instead of your local DNS resolver.
 
 ### PAC routing and request callback
 
@@ -255,7 +255,7 @@ For profiles with PAC handling enabled, PAC routing can apply to the whole brows
 | SOCKS5 proxy resolves a hostname the target cannot see | Use `socks5h://` so the proxy resolves it inside the tunnel. |
 | Timezone does not match proxy location | Use `--proxy-server` in launch args, not framework proxy options. |
 | Special characters in password | URL-encode special characters (e.g., `@` becomes `%40`, `#` becomes `%23`). |
-| DNS leaking to local resolver | Switch from `socks5://` to `socks5h://` so DNS resolves through the proxy. |
+| Target lookups appear on the local resolver | Remove `--bot-local-dns`, or use `socks5h://` so page hostnames resolve through the proxy. |
 | Structured username not working | Ensure commas and pipes are in the username portion, not the password. |
 | QUIC proxy does not carry HTTP/3 traffic | Confirm the proxy supports MASQUE CONNECT-UDP and that QUIC is not disabled for the browser session. |
 

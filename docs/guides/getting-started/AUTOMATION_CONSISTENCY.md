@@ -78,7 +78,7 @@ Automation frameworks can introduce browser-environment inconsistencies that und
 
 3. **Framework bindings.** Playwright injects `__playwright__binding__` and `__pwInitScripts` into the page context. The `addInitScript` call removes these before any page JavaScript executes.
 
-4. **Chrome DevTools Protocol (CDP) artifacts.** BotBrowser's console suppression feature (`--bot-disable-console-message`) keeps protected console and runtime events from changing page-visible behavior when CDP is connected. It does not disable the CDP Runtime domain, so normal evaluation and exception handling remain available.
+4. **Chrome DevTools Protocol (CDP) artifacts.** BotBrowser's console suppression feature (`--bot-disable-console-message`) keeps protected console and runtime events from changing page-visible behavior when CDP is connected. It does not disable the CDP Runtime domain, so normal evaluation remains available. While suppression is on, unhandled promise rejections do not reach Playwright's `pageerror` event; set `--bot-disable-console-message=false` when your automation needs them.
 
 5. **`--bot-script` alternative.** For the smallest framework footprint, use `--bot-script` instead of an external framework. This runs JavaScript in a privileged isolated page context with `chrome.debugger` access. No external framework bindings or separate CDP client connections are needed.
 
@@ -145,7 +145,7 @@ chrome.debugger.getTargets((targets) => {
 
 ### Console suppression for CDP consistency
 
-Some runtime consistency checks can infer CDP connections from changes that automation can cause in console or exception behavior. BotBrowser's `--bot-disable-console-message` flag (ENT Tier1, enabled by default) suppresses the protected event paths while keeping normal CDP evaluation and exception propagation available.
+Some runtime consistency checks can infer CDP connections from changes that automation can cause in console or exception behavior. BotBrowser's `--bot-disable-console-message` flag (ENT Tier1, enabled by default) suppresses the protected event paths while keeping normal CDP evaluation available. Unhandled promise rejections are not reported to automation while suppression is on.
 
 When a protected profile is used, connecting Playwright or Puppeteer and enabling the Runtime domain does not add a page-visible Error-stack timing signal. Keep the flag enabled for routine automation. Diagnostic sessions that intentionally disable the protection should be treated as a separate compatibility run.
 

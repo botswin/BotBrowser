@@ -123,7 +123,7 @@ For display-scale policy, use [`--bot-dpr`](../CLI_FLAGS.md#flag-bot-dpr) at lau
 | Field | Values | Default |
 |-------|--------|---------|
 | [`noiseCanvas`](../CLI_FLAGS.md#flag-bot-noise-canvas) | `true`, `false` | `true` |
-| [`noiseWebglImage`](../CLI_FLAGS.md#flag-bot-noise-webgl-image) | `true`, `false` | `true` |
+| [`noiseWebglImage`](../CLI_FLAGS.md#flag-bot-noise-webgl-image) | `true`, `false` | `false` |
 | [`noiseAudioContext`](../CLI_FLAGS.md#flag-bot-noise-audio-context) | `true`, `false` | `true` |
 | [`noiseClientRects`](../CLI_FLAGS.md#flag-bot-noise-client-rects) | `true`, `false` | `false` |
 | [`noiseTextRects`](../CLI_FLAGS.md#flag-bot-noise-text-rects) | `true`, `false` | `false` |

@@ -113,7 +113,7 @@ To verify protection is active:
 
 | Problem | Solution |
 |---------|----------|
-| Audio fingerprint changes between sessions | Use `--bot-noise-seed` with a fixed value for reproducible output. Without a fixed seed, noise varies per session by design. |
+| Audio fingerprint changes between sessions | The same profile without `--bot-noise-seed` keeps the same noise across sessions. Check that both sessions use the same profile and the same `--bot-noise-seed` value, if any. Set a different `--bot-noise-seed` to get a different noise set. |
 | Audio fingerprint matches raw system output | Verify the profile is loaded with `--bot-profile`. Check for startup errors. Confirm `--bot-noise-audio-context` is not set to `false`. |
 | Different audio hash in Worker vs main thread | This should not happen with BotBrowser. Check that the profile is loaded and noise is enabled. Report the issue if it persists. |
 | AudioContext not available | Some headless configurations may not initialize audio. Ensure the BotBrowser binary supports audio in your deployment mode. |

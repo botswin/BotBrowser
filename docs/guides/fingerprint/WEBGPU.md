@@ -48,7 +48,7 @@ The `--bot-webgpu` flag controls WebGPU behavior:
 |-------|----------|
 | `profile` (default) | Return profile-defined adapter information. GPU probes see the target device's values regardless of the host hardware. |
 | `real` | Use the host system's actual GPU. Useful when you need native GPU performance and don't need WebGPU fingerprint protection. |
-| `disabled` | Disable WebGPU entirely. `navigator.gpu.requestAdapter()` returns `null`. |
+| `disabled` | Disable WebGPU entirely. `navigator.gpu` is not exposed to page code, including workers. |
 
 ```bash
 # Use profile GPU identity (default)

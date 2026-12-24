@@ -11,7 +11,6 @@
 - **BotBrowser binary** installed. See [INSTALLATION.md](../../../INSTALLATION.md).
 - **A profile file** (`.enc` or `.json`).
 - **A proxy** (recommended). BotBrowser auto-detects timezone, locale, and language from the proxy IP by default.
-- **ENT Tier1 license** for manual overrides of timezone, locale, and languages.
 
 ---
 

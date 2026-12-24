@@ -133,7 +133,7 @@ Compare two launches of the same profile rather than one page against itself. Wi
 
 | Problem | Solution |
 |---------|----------|
-| Canvas fingerprint changes between sessions with same profile | Verify you are using the same `--bot-noise-seed` value. Without a fixed seed, noise varies per session by design. |
+| Canvas fingerprint changes between sessions with same profile | The same profile without `--bot-noise-seed` keeps the same noise across sessions. Check that both sessions use the same profile and the same `--bot-noise-seed` value, if any. Set a different `--bot-noise-seed` to get a different noise set. |
 | Canvas fingerprint differs between headless and headful mode | Ensure `--bot-noise-canvas=true` is set. Check that the same profile is used in both modes. |
 | Canvas output matches raw system output (no noise) | Confirm the profile is loaded correctly with `--bot-profile`. Check for error messages at startup. |
 | Different fingerprint on different host OS | This is expected without a profile. With the same BotBrowser profile and seed, compare the profile-supported Canvas surfaces; text rasterization and host graphics backends can still affect pixels. |

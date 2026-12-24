@@ -55,7 +55,7 @@ Navigate, click, and interact with the controller instance. All actions are repl
 
 Mirror provides remote browser control for distributed setups that replay the same browser actions across multiple BotBrowser instances:
 
-1. **Controller instance.** One BotBrowser instance acts as the controller. It captures user interactions (navigation, clicks, keyboard input, scrolling) and broadcasts them to all connected clients.
+1. **Controller instance.** One BotBrowser instance acts as the controller. It captures user interactions (navigation, clicks, keyboard input, page scrolling) and broadcasts them to all connected clients. Mouse movement, dragging, and scrolling reach clients on the same local network only. When the controller runs on Linux, scrolling inside page scroll areas is not synchronized.
 
 2. **Client instances.** Each client receives the controller's actions and replays them locally. Using the same profile provides a common identity configuration for comparing fingerprint output across nodes.
 

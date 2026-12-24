@@ -21,7 +21,7 @@
 
 A Widevine license request follows a fixed operational path, and the device file has a defined role in it. When a site requires protected playback, the browser needs a Widevine Content Decryption Module (CDM), and the page must complete the EME sequence before a license challenge leaves the browser.
 
-For the definition of Widevine DRM and how the concept fits protected playback, read [What Is Widevine DRM?](https://botbrowser.io/en/blog/widevine-drm-setup/). This documentation page keeps the narrower operational scope: CDM loading, license-request evidence, and device-file boundaries.
+For the definition of Widevine DRM and how the concept fits protected playback, read [What Is Widevine DRM?](https://botbrowser.io/en/blog/widevine-drm-setup/). The sections below cover the narrower operational scope: CDM loading, license-request evidence, and device-file boundaries.
 
 DRM capability reporting varies across platforms. The order of `MediaKeySystemAccess` results and the supported configurations differ by OS. BotBrowser applies the profile's platform policy to supported DRM queries.
 
@@ -106,7 +106,7 @@ session.addEventListener("keystatuseschange", () => {
 | Mode | Effect on the license request | Typical use |
 |------|------------------------------|-------------|
 | `stub` | Profile-backed default policy; the challenge is answered without leaving the browser | Reference runs that must show DRM capability without contacting a provider |
-| `send` | The normal challenge is emitted when the CDM supports it | Provider integration testing with a real license server |
+| `send` | The normal challenge is emitted when the CDM supports it and the profile OS matches the host OS. With a different profile OS, no license is obtained | Provider integration testing with a real license server |
 | `block` | License requests are suppressed | Reproducing a device without DRM authorization |
 | `no-cdm` | CDM exposure is removed for the context | Measuring how a page behaves when Widevine is absent |
 

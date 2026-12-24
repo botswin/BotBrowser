@@ -73,7 +73,7 @@ When the proxy rejects UDP, the default mode does not send unproxied datagrams. 
 
 ### Relationship with WebRTC ICE Presets
 
-When UDP-over-SOCKS5 is active, STUN responses already reflect the proxy's IP. This means `--bot-webrtc-ice` presets are often unnecessary, since ICE candidates are already consistent with your proxy identity. ICE presets are still useful when your proxy does not support UDP.
+When UDP-over-SOCKS5 is active, STUN responses already reflect the proxy's IP, so ICE candidates are consistent with your proxy identity. `--bot-webrtc-ice` only sets which STUN and TURN servers the page uses. It does not replace UDP support on the proxy. With UDP proxying enabled in the profile (ENT Tier3), do not add `--bot-webrtc-ice` when the proxy does not support UDP.
 
 ---
 
@@ -113,16 +113,23 @@ When several browser contexts share one profile, use `--bot-udp-proxy` to keep U
 
 Set the process default on the main command line, then override it per context through Per-Context Fingerprint. Unlike `--disable-quic`, which takes the whole process off QUIC, this policy stays scoped to the context that sets it. It applies only to profiles that already carry the UDP entitlement.
 
+<a id="when-the-proxy-does-not-support-udp"></a>
+
 ### When the proxy does not support UDP
 
 If the proxy does not support UDP ASSOCIATE, BotBrowser falls back gracefully:
 
 - QUIC connections fall back to HTTP/2 over TCP (which is proxied normally).
-- STUN probes no longer use the SOCKS5 UDP relay. Use `--bot-webrtc-ice=google` to control ICE endpoints.
+- STUN probes no longer use the SOCKS5 UDP relay.
+
+Routing STUN through the proxy requires UDP proxying enabled in the profile (ENT Tier3) and a SOCKS5 proxy that supports UDP.
+
+- With UDP proxying enabled in the profile (ENT Tier3): use a SOCKS5 proxy that supports UDP. If the proxy does not support UDP, do not add `--bot-webrtc-ice`.
+- Without UDP proxying enabled: use `--bot-webrtc=disabled` when the page does not need WebRTC. If the page needs WebRTC, add `--bot-webrtc-ice=google` (ENT Tier1). This limits exposure but is not full protection.
 
 ```bash
-# Proxy without UDP support - add ICE control for WebRTC protection
---proxy-server=socks5://user:pass@proxy.example.com:1080 --bot-webrtc-ice=google
+# Proxy without UDP support, page does not need WebRTC
+--proxy-server=socks5://user:pass@proxy.example.com:1080 --bot-webrtc=disabled
 ```
 
 ### Combining with per-context proxy
@@ -167,7 +174,7 @@ const page = await ctx.newPage();
 |---------|----------|
 | QUIC connections not going through proxy | Verify your SOCKS5 proxy supports UDP ASSOCIATE. Not all providers do. |
 | I do not want QUIC traffic | Add `--disable-quic`. SOCKS5 proxying remains active for TCP traffic. |
-| WebRTC results do not use the expected relay identity | Confirm UDP support. If unavailable, use `--bot-webrtc-ice=google` for ICE control. |
+| WebRTC results do not use the expected relay identity | With UDP proxying enabled in the profile (ENT Tier3), confirm UDP support. If unavailable, switch to a SOCKS5 proxy that supports UDP, and do not add `--bot-webrtc-ice` until it does. Without UDP proxying enabled, see [When the proxy does not support UDP](#when-the-proxy-does-not-support-udp). |
 | Increased latency on some sites | UDP tunneling adds overhead. This is expected. For sites that support both QUIC and HTTP/2, performance should be comparable. |
 | Feature not available | UDP-over-SOCKS5 requires an ENT Tier3 license. |
 

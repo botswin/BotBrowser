@@ -17,7 +17,7 @@
 
 ## Quick Start
 
-Enable BotBrowser's built-in DNS resolver with the `--bot-local-dns` flag. This keeps DNS resolution local and independent of the proxy provider's DNS behavior:
+Use `socks5h://` so the proxy resolves page hostnames:
 
 ```javascript
 import { chromium } from "playwright-core";
@@ -27,8 +27,7 @@ const browser = await chromium.launch({
   headless: true,
   args: [
     `--bot-profile=${process.env.BOT_PROFILE_PATH}`,
-    "--proxy-server=socks5://user:pass@proxy.example.com:1080",
-    "--bot-local-dns",
+    "--proxy-server=socks5h://user:pass@proxy.example.com:1080",
   ],
 });
 
@@ -47,7 +46,7 @@ await browser.close();
 
 When using a proxy, DNS queries can leak outside the tunnel and expose browsing activity. The resolution path depends on the proxy protocol and the LocalDNS setting.
 
-BotBrowser provides two layers of DNS leak protection:
+Page hostnames are the hostnames of the sites and resources a page requests. Without `--bot-local-dns`, `socks5://`, `socks5h://` and `http://` proxies leave page hostname resolution to the proxy. `socks5h://` also keeps it there when `--bot-local-dns` is set. `--bot-local-dns` is a separate option for when the proxy's DNS is not usable.
 
 **SOCKS5H protocol.** When you use `socks5h://` as the proxy protocol, the proxy server resolves the hostname. The hostname is sent through the tunnel instead of to the local resolver:
 
@@ -55,7 +54,7 @@ BotBrowser provides two layers of DNS leak protection:
 --proxy-server=socks5h://user:pass@proxy.example.com:1080
 ```
 
-**Local DNS resolver (`--bot-local-dns`, ENT Tier1).** This flag enables BotBrowser's built-in DNS resolver. It keeps name resolution on the local resolver path instead of relying on the proxy provider's DNS behavior. This is useful when:
+**Local DNS resolver (`--bot-local-dns`, ENT Tier1).** This flag makes the local machine resolve page hostnames for `socks5://` and `http://` proxies, through the built-in resolver or the DNS server you specify. It is not a leak protection layer: those lookups leave the local machine instead of the proxy. Use it when:
 
 - The proxy provider blocks or rewrites DNS lookups.
 - You want to control DNS resolution behavior independently from the proxy.
@@ -72,9 +71,11 @@ For supported proxy connections, LocalDNS prefers destination addresses matching
 
 Accepted values:
 
-- Bare flag or `true`: resolve proxy targets through the browser's built-in resolver.
+- Bare flag or `true`: resolve page hostnames through the browser's built-in resolver. If it returns no answer, the proxy resolves the name.
 - `false`: disable LocalDNS and let the proxy resolve names.
-- `IP` or `IP:port`: resolve proxy targets through the specified DNS server only. Port defaults to `53`. Invalid values are treated as `false`.
+- `IP` or `IP:port`: resolve page hostnames through the specified DNS server only. Port defaults to `53`. Invalid values are treated as `false`.
+
+These values do not change page hostname resolution on `socks5h://` proxies, which stays with the proxy.
 
 When a custom DNS server is configured, BotBrowser does not use the system resolver if the chosen DNS returns no answer.
 
@@ -88,25 +89,22 @@ When a custom DNS server is configured, BotBrowser does not use the system resol
 
 ### Using SOCKS5H for remote DNS resolution
 
-The simplest approach. Switch from `socks5://` to `socks5h://`:
+The simplest approach. Use `socks5h://`:
 
 ```bash
-# DNS resolved locally (potential leak)
---proxy-server=socks5://user:pass@proxy.example.com:1080
-
-# DNS resolved through the proxy tunnel (protected)
+# Page hostnames resolved by the proxy, also with --bot-local-dns
 --proxy-server=socks5h://user:pass@proxy.example.com:1080
 ```
 
-With `socks5h`, the target hostname is never visible to your local DNS resolver. The proxy server handles all name resolution.
+With `socks5h`, page hostnames are resolved by the proxy server instead of your local DNS resolver.
 
 ### Choosing a DNS resolution path
 
-Choose one resolution path for each proxy configuration. Use `socks5h://` when the proxy should resolve target hostnames. Use `--bot-local-dns` with a proxy mode that supports local target resolution when BotBrowser should resolve those targets locally. For `socks5h://`, proxy-side target resolution takes precedence; adding `--bot-local-dns` does not switch that target to local resolution.
+Choose one resolution path for each proxy configuration. Leave `--bot-local-dns` off when the proxy should resolve page hostnames, or use `socks5h://` to keep that true even when the flag is set. Add `--bot-local-dns` with `socks5://` or `http://` only when the local machine should resolve those page hostnames.
 
 ### HTTP proxy DNS behavior
 
-HTTP and HTTPS proxies use the CONNECT method for tunneling. DNS resolution for the target host is performed by the proxy server, not locally. DNS leaks with HTTP proxies are less common, but DNS prefetch can still cause leaks for link targets found on pages:
+HTTP and HTTPS proxies use the CONNECT method for tunneling. Without `--bot-local-dns`, page hostnames are resolved by the proxy server, not locally:
 
 ```bash
 --proxy-server=http://user:pass@proxy.example.com:8080
@@ -128,10 +126,10 @@ To verify the selected path, inspect the browser's network diagnostics or the pr
 
 | Problem | Solution |
 |---------|----------|
-| The provider does not report DNS lookups | Switch from `socks5://` to `socks5h://` when the proxy should resolve DNS. |
-| DNS queries slow through proxy | Use `--bot-local-dns` when local resolution is allowed by your network policy. |
+| The provider does not report DNS lookups | Remove `--bot-local-dns`, or switch to `socks5h://`, when the proxy should resolve DNS. |
+| DNS queries slow through proxy | Use `--bot-local-dns` with `socks5://` or `http://` when local resolution is allowed by your network policy. |
 | Proxy blocks certain domains via DNS | Use `--bot-local-dns` to control DNS independently from the proxy provider. |
-| DNS behavior differs on certain domains | Check DNS prefetch and confirm that the selected proxy and resolver configuration applies to those requests. |
+| DNS behavior differs on certain domains | Confirm whether `--bot-local-dns` is set and which proxy scheme is used for those requests, including per-context proxies. |
 
 ---
 

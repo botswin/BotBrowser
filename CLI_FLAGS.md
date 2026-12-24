@@ -56,7 +56,7 @@ Each entry lists the flag's availability and its primary guide, which covers sta
 <a id="flag-group-network"></a>
 ### Proxy, PAC, DNS and WebRTC
 
-- [`--proxy-server`](#flag-proxy-server) (Core; Context/Live ENT Tier3): [Proxy Configuration](docs/guides/network/PROXY_CONFIGURATION.md)
+- [`--proxy-server`](#flag-proxy-server) (Core; Context via `proxyServer` ENT Tier1, via context flags ENT Tier3; Live switching ENT Tier2): [Proxy Configuration](docs/guides/network/PROXY_CONFIGURATION.md)
 - [`--disable-quic`](#flag-disable-quic) (Standard Chromium): [UDP over SOCKS5](docs/guides/network/UDP_OVER_SOCKS5.md)
 - [`--bot-udp-proxy`](#flag-bot-udp-proxy) (ENT Tier3): [UDP over SOCKS5](docs/guides/network/UDP_OVER_SOCKS5.md)
 - [`--proxy-pac-url`](#flag-proxy-pac-url) (Core PAC; callback ENT Tier3): [PAC Request Policy](docs/guides/network/PAC_REQUEST_POLICY.md)
@@ -93,9 +93,9 @@ Each entry lists the flag's availability and its primary guide, which covers sta
 - [`--bot-browser-brand`](#flag-bot-browser-brand) (ENT Tier2 / WebView ENT Tier3): [Browser Brand Alignment](docs/guides/identity/BROWSER_BRAND_ALIGNMENT.md)
 - [`--bot-brand-full-version`](#flag-bot-brand-full-version) (ENT Tier2): [Browser Brand Alignment](docs/guides/identity/BROWSER_BRAND_ALIGNMENT.md)
 - [`--bot-ua-full-version`](#flag-bot-ua-full-version) (ENT Tier2): [Custom User-Agent](docs/guides/identity/CUSTOM_USER_AGENT.md)
-- [`--bot-languages`](#flag-bot-languages) (ENT Tier1): [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md)
-- [`--bot-locale`](#flag-bot-locale) (ENT Tier1): [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md)
-- [`--bot-timezone`](#flag-bot-timezone) (ENT Tier1): [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md)
+- [`--bot-languages`](#flag-bot-languages) (Core): [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md)
+- [`--bot-locale`](#flag-bot-locale) (Core): [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md)
+- [`--bot-timezone`](#flag-bot-timezone) (Core): [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md)
 - [`--bot-location`](#flag-bot-location) (ENT Tier1): [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md)
 - [`--bot-platform`](#flag-bot-platform) (ENT Tier3): [Custom User-Agent](docs/guides/identity/CUSTOM_USER_AGENT.md)
 - [`--bot-platform-version`](#flag-bot-platform-version) (ENT Tier3): [Custom User-Agent](docs/guides/identity/CUSTOM_USER_AGENT.md)
@@ -307,7 +307,7 @@ Specify the proxy's public exit IP to optimize geo setup. Provide one IPv4 addre
 
 **Primary guide:** [Proxy and Geolocation](docs/guides/network/PROXY_GEOLOCATION_ALIGNMENT.md)
 
-This skips per-page IP lookups and speeds up navigation.
+This skips the public-IP lookup and speeds up the first navigation in each BrowserContext.
 
 ```bash
 --proxy-ip="203.0.113.1"
@@ -326,7 +326,7 @@ This skips per-page IP lookups and speeds up navigation.
 
 ⚠️ Important:
 - Browser-level proxy: use `--proxy-server` for protected geo-detection across contexts
-- [Per-context proxy](PER_CONTEXT_FINGERPRINT.md) (ENT Tier1): set different proxies via `createBrowserContext({ proxyServer })` or `BotBrowser.setBrowserContextFlags` with `--proxy-server`; BotBrowser auto-derives geo info in both cases. Guide: [Per-Context Proxy](https://botbrowser.io/docs/network/per-context-proxy/)
+- [Per-context proxy](PER_CONTEXT_FINGERPRINT.md) (ENT Tier1): set different proxies via `createBrowserContext({ proxyServer })`, or via `BotBrowser.setBrowserContextFlags` with `--proxy-server` (ENT Tier3); BotBrowser auto-derives geo info in both cases. Guide: [Per-Context Proxy](https://botbrowser.io/docs/network/per-context-proxy/)
 - Avoid: framework-specific options like `page.authenticate()` that disable BotBrowser's geo-detection, which may leak location information
 
 <a id="--proxy-bypass-rgx"></a>
@@ -374,7 +374,7 @@ Covers 30 commonly-probed ports across IPv4 (`127.0.0.0/8`), IPv6 (`::1`), and `
 <a id="--bot-local-dns-ent-tier1"></a>
 <a id="flag-bot-local-dns"></a>
 ### `--bot-local-dns` (ENT Tier1)
-Enable the local DNS solver. This keeps DNS resolution local instead of relying on a proxy provider's DNS behavior, improving privacy and speed while avoiding common DNS poisoning paths. Part of [Network Fingerprint Control](ADVANCED_FEATURES.md#network-fingerprint-control).
+Resolve the hostnames of page requests on the local machine instead of through the proxy, for `socks5://` and `http://` proxies. Without this flag, those proxies resolve page hostnames themselves. Does not change page hostname resolution for `socks5h://` proxies. Part of [Network Fingerprint Control](ADVANCED_FEATURES.md#network-fingerprint-control).
 
 ```bash
 --bot-local-dns
@@ -385,15 +385,16 @@ Enable the local DNS solver. This keeps DNS resolution local instead of relying 
 ```
 
 Accepted values:
-- bare flag or `true`: resolve proxy targets locally using the browser's built-in resolver
+- bare flag or `true`: resolve page hostnames locally using the browser's built-in resolver
 - `false`: disable LocalDNS and let the proxy resolve names
-- `IP` or `IP:port`: resolve proxy targets through the specified DNS server only. Port defaults to `53`. Invalid values are treated as `false`.
+- `IP` or `IP:port`: resolve page hostnames through the specified DNS server only. Port defaults to `53`. Invalid values are treated as `false`.
 
 When a custom DNS server is configured, BotBrowser does not use the system resolver if the chosen DNS returns no answer.
 
 Practical notes:
 - Helps when a proxy provider blocks or rewrites DNS lookups
-- Useful when you want to avoid provider-side DNS policies and keep resolution behavior protected across runs
+- Useful when you want to avoid provider-side DNS policies and keep resolution behavior consistent across runs
+- Not a DNS leak protection layer: lookups leave the local machine. Use `socks5h://` when the proxy should resolve page hostnames
 - `IP[:port]` is recommended for deterministic environments where the upstream DNS must be explicit
 
 **Primary guide:** [DNS Leak Prevention](docs/guides/network/DNS_LEAK_PREVENTION.md)
@@ -408,7 +409,7 @@ Customize the public IP service used to discover your egress IP (and derive geo 
 --bot-ip-service="https://ip.example.com"
 ```
 
-You can provide multiple endpoints as a comma-separated list. For each navigation, BotBrowser uses a single endpoint at a time and only moves to the next one when the previous one is unavailable, keeping the public-IP source stable across the request lifecycle.
+You can provide multiple endpoints as a comma-separated list. BotBrowser looks up the public IP once per BrowserContext, and again after the context's proxy changes. With multiple endpoints, it queries them at the same time and uses the first answer.
 
 ```bash
 --bot-ip-service="https://ip1.example.com,https://ip2.example.com"
@@ -681,13 +682,13 @@ The `--bot-*` names are canonical. Existing commands that use the corresponding 
 - `--bot-ua-full-version=142.0.7444.60` (ENT Tier2): User agent version matching the Chromium major. Guide: [Custom User-Agent](docs/guides/identity/CUSTOM_USER_AGENT.md).
 <a id="flag-bot-config-languages"></a>
 <a id="flag-bot-languages"></a>
-- `--bot-languages=auto`: Languages: `auto` (IP-based and matched to the profile's target platform, default) or a value such as `en-US,fr-FR` (ENT Tier1). Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
+- `--bot-languages=auto`: Languages: `auto` (IP-based and matched to the profile's target platform, default) or a value such as `en-US,fr-FR`. Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
 <a id="flag-bot-config-locale"></a>
 <a id="flag-bot-locale"></a>
-- `--bot-locale=auto`: Browser locale: `auto` (derived from IP/language, default) or a value such as `en-US` or `fr-FR` (ENT Tier1). Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
+- `--bot-locale=auto`: Browser locale: `auto` (derived from IP/language, default) or a value such as `en-US` or `fr-FR`. Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
 <a id="flag-bot-config-timezone"></a>
 <a id="flag-bot-timezone"></a>
-- `--bot-timezone=auto`: Timezone: `auto` (IP-based, default), `real` (system), or an IANA timezone such as `America/New_York` (ENT Tier1). Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
+- `--bot-timezone=auto`: Timezone: `auto` (IP-based, default), `real` (system), or an IANA timezone such as `America/New_York`. Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
 <a id="flag-bot-config-location"></a>
 <a id="flag-bot-location"></a>
 - `--bot-location=auto`: Location: `auto` (IP-based, default), `real` (system GPS), or coordinates such as `40.7128,-74.0060` (ENT Tier1). Guide: [Timezone, Locale and Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md).
@@ -741,11 +742,11 @@ BotBrowser auto-generates matching `navigator.userAgentData` (brands, fullVersio
 <a id="flag-bot-screen"></a>
 - `--bot-screen=<value>`: Screen properties with multiple formats. Guide: [Screen and Window](docs/guides/fingerprint/SCREEN_WINDOW.md).
   - `profile` - Use profile's screen settings (default for headless and Android profiles)
-  - `real` - Use actual system screen dimensions (default for desktop headful)
+  - `real` - Use actual system screen dimensions (default for desktop headful when the profile OS matches the host OS)
   - `WxH` - Direct size specification (e.g., `2560x1440`), sets width/height with availWidth/availHeight auto-derived from profile
   - `JSON` - Full customization (e.g., `'{"width":2560,"height":1440,"availWidth":2560,"availHeight":1400}'`)
 
-> **Headful note:** Desktop profiles default to `real` in headful mode, meaning the browser uses the actual system window and screen dimensions. To apply profile-defined dimensions in headful, set both `--bot-window=profile` and `--bot-screen=profile` explicitly.
+> **Headful note:** Desktop profiles default `--bot-window` to `real` in headful mode. `--bot-screen` defaults to `real` in headful mode only when the profile OS matches the host OS; otherwise the profile's screen values apply. To apply profile-defined dimensions in headful, set both `--bot-window=profile` and `--bot-screen=profile` explicitly.
 
 <a id="flag-bot-dpr"></a>
 - `--bot-dpr=<mode>`: Select the device-pixel-ratio policy. `profile` uses the profile value and is the default; `real` exposes the host display value. `advanced` is an experimental compatibility mode that retains the profile DPR with limited layout adjustments, not full-page rescaling. Guide: [Device Pixel Ratio Policy](docs/guides/fingerprint/DEVICE_PIXEL_RATIO.md).
@@ -834,10 +835,10 @@ Runtime toggles that don’t rely on profile `configs` but still override behavi
 <a id="flag-bot-always-active"></a>
 - `--bot-always-active` (PRO, default false): Keep the active page in each context active when the application loses focus. This option is supported only by profiles configured for active-window protection. Guide: [Active Window](docs/guides/fingerprint/ACTIVE_WINDOW.md).
 <a id="flag-bot-webrtc-ice"></a>
-- `--bot-webrtc-ice=google` (ENT Tier1): Configure ICE endpoints with a preset (`google`) or `custom:stun:...,turn:...`. Guide: [WebRTC Leak Prevention](docs/guides/network/WEBRTC_LEAK_PREVENTION.md).
+- `--bot-webrtc-ice=google` (ENT Tier1): Configure ICE endpoints with a preset (`google`) or `custom:stun:...,turn:...`. It does not route STUN traffic through the proxy or replace UDP support on the proxy. With UDP proxying enabled in the profile (ENT Tier3), do not add it when the proxy does not support UDP. Without UDP proxying enabled, `--bot-webrtc-ice=google` limits exposure when the page needs WebRTC but is not full protection. Guide: [WebRTC Leak Prevention](docs/guides/network/WEBRTC_LEAK_PREVENTION.md).
 <a id="--bot-noise-seed"></a>
 <a id="flag-bot-noise-seed"></a>
-- `--bot-noise-seed` (ENT Tier2): Integer seed (1-UINT32_MAX) for reproducible Canvas, WebGL, WebGPU, text, ClientRect, and audio protection. `0` keeps profile defaults. Guide: [Noise Seed Reproducibility](docs/guides/fingerprint/NOISE_SEED_REPRODUCIBILITY.md).
+- `--bot-noise-seed` (ENT Tier2): Integer seed (1-UINT32_MAX) for reproducible Canvas, WebGL, WebGPU, text, ClientRect, and audio protection. With `0`, the same profile keeps the same noise across sessions; set a nonzero seed for a different set. Guide: [Noise Seed Reproducibility](docs/guides/fingerprint/NOISE_SEED_REPRODUCIBILITY.md).
 <a id="flag-bot-fps"></a>
 - `--bot-fps` (ENT Tier2): Control the timestamp cadence of `requestAnimationFrame` callbacks. Accepts `profile`, `real`, or a number such as `60`. Actual callback frequency, `performance.now()`, and `Date.now()` follow the host; use `real` when they must agree with frame timestamps. Guide: [FPS Control](docs/guides/fingerprint/FPS_CONTROL.md).
 <a id="--bot-video-fps"></a>

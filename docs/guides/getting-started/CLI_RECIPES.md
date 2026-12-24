@@ -233,7 +233,7 @@ chromium-browser \
 <a id="recipe-webrtc-ice"></a>
 ### 15. Custom WebRTC ICE servers (ENT Tier1)
 
-Control which STUN/TURN servers are visible to JavaScript:
+Set which STUN and TURN servers the page uses:
 
 ```bash
 chromium-browser \

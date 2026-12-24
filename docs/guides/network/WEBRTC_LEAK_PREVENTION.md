@@ -17,7 +17,12 @@
 
 ## Quick Start
 
-BotBrowser provides WebRTC protection by default through SDP and ICE candidate control. For additional control over ICE server endpoints, use the `--bot-webrtc-ice` flag:
+BotBrowser controls SDP and ICE candidates by default. Routing STUN through the proxy requires UDP proxying enabled in the profile (ENT Tier3) and a SOCKS5 proxy that supports UDP.
+
+- With UDP proxying enabled in the profile (ENT Tier3): use a SOCKS5 proxy that supports UDP. If the proxy does not support UDP, do not add `--bot-webrtc-ice`.
+- Without UDP proxying enabled: use `--bot-webrtc=disabled` when the page does not need WebRTC. If the page needs WebRTC, add `--bot-webrtc-ice=google` (ENT Tier1). This limits exposure but is not full protection.
+
+Example with UDP proxying enabled in the profile (ENT Tier3) and a SOCKS5 proxy that supports UDP:
 
 ```javascript
 import { chromium } from "playwright-core";
@@ -27,8 +32,8 @@ const browser = await chromium.launch({
   headless: true,
   args: [
     `--bot-profile=${process.env.BOT_PROFILE_PATH}`,
+    // Requires UDP proxying enabled in the profile (ENT Tier3) and a SOCKS5 proxy that supports UDP
     "--proxy-server=socks5://user:pass@proxy.example.com:1080",
-    "--bot-webrtc-ice=google",
   ],
 });
 
@@ -86,13 +91,13 @@ console.log("loopback leaked:", /(^| )127\.\d+\.\d+\.\d+|(^| )::1( |$)/.test([..
 
 If `loopback leaked` prints `true`, the page is not running with the proxy you expect. Socket-level scan probes are a separate concern and are covered by [Port Protection](PORT_PROTECTION.md).
 
-**STUN/TURN Consistency.** STUN and TURN responses reflect your configured network identity. When combined with UDP-over-SOCKS5 (ENT Tier3), STUN probes themselves are tunneled through the proxy.
+**STUN/TURN Consistency.** With UDP-over-SOCKS5 (ENT Tier3) and a SOCKS5 proxy that supports UDP, STUN probes are tunneled through the proxy and STUN and TURN responses reflect the proxy's network identity.
 
 When a proxy has only one public address family, declare the unavailable family with `--proxy-ip=ipv4_none,<ipv6>` or `--proxy-ip=<ipv4>,ipv6_none`.
 
 ### ICE Server Control
 
-The `--bot-webrtc-ice` flag (ENT Tier1) controls which STUN and TURN endpoints are visible to page JavaScript:
+The `--bot-webrtc-ice` flag (ENT Tier1) controls which STUN and TURN endpoints are visible to page JavaScript. It does not route STUN traffic through the proxy or replace UDP support on the proxy. With UDP proxying enabled in the profile (ENT Tier3), do not add it when the proxy does not support UDP. Without UDP proxying enabled, `--bot-webrtc-ice=google` limits exposure when the page needs WebRTC but is not full protection. See [Quick Start](#quick-start).
 
 **Presets:**
 
@@ -165,7 +170,7 @@ await client.send("BotBrowser.setBrowserContextFlags", {
 
 ### Combined with UDP-over-SOCKS5
 
-With ENT Tier3, STUN probes are tunneled through the SOCKS5 proxy when it supports UDP. ICE presets are often unnecessary in that setup:
+With UDP proxying enabled in the profile (ENT Tier3), STUN probes are tunneled through the SOCKS5 proxy when it supports UDP:
 
 ```bash
 # UDP (QUIC/STUN) auto-tunneled when the SOCKS5 proxy supports UDP associate
@@ -190,10 +195,10 @@ To verify protection is active, visit [BrowserLeaks WebRTC test](https://browser
 
 | Problem | Solution |
 |---------|----------|
-| Real IP appears in WebRTC test | Ensure proxy is set via `--proxy-server`, not framework options. Add `--bot-webrtc-ice=google` for ICE control. |
+| Real IP appears in WebRTC test | Ensure proxy is set via `--proxy-server`, not framework options, and see [Quick Start](#quick-start). With UDP proxying enabled in the profile (ENT Tier3), use a SOCKS5 proxy that supports UDP, and do not add `--bot-webrtc-ice` if the proxy does not support UDP. Without UDP proxying enabled, follow the Quick Start options. |
 | WebRTC completely non-functional | Check if `--bot-webrtc=disabled` is set. Change to `profile` or `real` if WebRTC is needed. |
-| ICE candidates show unexpected IPs | Use `--bot-webrtc-ice=google` (ENT Tier1) or a custom server list to control which STUN endpoints are queried. |
-| STUN probes not going through proxy | STUN uses UDP. If your proxy does not support UDP, use `--bot-webrtc-ice` (ENT Tier1) to control ICE servers. UDP proxy tunneling itself is an ENT Tier3 capability. |
+| ICE candidates show unexpected IPs | With UDP proxying enabled in the profile (ENT Tier3), use a SOCKS5 proxy that supports UDP, and do not add `--bot-webrtc-ice` if the proxy does not support UDP. Without UDP proxying enabled, see [Quick Start](#quick-start). See also [UDP over SOCKS5](UDP_OVER_SOCKS5.md). |
+| STUN probes not going through proxy | STUN uses UDP. With UDP proxying enabled in the profile (ENT Tier3), use a SOCKS5 proxy that supports UDP, and do not add `--bot-webrtc-ice` if the proxy does not support UDP. Without UDP proxying enabled, see [Quick Start](#quick-start). `--bot-webrtc-ice` only sets which STUN and TURN servers the page uses. |
 
 ---
 

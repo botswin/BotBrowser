@@ -61,10 +61,10 @@ When BotBrowser starts in `profile` WebGL mode on a software-rendered host, it c
 Enable deterministic noise on WebGL image readback:
 
 ```bash
-# Enable WebGL image noise (default)
+# Enable WebGL image noise
 --bot-noise-webgl-image=true
 
-# Disable WebGL image noise
+# Disable WebGL image noise (default)
 --bot-noise-webgl-image=false
 ```
 

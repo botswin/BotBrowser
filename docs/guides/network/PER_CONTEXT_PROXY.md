@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- **BotBrowser ENT Tier3 license**.
+- **BotBrowser ENT Tier1 license** for per-context proxies set with `createBrowserContext({ proxyServer })`. Setting `--proxy-server` through `botbrowserFlags` or `BotBrowser.setBrowserContextFlags` uses Per-Context Fingerprint (ENT Tier3).
 - **BotBrowser binary** with a valid profile loaded via `--bot-profile`.
 - **Multiple proxy servers** for different geographic regions or identities.
 
@@ -250,7 +250,7 @@ See [UDP over SOCKS5](UDP_OVER_SOCKS5.md) for the full per-context UDP policy.
 | `setBrowserContextFlags` not found | Send CDP commands to the browser-level session, not a page-level session. |
 | Flags not taking effect | Call `setBrowserContextFlags` before creating any page in the context. |
 | Proxy seems lost after calling `setBrowserContextFlags` with `--proxy-ip` | Passing only `--proxy-ip` does not clear the proxy set via `createBrowserContext`. If no proxy was set during context creation, pass `--proxy-server` in `botbrowserFlags`; if the proxy still disappears, ensure you are on a current binary. |
-| Need to change proxy after context creation | Use `BotBrowser.setBrowserContextProxy` (ENT Tier3) for runtime switching. See [Dynamic Proxy Switching](DYNAMIC_PROXY_SWITCHING.md). |
+| Need to change proxy after context creation | Use `BotBrowser.setBrowserContextProxy` (ENT Tier2) for runtime switching. See [Dynamic Proxy Switching](DYNAMIC_PROXY_SWITCHING.md). |
 
 ---
 

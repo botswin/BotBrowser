@@ -35,8 +35,8 @@ Smart auto-configuration: timezone, locale, and languages derive from your proxy
 **Scope:** Network-layer traits that tracking systems often score.
 
 - **HTTP Headers & Protocol:** Profile-aligned request headers and supported HTTP/2 and HTTP/3 behavior (see [Chrome Behavior Emulation](#chrome-behavior-emulation)).
-- **DNS Routing:** SOCKS5 proxies route all lookups through the proxy tunnel, preventing local DNS leakage.
-- **UDP over SOCKS5 (ENT Tier3):** Automatic UDP associate when supported to tunnel QUIC and STUN; ICE presets often unnecessary if UDP is available.
+- **DNS Routing:** Without `--bot-local-dns`, SOCKS5 and HTTP proxies resolve page hostnames through the proxy. `socks5h://` keeps that even when `--bot-local-dns` is set.
+- **UDP over SOCKS5 (ENT Tier3):** Automatic UDP associate when supported to tunnel QUIC and STUN.
 - **QUIC Proxy Routing:** Authenticated `quic://` proxy routes support HTTPS tunnels and MASQUE CONNECT-UDP for HTTP/3 traffic.
 - **WebRTC:** Profile-backed SDP negotiation, ICE candidate handling, and controlled fallback paths (see [WebRTC Leak Protection](#webrtc-leak-protection)).
 - **TLS behavior consistency:** Network protocol behavior is aligned with the active profile family across supported platforms.
@@ -44,14 +44,14 @@ Smart auto-configuration: timezone, locale, and languages derive from your proxy
 **Stack differentiators:**
 - [Per-context proxies](PER_CONTEXT_FINGERPRINT.md) with proxy-based geo detection (timezone/locale/language) across contexts and sessions
 - DNS-through-proxy plus credentialed proxy URLs keep browser-level geo signals protected
-- UDP-over-SOCKS5 tunnel (ENT Tier3) for QUIC/STUN so ICE presets are only needed when UDP is unavailable
+- UDP-over-SOCKS5 tunnel (ENT Tier3) for QUIC/STUN when the SOCKS5 proxy supports UDP
 - QUIC proxy routes for HTTPS and HTTP/3 traffic through one browser-managed proxy configuration
 - The standard `--disable-quic` flag remains available for deployments that prefer TCP-based HTTP protocols while keeping SOCKS5 proxying
 - PAC-like request callback (ENT Tier3) for trusted PAC sources, authenticated PAC proxy routes, controlled synthetic responses, and request-aware policy workflows that preserve standard PAC routing behavior and help maintain HTTP/2 continuity in automation-heavy sessions
-- Optional ICE control via [`--bot-webrtc-ice`](CLI_FLAGS.md#flag-bot-webrtc-ice) (ENT Tier1) when the proxy lacks UDP support
+- Optional ICE server selection via [`--bot-webrtc-ice`](CLI_FLAGS.md#flag-bot-webrtc-ice) (ENT Tier1), which sets which STUN and TURN servers the page uses
 - Proxy routing remains browser-managed without an external proxy chain
 
-> Note: Many privacy-oriented browsers disable QUIC or skip UDP entirely. BotBrowser implements UDP-over-SOCKS5 directly inside Chromium's network stack so QUIC/STUN stay proxied and consistent with TCP traffic.
+> Note: Many privacy-oriented browsers disable QUIC or skip UDP entirely. BotBrowser implements UDP-over-SOCKS5 directly inside Chromium's network stack so, with ENT Tier3 and a SOCKS5 proxy that supports UDP, QUIC/STUN stay proxied and consistent with TCP traffic.
 
 For proxy configuration syntax and examples, see [CLI Flags: Enhanced Proxy Configuration](CLI_FLAGS.md#enhanced-proxy-configuration).
 
@@ -70,7 +70,7 @@ Covers 30 commonly-probed ports across:
 Enable via CLI (`--bot-port-protection`) or profile JSON (`configs.portProtection`). See [`--bot-port-protection`](CLI_FLAGS.md#flag-bot-port-protection) for details.
 
 <a id="dynamic-proxy-switching"></a>
-### Dynamic Per-Context Proxy Switching (ENT Tier3)
+### Dynamic Per-Context Proxy Switching (ENT Tier2)
 
 Switch proxy servers for a specific BrowserContext at runtime without restarting the context. Use the CDP command `BotBrowser.setBrowserContextProxy` to change proxies on the fly. Supports multiple switches per context, with automatic timezone and language adaptation after each switch.
 
@@ -161,13 +161,13 @@ WebRTC fingerprint and network policy for supported profile and proxy paths.
 **SDP Control:**
 - IPv4 and IPv6 Session Description Protocol (SDP) standardization across platforms
 - ICE candidate filtering and protection management
-- STUN and TURN server response standardization
+- STUN and TURN server response standardization (with UDP-over-SOCKS5, ENT Tier3)
 
 **Real-Time Communication Privacy:**
 - MediaStream API protection across execution contexts
 - RTCPeerConnection behavior standardization
 - Network topology protection through controlled signal patterns
-- ICE server presets and custom lists via [`--bot-webrtc-ice`](CLI_FLAGS.md#flag-bot-webrtc-ice) (ENT Tier1) to standardize STUN and TURN endpoints observed by page JavaScript
+- ICE server presets and custom lists via [`--bot-webrtc-ice`](CLI_FLAGS.md#flag-bot-webrtc-ice) (ENT Tier1) to standardize STUN and TURN endpoints observed by page JavaScript. It does not route STUN traffic through the proxy or replace UDP support on the proxy
 - Combined with [UDP-over-SOCKS5](CLI_FLAGS.md#udp-over-socks5-ent-tier3) (ENT Tier3) for Chromium-level QUIC and STUN tunneling
 
 **Related guides:** [WebRTC Leak Prevention](docs/guides/network/WEBRTC_LEAK_PREVENTION.md) · [Incognito Fingerprinting](docs/guides/fingerprint/INCOGNITO.md)
@@ -509,8 +509,8 @@ All commands live under the `BotBrowser` CDP domain. Send them through a **brows
 | Command | Scope | Tier | Description | Documentation |
 |---------|-------|------|-------------|---------------|
 | `setBrowserContextFlags` | browser | ENT Tier3 | Assign independent fingerprint flags to a BrowserContext | [Per-Context Fingerprint](PER_CONTEXT_FINGERPRINT.md) |
-| `setBrowserContextProxy` | browser | ENT Tier3 | Switch proxy for a BrowserContext at runtime | [Dynamic Proxy Switching](#dynamic-proxy-switching) |
-| `clearBrowserContextProxy` | browser | ENT Tier3 | Remove proxy override from a BrowserContext | [Dynamic Proxy Switching](#dynamic-proxy-switching) |
+| `setBrowserContextProxy` | browser | ENT Tier2 | Switch proxy for a BrowserContext at runtime | [Dynamic Proxy Switching](#dynamic-proxy-switching) |
+| `clearBrowserContextProxy` | browser | ENT Tier2 | Remove proxy override from a BrowserContext | [Dynamic Proxy Switching](#dynamic-proxy-switching) |
 | `setCustomHeaders` | browser | PRO | Replace all custom HTTP request headers | [`--bot-custom-headers`](CLI_FLAGS.md#flag-bot-custom-headers) |
 | `getCustomHeaders` | browser | PRO | Retrieve current custom headers | [`--bot-custom-headers`](CLI_FLAGS.md#flag-bot-custom-headers) |
 | `addCustomHeader` | browser | PRO | Add or update a single custom header | [`--bot-custom-headers`](CLI_FLAGS.md#flag-bot-custom-headers) |
