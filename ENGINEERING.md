@@ -7,20 +7,20 @@ How BotBrowser ports, builds, tests, audits and releases each Chromium version. 
 <a id="scale"></a>
 ## Scale
 
-Counted from our repositories, build logs and test runs on 2026-12-19, rounded down.
+Counted from our repositories, build logs and test runs on 2026-12-26, rounded down.
 
 | Metric | Value |
 |---|---|
 | Releases | 130+ |
-| Chromium source files modified | 1,800+ |
+| Chromium source files modified | 2,200+ |
 | Lines of code in the patch set | 300,000+ |
-| New source files added to Chromium | 550+ |
-| End-to-end test cases, each launching a real browser | 7,000+ |
+| New source files added to Chromium | 600+ |
+| End-to-end test cases, each launching a real browser | 8,000+ |
 | Assertions | 30,000+ |
-| Test files | 1,100+ |
-| End-to-end test executions | 200,000+ |
-| Test matrix runs | 3,900+ |
-| Successful build jobs in 20 days, per platform | 700+ |
+| Test files | 1,300+ |
+| End-to-end test executions | 300,000+ |
+| Test matrix runs | 6,200+ |
+| Successful build jobs in 28 days, per platform | 1,000+ |
 | Tracking systems audited daily | 60+ |
 | Chromium majors maintained together | 3 |
 
@@ -31,7 +31,7 @@ Lines and files are counted from the patch set of the newest Chromium major only
 
 Chrome ships a new major version every two weeks, and each one touches code that BotBrowser's privacy controls depend on. A patch set that worked in one release can behave differently in the next without any unit test failing.
 
-BotBrowser carries its changes across 1,800+ Chromium source files and keeps the latest three majors in service at the same time. Doing this by hand does not scale, so scripts and AI agents run every stage, and engineers verify what they produce.
+BotBrowser carries its changes across 2,200+ Chromium source files and keeps the latest three majors in service at the same time. Doing this by hand does not scale, so scripts and AI agents run every stage, and engineers verify what they produce.
 
 <a id="pipeline"></a>
 ## Pipeline
@@ -42,11 +42,11 @@ Seven stages form one loop. Each stage hands its result to the next, and what mo
 flowchart LR
     S(["Engineer-led support<br/>customer reports"]) --> U
     U["1. Watch upstream<br/>Daily source screening"] --> P["2. Port every new major<br/>3 Chromium majors maintained"]
-    P --> B["3. Build continuously<br/>700+ build jobs in 20 days"]
-    B --> T["4. Test against stock Chrome and WebKit<br/>7,000+ end-to-end cases"]
+    P --> B["3. Build continuously<br/>1,000+ build jobs in 28 days"]
+    B --> T["4. Test against stock Chrome and WebKit<br/>8,000+ end-to-end cases"]
     T --> A["5. Audit browser signals<br/>60+ tracking systems daily"]
     A --> R{"6. Release<br/>Engineer sign-off"}
-    R -->|Approved| M["7. Monitor and feed back<br/>Nightly full regression"]
+    R -->|Approved| M["7. Monitor and feed back<br/>Full regression, round after round"]
     R -->|Changes needed| P
     M -->|"Crash reports and customer reports"| U
 ```
@@ -56,7 +56,7 @@ flowchart LR
 | 1. Watch upstream | Release channels and upstream changes tracked | Screen every change | Judge upstream signals |
 | 2. Port every new major | Patch set replayed | Carry the changes | Verify every change |
 | 3. Build continuously | Windows, macOS and Linux builds | | |
-| 4. Test against stock Chrome and WebKit | Nightly full regression | Help trace failures | Judge every failure |
+| 4. Test against stock Chrome and WebKit | Full regression, round after round | Help trace failures | Judge every failure |
 | 5. Audit browser signals | Signals collected daily | Trace differences | Research new signals |
 | 6. Release | Evidence gathered | | Sign off |
 | 7. Monitor and feed back | Watchdogs and scheduled checks | Open internal tickets | Triage every ticket |
@@ -73,7 +73,7 @@ Every Chromium and Chrome release channel is tracked automatically, so a change 
 
 Each new Chromium major is ported soon after it ships, without waiting for anyone to start it. Porting is where custom browsers usually fall behind: every change has to land on a codebase that moved underneath it, and a conflict that resolves cleanly can still be wrong.
 
-- AI agents carry the changes across 1,800+ Chromium source files.
+- AI agents carry the changes across 2,200+ Chromium source files.
 - Behavior is checked against the Chromium and WebKit sources and public web standards (W3C, MDN), so each change follows the documented rule.
 - Every AI change goes through several rounds of adversarial AI review and a quality score. Only changes that clear the bar reach engineers, who verify each one before it is accepted.
 - Every port passes a chain of automatic checks before it counts as done.
@@ -90,7 +90,7 @@ Chromium's own upstream unit tests still run. On top of them, every case in our 
 
 - Every case runs next to stock Chrome of the same version and a stock WebKit browser as references, so a pass means BotBrowser behaves consistently with those browsers.
 - Every run covers target platforms, host systems, Chromium versions, headless and headed modes, and per-context profiles.
-- A full regression runs every night on the released build. New failures open internal tickets automatically, and engineers judge every failure.
+- Full regression rounds run back to back on the released build: when one ends, the next begins. New failures open internal tickets automatically, and engineers judge every failure.
 - Acceptance gates and test expectations are outside what AI agents can edit. Assertions decide pass or fail, never an AI.
 
 <a id="stage-audit"></a>
@@ -118,7 +118,7 @@ The pipeline is watched continuously, and problems open internal tickets automat
 
 The pipeline runs on its own. Engineers watch it every day, because automation can be wrong and a team rolling out a browser needs someone accountable.
 
-- **Tickets**: Nightly runs, audits and version upgrades open internal tickets automatically, and customers send their own reports. Engineers read and triage every one of them every day.
+- **Tickets**: Regression rounds, audits and version upgrades open internal tickets automatically, and customers send their own reports. Engineers read and triage every one of them every day.
 - **Upstream**: Engineers follow release channels and upstream changes and judge what each one means for privacy.
 - **Automated changes**: Changes from scripts and AI agents are verified and challenged by engineers before they count.
 - **Research**: Engineers read new papers and talks on browser fingerprinting and tracking, search the open web for new tracking techniques and the browser signals they read, and turn both into tests and audits.
