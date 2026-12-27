@@ -121,6 +121,22 @@ checking only the PNG/JPEG dimensions. In containers, increase `/dev/shm` when c
 returns a protocol error. Shared memory helps the capture complete, but it does not correct
 content that was laid out against the wrong viewport.
 
+### Very tall or wide pages
+
+Pages taller or wider than 16384 pixels are captured completely, and the command returns after the whole page is painted. On an idle machine this usually fits the default 30-second timeout. On a busy machine, raise it: 60 seconds for pages up to 1920 pixels wide, and 120 seconds for pages wider than 3000 pixels.
+
+```javascript
+await page.screenshot({ path: "tall.png", fullPage: true, timeout: 60000 });
+```
+
+If the client stops waiting, the browser still finishes that capture before it starts the next one on the same page. Navigating away ends it at once.
+
+### Client viewports on desktop profiles
+
+A client viewport applies only when it is larger than the profile's screen in width or height. A viewport larger than 1920x1080 persists across navigation. A smaller one applies to the page that is open and returns to the profile's window after navigation, so set it after the page has loaded.
+
+Mobile profiles ignore client viewports. Use `viewport: null` in Playwright or `defaultViewport: null` in Puppeteer.
+
 ### PNG vs. JPEG format
 
 ```javascript

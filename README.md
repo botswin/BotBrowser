@@ -192,6 +192,8 @@ Product overview, engineering design, FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md).
 | Feature | Reference | Guide |
 |---------|-----------|-------|
 | Cross-platform profile portability (Win / Mac / Linux) | [Advanced Features](ADVANCED_FEATURES.md) | [Guide](docs/guides/platform/CROSS_PLATFORM_PROFILES.md) |
+| CPU-level consistency (Intel / AMD / ARM) | [Overview](docs/guides/platform/CPU_CONSISTENCY.md#overview) | [Guide](docs/guides/platform/CPU_CONSISTENCY.md) |
+| Built-in HEVC decoding on Linux and Windows hosts | [--bot-media-types](CLI_FLAGS.md#flag-bot-media-types) | [Guide](docs/guides/fingerprint/MIME_CODEC.md#hevc-playback) |
 | Browser brand switching (Chrome/Edge/Brave/Opera) | [`--bot-browser-brand`](CLI_FLAGS.md#flag-bot-browser-brand) | [Guide](docs/guides/identity/BROWSER_BRAND_ALIGNMENT.md) |
 | Custom User-Agent with full userAgentData control | [`--bot-ua-full-version`](CLI_FLAGS.md#flag-bot-ua-full-version) | [Guide](docs/guides/identity/CUSTOM_USER_AGENT.md) |
 | Client Hints alignment (DPR, device-memory, UA-CH) | [Browser & OS](ADVANCED_FEATURES.md#browser-os-fingerprinting) | [Guide](docs/guides/fingerprint/NAVIGATOR_PROPERTIES.md) |
@@ -221,7 +223,7 @@ Product overview, engineering design, FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md).
 | Cookie management (inline JSON or file) | [--bot-cookies](CLI_FLAGS.md#flag-bot-cookies) | [Guide](docs/guides/identity/COOKIE_MANAGEMENT.md) |
 | Bookmark injection | [--bot-bookmarks](CLI_FLAGS.md#flag-bot-bookmarks) | [Guide](docs/guides/identity/BOOKMARK_SEEDING.md) |
 | History injection (random or precise count) | [--bot-inject-random-history](CLI_FLAGS.md#flag-bot-inject-random-history) | [Guide](docs/guides/identity/HISTORY_SEEDING.md) |
-| Incognito `X-Client-Data` consistency | [--bot-enable-variations-in-context](CLI_FLAGS.md#flag-bot-enable-variations-in-context) | [Guide](docs/guides/fingerprint/INCOGNITO.md) |
+| `X-Client-Data` control in browser contexts | [--bot-enable-variations-in-context](CLI_FLAGS.md#flag-bot-enable-variations-in-context) | [Guide](docs/guides/fingerprint/INCOGNITO.md) |
 | Always-active windows (anti-focus-tracking) | [Active Window](ADVANCED_FEATURES.md#active-window-emulation) | [Guide](docs/guides/fingerprint/ACTIVE_WINDOW.md) |
 | Custom HTTP headers (CLI + CDP) | [--bot-custom-headers](CLI_FLAGS.md#flag-bot-custom-headers) | [Guide](docs/guides/network/CUSTOM_HTTP_HEADERS.md) |
 | Plaintext storage access (cookies, localStorage) | [Storage Access](examples/storage-access/) | [Guide](docs/guides/identity/STORAGE_ACCESS.md) |

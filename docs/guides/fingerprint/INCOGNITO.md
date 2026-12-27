@@ -46,7 +46,7 @@ BotBrowser normalizes incognito-related differences at the browser engine level:
 
 4. **Timing consistency.** Storage operation timing is normalized to match profile expectations across both browsing modes.
 
-5. **`X-Client-Data` header consistency.** With [`--bot-enable-variations-in-context`](../../../CLI_FLAGS.md#flag-bot-enable-variations-in-context) (ENT Tier2), incognito contexts send `X-Client-Data` headers on Google domains, same as regular browsing.
+5. **`X-Client-Data` header control.** Contexts do not send this header by default. With [`--bot-enable-variations-in-context`](../../../CLI_FLAGS.md#flag-bot-enable-variations-in-context) (ENT Tier2), contexts send `X-Client-Data` headers on Google domains, same as regular browsing.
 
 ---
 
@@ -107,7 +107,7 @@ To verify that the profile-backed policy remains active in both modes:
 | Problem | Solution |
 |---------|----------|
 | Storage values differ between modes | Private contexts have separate storage contents. Compare quota policy and supported capability values separately from stored data. |
-| Extensions not loading in incognito | This is standard browser behavior. BotBrowser does not modify extension loading policies. |
+| Extensions not loading in a new context | Extensions from `--load-extension` apply to the default context. Pass the flag in the context's `botbrowserFlags` when you create it. |
 | Fingerprint values differ between modes | Verify both sessions use the same `--bot-profile` and identical `--bot-*` flags. |
 
 ---

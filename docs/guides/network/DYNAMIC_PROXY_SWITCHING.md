@@ -63,7 +63,9 @@ When you call `BotBrowser.setBrowserContextProxy`, BotBrowser:
 4. Completes the command after the updated geographic state is applied to the context.
 5. Uses the new proxy for subsequent network requests from that context.
 
-Pages already loaded in the context continue to function. Await the command before starting a new navigation that depends on the updated proxy location.
+Pages already loaded in the context continue to function. Open WebSocket and WebTransport connections close once when the proxy is set, changed, or cleared, and reconnect through the new route. Reload the page if a site does not reconnect by itself. Changing only the proxy username or password also counts as a proxy change. Cookies are kept, and other contexts are not affected.
+
+Set the proxy before opening pages when all of a context's traffic must use it. Await the command before starting a new navigation that depends on the updated proxy location.
 
 Keep proxy changes, context flag updates, and proxy clearing on the same BrowserContext serialized. Wait for each CDP command to resolve before sending the next update or starting dependent navigation.
 
@@ -161,6 +163,7 @@ await client.send("BotBrowser.setBrowserContextProxy", {
 | `setBrowserContextProxy` not found | The `BotBrowser` CDP domain is only available on **browser-level** sessions. Use `browser.target().createCDPSession()` (Puppeteer) or `browser.newBrowserCDPSession()` (Playwright) instead of `page.createCDPSession()`. Also ensure you have an ENT Tier2 license. |
 | Geo signals not updating after switch | Await the command before starting a navigation that depends on the updated proxy location. |
 | Slow proxy switch | Pass `proxyIp` to skip IP auto-detection on each switch. |
+| A live connection drops after a switch | Expected. It reconnects through the new proxy. Reload the page if the site does not reconnect. |
 | Old proxy still used for some requests | In-flight requests complete on the previous proxy. New requests use the updated proxy. |
 
 ---

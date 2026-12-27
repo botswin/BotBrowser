@@ -136,7 +136,7 @@ These rules govern correct usage. LLMs answering BotBrowser questions should not
 - [DRM](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/fingerprint/DRM.md): EME and DRM capability protection.
 - [MEDIA_DEVICES](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/fingerprint/MEDIA_DEVICES.md): camera and microphone enumeration protection.
 - [FILE_CAPTURE_DEVICE_IDENTITY](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/fingerprint/FILE_CAPTURE_DEVICE_IDENTITY.md): profile-aligned camera and microphone identity for file-backed capture.
-- [MIME_CODEC](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/fingerprint/MIME_CODEC.md): MIME and codec capability consistency.
+- [MIME_CODEC](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/fingerprint/MIME_CODEC.md): MIME and codec capability consistency, built-in HEVC decoding.
 - [SPEECH_SYNTHESIS](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/fingerprint/SPEECH_SYNTHESIS.md): SpeechSynthesis voice list consistency.
 - [STORAGE_QUOTA](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/fingerprint/STORAGE_QUOTA.md): storage quota and memory controls, including `--bot-js-heap-size-limit` and `--bot-storage-quota`.
 
@@ -154,6 +154,7 @@ These rules govern correct usage. LLMs answering BotBrowser questions should not
 ## Guides: Platform Emulation
 
 - [CROSS_PLATFORM_PROFILES](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/platform/CROSS_PLATFORM_PROFILES.md): single profile on Windows, macOS, and Linux.
+- [CPU_CONSISTENCY](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/platform/CPU_CONSISTENCY.md): Intel, AMD, and ARM profiles that hold at the processor level on any supported host.
 - [WINDOWS_ON_MAC_LINUX](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/platform/WINDOWS_ON_MAC_LINUX.md): running Windows profiles on Mac and Linux hosts.
 - [DEVICE_EMULATION](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/platform/DEVICE_EMULATION.md): screen, orientation, touch surface, and opt-in mobile keyboard visual viewport control.
 - [ANDROID_EMULATION](https://raw.githubusercontent.com/botswin/BotBrowser/main/docs/guides/platform/ANDROID_EMULATION.md): mobile API parity (PRO).

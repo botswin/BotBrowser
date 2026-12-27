@@ -177,7 +177,7 @@ With UDP proxying enabled in the profile (ENT Tier3), STUN probes are tunneled t
 --proxy-server=socks5://user:pass@proxy.example.com:1080
 ```
 
-See [UDP over SOCKS5](UDP_OVER_SOCKS5.md) for details.
+See [UDP over SOCKS5](UDP_OVER_SOCKS5.md) for details. How STUN and TURN hostnames are resolved behind each proxy type is covered in [DNS Leak Prevention](DNS_LEAK_PREVENTION.md#webrtc-stun-turn-hostnames).
 
 ---
 

@@ -42,7 +42,7 @@ Cross-platform profiles are profile-driven, not host-driven:
 1. Identity surfaces come from profile data (UA, screen, fonts, GPU, language stack).
 2. BotBrowser applies profile values at engine level before page scripts run.
 3. Host OS differences are constrained so the profile remains the primary identity source.
-4. JavaScript math, CSS math functions, and audio calculations follow the profile's target platform, so the same workload produces the same values on every supported host.
+4. The profile's platform and CPU type (Intel, AMD, or ARM) stay in effect on every supported host. See [CPU-Level Consistency](CPU_CONSISTENCY.md).
 
 Cross-Platform Profiles is the portability overview. For Windows-profile specifics, see [Windows on macOS/Linux](WINDOWS_ON_MAC_LINUX.md).
 
@@ -95,6 +95,7 @@ Move workloads between cloud hosts without regenerating identity profiles.
 
 ## Next Steps
 
+- [CPU-Level Consistency](CPU_CONSISTENCY.md). Processor-level profile identity on any supported host.
 - [Windows on macOS/Linux](WINDOWS_ON_MAC_LINUX.md). Windows-profile focused workflow.
 - [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md). WebKit-family identity on BotBrowser.
 - [Android Emulation](ANDROID_EMULATION.md). Android identity on desktop hosts.

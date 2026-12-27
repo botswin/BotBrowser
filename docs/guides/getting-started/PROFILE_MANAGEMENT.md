@@ -180,7 +180,7 @@ Public legacy `.enc` files are read-only. If a subscription profile package is s
     "webrtc": "profile",
     "noiseCanvas": true,
     "noiseWebglImage": true,
-    "noiseAudioContext": true
+    "noiseAudioContext": false
   },
   "key": { /* ... */ },
   "version": { /* ... */ },

@@ -75,7 +75,7 @@ BotBrowser applies the active profile at the browser engine level across the fin
 
 BotBrowser addresses fingerprint tracking through browser engine level protection rather than JavaScript injection:
 
-- **Deterministic noise.** Canvas, WebGL, AudioContext, and other rendering surfaces receive controlled noise that remains consistent within a session while varying across sessions.
+- **Deterministic noise.** Canvas and other surfaces with noise turned on receive controlled noise that remains consistent within a session while varying across sessions.
 - **Cross-platform consistency.** Built-in font libraries and text shaping align profile-backed signals across supported hosts. Text layout and glyph rendering can retain platform-specific differences; see [Font Fingerprinting](FONT.md).
 - **Profile-controlled surfaces.** Supported navigator properties, screen dimensions, speech synthesis voices, and WebAuthn capabilities follow the active profile.
 - **Privacy-first design.** All protection operates at the browser engine level, through native API paths, not JavaScript injection or page-context modifications.

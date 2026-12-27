@@ -620,7 +620,7 @@ args.push("--bot-custom-headers=" + JSON.stringify(customHeaders));
 
 **Configuration Methods:**
 - CLI flag: `--bot-custom-headers='{"Header":"value"}'`
-- Profile JSON: `configs.customHeaders`
+- Per context: the same flag in `botbrowserFlags` (ENT Tier3)
 - CDP: `BotBrowser.setCustomHeaders` (see below; also in [CDP Quick Reference](ADVANCED_FEATURES.md#cdp-quick-reference))
 
 **CDP Usage:**
@@ -645,6 +645,9 @@ await cdpSession.send('BotBrowser.setCustomHeaders', {
 
 **Notes:**
 - Headers are added to all HTTP/HTTPS requests
+- Headers set at launch apply to the default context. For a new context, pass the flag when you create it
+- `BotBrowser.setCustomHeaders` without `browserContextId` applies to every context that has no headers of its own
+- `configs.customHeaders` in the profile configuration is not read
 - Useful for API authentication, session management, or request routing
 - JSON format with string key-value pairs
 
@@ -793,7 +796,7 @@ BotBrowser auto-generates matching `navigator.userAgentData` (brands, fullVersio
 - `--bot-noise-canvas`: Canvas fingerprint noise: true, false. Guide: [Canvas Fingerprinting](docs/guides/fingerprint/CANVAS.md).
 <a id="flag-bot-config-noise-audio-context"></a>
 <a id="flag-bot-noise-audio-context"></a>
-- `--bot-noise-audio-context`: Audio context noise: true, false. Guide: [Audio Fingerprinting](docs/guides/fingerprint/AUDIO.md).
+- `--bot-noise-audio-context`: Audio context noise: true, false (default). Guide: [Audio Fingerprinting](docs/guides/fingerprint/AUDIO.md).
 <a id="flag-bot-config-noise-client-rects"></a>
 <a id="flag-bot-noise-client-rects"></a>
 - `--bot-noise-client-rects`: Client rects noise: true, false. Guide: [Font Fingerprinting](docs/guides/fingerprint/FONT.md).
@@ -831,7 +834,7 @@ Runtime toggles that don’t rely on profile `configs` but still override behavi
 <a id="flag-bot-inject-random-history"></a>
 - `--bot-inject-random-history` (PRO): Add profile history. Accepts `true` (random 2-7 entries), a number for a precise count, or `false` to disable. Guide: [History Seeding](docs/guides/identity/HISTORY_SEEDING.md).
 <a id="flag-bot-enable-variations-in-context"></a>
-- `--bot-enable-variations-in-context` (ENT Tier2): Include `X-Client-Data` headers in incognito BrowserContexts. Disabled by default. Guide: [Incognito Fingerprinting](docs/guides/fingerprint/INCOGNITO.md).
+- `--bot-enable-variations-in-context` (ENT Tier2): Include `X-Client-Data` headers in BrowserContexts created through Playwright or CDP. Disabled by default. ENT Tier4 Android profiles turn it on; use `--bot-enable-variations-in-context=false` to turn it off. Guide: [Incognito Fingerprinting](docs/guides/fingerprint/INCOGNITO.md).
 <a id="flag-bot-always-active"></a>
 - `--bot-always-active` (PRO, default false): Keep the active page in each context active when the application loses focus. This option is supported only by profiles configured for active-window protection. Guide: [Active Window](docs/guides/fingerprint/ACTIVE_WINDOW.md).
 <a id="flag-bot-webrtc-ice"></a>
@@ -851,7 +854,7 @@ Runtime toggles that don’t rely on profile `configs` but still override behavi
 <a id="flag-bot-storage-quota"></a>
 - `--bot-storage-quota=profile|real|<bytes>`: Control the storage quota policy. Guide: [Storage and Memory](docs/guides/fingerprint/STORAGE_QUOTA.md).
 <a id="flag-bot-time-scale"></a>
-- `--bot-time-scale` (ENT Tier2): Scales `performance.now()` relative to wall-clock time. Supported range `0.80` to `0.99`, for example `0.92`. Guide: [Performance Fingerprinting](docs/guides/fingerprint/PERFORMANCE.md).
+- `--bot-time-scale` (ENT Tier2): Scales `performance.now()` and the related page timestamps relative to wall-clock time. Supported range `0.80` to `0.99`, for example `0.92`. Guide: [Performance Fingerprinting](docs/guides/fingerprint/PERFORMANCE.md).
 <a id="flag-bot-time-seed"></a>
 - `--bot-time-seed` (ENT Tier2): Integer seed (1-UINT32_MAX) for reproducible execution timing policy. `0` disables the feature. Guide: [Performance Fingerprinting](docs/guides/fingerprint/PERFORMANCE.md).
 <a id="flag-bot-performance-timing"></a>

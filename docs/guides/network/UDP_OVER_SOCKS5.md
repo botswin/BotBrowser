@@ -42,7 +42,7 @@ If your deployment should avoid QUIC/HTTP/3, add the standard `--disable-quic` f
 
 HTTP/3 over SOCKS5 supports first-navigation readiness and relay compatibility without an additional flag.
 
-UDP capability is checked automatically. Proxies that cannot sustain UDP use the normal SOCKS5 TCP path without surfacing cancellation or abort errors in the page.
+UDP capability is checked automatically. Proxies that cannot sustain UDP use the normal SOCKS5 TCP path without surfacing cancellation or abort errors in the page. A proxy that carries UDP and declines an occasional request keeps its UDP transport.
 
 ---
 

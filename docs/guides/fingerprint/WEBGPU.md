@@ -69,7 +69,7 @@ chromium-browser \
 
 In `profile` mode, adapter limits and features come from the active BrowserContext's profile. Requests made through `requestDevice()` are checked against that profile's declared limits and features. A value outside the profile claim is rejected. A claimed capability that the host cannot provide is withheld from the device request rather than being reported as usable.
 
-Use `real` when the host adapter should be returned without profile-backed capability claims. Use `disabled` when page code should not see the WebGPU entry point at all. Apply the mode before the context creates its first page.
+Use `real` when the host adapter should be returned without profile-backed capability claims. On a host without a GPU, a single context set to `real` has no WebGPU adapter, like stock Chrome; add `--enable-unsafe-webgpu` at launch if you need one. Use `disabled` when page code should not see the WebGPU entry point at all. Apply the mode before the context creates its first page.
 
 On software-rendered hosts, profile mode also provides the backing needed by the capabilities it reports. NVIDIA profiles keep adapter identity, limits, features, texture format tiers, rendering, multisample resolve, and Canvas readback aligned with the declared device. On Windows, Canvas readback is available in both service and interactive sessions. `real` keeps the host backend and does not add profile-only software support. Disabling GPU emulation returns host support to the native path while leaving the selected profile mode's capability policy unchanged.
 

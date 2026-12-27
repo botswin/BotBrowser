@@ -35,6 +35,12 @@ Profile-backed media capability checks preserve codec spelling and support order
 
 When profile entries differ only by optional parameters, the entry that contains measured `mediaCapabilities` data is retained. A parameter-only duplicate does not replace a measured capability result.
 
+<a id="hevc-playback"></a>
+
+### HEVC playback
+
+BotBrowser includes software decoding for HEVC Main and Main 10 on Linux and Windows hosts. Playback is available when the active BrowserContext's profile supports it, and no GPU or system codec is needed. `--bot-media-types=real` keeps the host's own support.
+
 ### Configuration
 
 The default configuration uses `expand` mode, which prioritizes local decoders while extending the list with profile-defined types. This can be configured via the `--bot-media-types` flag:

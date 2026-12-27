@@ -75,7 +75,7 @@ Accepted values:
 - `false`: disable LocalDNS and let the proxy resolve names.
 - `IP` or `IP:port`: resolve page hostnames through the specified DNS server only. Port defaults to `53`. Invalid values are treated as `false`.
 
-These values do not change page hostname resolution on `socks5h://` proxies, which stays with the proxy.
+These values do not change page hostname resolution on `socks5h://` proxies, which stays with the proxy. STUN and TURN hostnames are covered in [WebRTC STUN and TURN hostnames](#webrtc-stun-turn-hostnames).
 
 When a custom DNS server is configured, BotBrowser does not use the system resolver if the chosen DNS returns no answer.
 
@@ -101,6 +101,32 @@ With `socks5h`, page hostnames are resolved by the proxy server instead of your 
 ### Choosing a DNS resolution path
 
 Choose one resolution path for each proxy configuration. Leave `--bot-local-dns` off when the proxy should resolve page hostnames, or use `socks5h://` to keep that true even when the flag is set. Add `--bot-local-dns` with `socks5://` or `http://` only when the local machine should resolve those page hostnames.
+
+### HTTP/3 with SOCKS5H
+
+With UDP proxying enabled in the profile (ENT Tier3), `socks5h://` also covers page hostnames for HTTP/3 connections. They are looked up through the proxy, over HTTPS. No extra flag is needed. To choose the DNS server used for these lookups, pass its public IP with `--bot-local-dns` (ENT Tier1):
+
+```bash
+--proxy-server=socks5h://user:pass@proxy.example.com:1080
+--bot-local-dns=1.1.1.1
+```
+
+The server must support DNS over HTTPS at `https://<IP>/dns-query`. Give the IP without a port, or with port `53`.
+
+<a id="webrtc-stun-turn-hostnames"></a>
+
+### WebRTC STUN and TURN hostnames
+
+With UDP proxying enabled in the profile (ENT Tier3), STUN and TURN hostnames used by WebRTC follow the proxy on Linux and Windows hosts:
+
+| Proxy | `--bot-local-dns` | STUN and TURN hostnames |
+|-------|-------------------|-------------------------|
+| `http://` or `socks5://` | Not set | Left to the proxy |
+| `http://` or `socks5://` | `true`, or any valid IP or `IP:port` | Resolved on the local machine, the same as page hostnames |
+| `socks5h://` | Not set, `true`, a private IP, or an IP with a port other than `53` | Left to the proxy |
+| `socks5h://` | A public DNS server IP (ENT Tier1) | Looked up through the proxy, over HTTPS, at that DNS server |
+
+`false` and invalid values count as not set. If WebRTC needs UDP, use a SOCKS5 proxy that supports UDP. See [UDP over SOCKS5](UDP_OVER_SOCKS5.md).
 
 ### HTTP proxy DNS behavior
 

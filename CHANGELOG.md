@@ -2,6 +2,36 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-26]
+### Major
+- **CPU-Level Consistency**: Profiles now hold at the processor level, not only in the CPU they report. BotBrowser carries the profile's Intel, AMD, or ARM identity down into the browser engine, across graphics, audio, media, and JavaScript. An Apple silicon profile stays Apple silicon on an Intel or AMD server, and contexts with different CPUs can run side by side in one browser. See [CPU-Level Consistency](docs/guides/platform/CPU_CONSISTENCY.md).
+
+### New
+- **Built-In HEVC Decoding**: HEVC video now plays on Linux and Windows hosts with no GPU or system codec, following each BrowserContext's profile. See [MIME Type and Codec](docs/guides/fingerprint/MIME_CODEC.md).
+- **Managed Media Streaming for WebKit Profiles**: Desktop and mobile WebKit profiles now support managed media streaming in pages and dedicated workers.
+
+### Improvements
+- **Per-Context GPU Rendering**: Canvas, WebGL, and WebGPU shapes, antialiased edges, and wide lines now follow the graphics hardware of each BrowserContext's own profile, even when different GPUs share one browser. See [WebGL Fingerprinting](docs/guides/fingerprint/WEBGL.md).
+- **WebGPU Compute Fidelity**: Compute shaders now run at the subgroup width the profile declares, including on hosts without a GPU. See [WebGPU](docs/guides/fingerprint/WEBGPU.md).
+- **Faster Graphics Without a GPU**: The first WebGL context on Windows opens about 5 times faster in BotBrowser 159, and Linux canvas readback after heavy painting drops from seconds to under half a second on an idle host.
+- **WebKit Typography**: Font fallback, accents, combining marks, line height, emoji, and hyphenation in WebKit profiles now follow the target platform more closely across 90 writing systems, with symbol-heavy pages laying out up to 8 times faster.
+- **Windows 11 Typography**: Windows profiles on Linux and macOS hosts now cover variable fonts, localized font names, rotated and very large text, and 125% and 150% display scaling. See [Canvas Text Rendering Consistency](docs/guides/fingerprint/CANVAS_TEXT_RENDERING.md).
+- **Android Typography**: Android profiles now follow Android's own font order for symbols, emoji, and Chinese, Japanese, and Korean text on every host. See [Android Emulation](docs/guides/platform/ANDROID_EMULATION.md).
+- **Media Encoding Coverage**: AAC audio and video encoding listed by the profile now work on hosts that lack the matching system or hardware encoder.
+- **Platform Input Behavior**: Word selection, editing shortcuts, wheel steps, and drag events now follow the profile's platform on every host.
+- **WebRTC and HTTP/3 DNS Through the Proxy** (ENT Tier3): With `socks5h://` and UDP proxying enabled in the profile, STUN, TURN, and HTTP/3 hostnames are now looked up through the proxy. See [DNS Leak Prevention](docs/guides/network/DNS_LEAK_PREVENTION.md).
+- **1,000 Contexts in One Browser**: A single browser can now open and close 1,000 profile-backed BrowserContexts in one session, with storage removed after each one closes.
+- **BrowserContext Privacy**: Download origins, recent-page lists, and protocol handler choices now stay inside the context that created them.
+- **Full-Page Screenshots at Any Size**: Pages taller or wider than 16,384 pixels are now captured completely, without changing the page's layout. See [Screenshot Best Practices](docs/guides/deployment/SCREENSHOT_BEST_PRACTICES.md).
+- **WebKit Profile Fidelity**: Desktop and mobile WebKit profiles now follow WebKit more closely in script error text, grid layout, media playback events, and file access. Chromium-engine profiles are unchanged. See [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md).
+
+### Compatibility Notes
+- Audio noise is now off by default. Add `--bot-noise-audio-context=true` to turn it on. See [Audio Fingerprinting](docs/guides/fingerprint/AUDIO.md).
+- Custom headers are no longer read from the profile configuration. Use `--bot-custom-headers` or the runtime header commands. See [Custom HTTP Headers](docs/guides/network/CUSTOM_HTTP_HEADERS.md).
+- Extensions from `--load-extension` and headers from `--bot-custom-headers` now apply to the default context. To use them in a new context, pass the same flags when you create it.
+- Browser contexts send `X-Client-Data` only when `--bot-enable-variations-in-context` (ENT Tier2) is on. ENT Tier4 Android profiles turn it on; use `--bot-enable-variations-in-context=false` to turn it off.
+- Chrome profiles now start a new user data directory like a Chrome installation already in use, with Global Privacy Control available and fenced frames off. For the newly installed state, add `--enable-features=FencedFrames --disable-features=GlobalPrivacyControlApi`.
+
 ## [2026-12-19]
 ### Major
 - **Chromium Core -> 160.0.8195.44**: Updated the BotBrowser 160 early-stable line to the latest validated Chromium 160 build.

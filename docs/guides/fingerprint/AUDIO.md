@@ -1,6 +1,6 @@
 # Audio Fingerprinting
 
-> The Web Audio API exposes device-specific audio processing characteristics. BotBrowser provides profile-backed noise protection for supported AudioContext output paths.
+> The Web Audio API exposes device-specific audio processing characteristics. BotBrowser provides profile-backed output, with optional noise, for supported AudioContext paths.
 
 ---
 
@@ -24,7 +24,7 @@ chromium-browser \
 
 ## Overview
 
-Web Audio API output can be used as a tracking identifier because it varies across devices and platforms. BotBrowser applies profile-driven audio values and noise to supported output paths.
+Web Audio API output can be used as a tracking identifier because it varies across devices and platforms. BotBrowser applies profile-driven audio values to supported output paths, and noise when it is turned on.
 
 ---
 
@@ -56,30 +56,32 @@ Mac ARM profiles preserve the target architecture's audio math and resampling be
 
 In `profile` mode the buffer the profile declares is served per the page's latency preference, so requests that ask for a different latency profile get correspondingly different buffer sizes rather than one fixed value. If the page requests an explicit duration, that request outranks the profile value.
 
-Profile-backed audio also follows the declared device rate across hosts. `outputLatency` reflects the active audio output device in both modes, so it can change with the output device, as in a regular browser. `--bot-audio=real` also keeps the host sample rate and buffer sizes.
+Profile-backed audio also follows the declared device rate and base latency across hosts, including when a page requests its own latency or sample rate. `outputLatency` reflects the active audio output device in both modes, so it can change with the output device, as in a regular browser. `--bot-audio=real` also keeps the host sample rate and buffer sizes.
 
 ### Enabling/Disabling Audio Noise
 
-AudioContext noise is enabled by default. To control it explicitly:
+AudioContext noise is off by default and audio output follows the profile. To control it explicitly:
 
 ```bash
-# Enable audio context noise (default)
+# Enable audio context noise
 --bot-noise-audio-context=true
 
-# Disable audio context noise
+# Disable audio context noise (default)
 --bot-noise-audio-context=false
 ```
 
+The flag works at launch and per context. Noise stays off, even with the flag, when the profile and host are both x86, when a macOS profile runs on a macOS host, and for Apple silicon macOS profiles on other hosts.
+
 ### Noise Seed for Reproducibility
 
-Use `--bot-noise-seed` to produce a specific, reproducible audio fingerprint:
+When audio noise is on, use `--bot-noise-seed` to produce a specific, reproducible audio fingerprint:
 
 ```bash
 # Each seed produces a unique but stable audio fingerprint
 --bot-noise-seed=42
 ```
 
-The noise seed affects AudioContext output alongside Canvas, WebGL, and other surfaces simultaneously.
+With audio noise on, the noise seed affects AudioContext output alongside Canvas, WebGL, and other surfaces simultaneously.
 
 ### Cross-Worker Consistency
 
@@ -91,7 +93,7 @@ The same BrowserContext applies its audio policy across supported main-thread, W
 
 ## How BotBrowser Provides Protection
 
-BotBrowser applies profile-controlled noise to supported Web Audio output at the browser engine level. The policy covers supported audio properties, processing results, and frequency data. The same BrowserContext applies it across supported page and Worker paths.
+BotBrowser applies the profile's audio policy, and noise when it is turned on, to supported Web Audio output at the browser engine level. The policy covers supported audio properties, processing results, and frequency data. The same BrowserContext applies it across supported page and Worker paths.
 
 ---
 
@@ -113,9 +115,9 @@ To verify protection is active:
 
 | Problem | Solution |
 |---------|----------|
-| Audio fingerprint changes between sessions | The same profile without `--bot-noise-seed` keeps the same noise across sessions. Check that both sessions use the same profile and the same `--bot-noise-seed` value, if any. Set a different `--bot-noise-seed` to get a different noise set. |
-| Audio fingerprint matches raw system output | Verify the profile is loaded with `--bot-profile`. Check for startup errors. Confirm `--bot-noise-audio-context` is not set to `false`. |
-| Different audio hash in Worker vs main thread | This should not happen with BotBrowser. Check that the profile is loaded and noise is enabled. Report the issue if it persists. |
+| Audio fingerprint changes between sessions | The same profile without `--bot-noise-seed` keeps the same noise across sessions. Check that both sessions use the same profile and the same `--bot-noise-seed` value, if any. To get a different noise set, turn audio noise on and set a different `--bot-noise-seed`. |
+| Audio fingerprint matches raw system output | Verify the profile is loaded with `--bot-profile`. Check for startup errors. Confirm `--bot-audio` is not set to `real`. |
+| Different audio hash in Worker vs main thread | This should not happen with BotBrowser. Check that the profile is loaded and that both use the same BrowserContext. Report the issue if it persists. |
 | AudioContext not available | Some headless configurations may not initialize audio. Ensure the BotBrowser binary supports audio in your deployment mode. |
 
 ---

@@ -66,11 +66,14 @@ Custom headers are applied to all HTTP and HTTPS requests. They can override exi
 
 ### Configuration Methods
 
-There are three ways to configure custom headers, listed by priority:
+There are two ways to configure custom headers, listed by priority:
 
 1. **CDP commands** (runtime, highest flexibility). Modify headers without restarting the browser.
-2. **CLI flag** (`--bot-custom-headers`). Set at launch time.
-3. **Profile JSON** (`configs.customHeaders`). Stored in the profile file.
+2. **CLI flag** (`--bot-custom-headers`). Set at launch time for the default context, or per context in `botbrowserFlags` (ENT Tier3).
+
+Headers set at launch apply to the default context. For a new context, pass the flag when you create it. `BotBrowser.setCustomHeaders` without `browserContextId` applies to every context that has no headers of its own.
+
+`configs.customHeaders` in the profile configuration is not read. Put those headers in `--bot-custom-headers`.
 
 ### CORS Preflight Consideration
 

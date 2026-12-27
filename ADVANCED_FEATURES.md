@@ -151,7 +151,7 @@ Consistent behavior across execution modes.
 
 **Incognito-Mode Consistency:**
 - Profile-backed protection remains active in private contexts while storage contents and persistence remain isolated
-- `X-Client-Data` header consistency in incognito contexts via [`--bot-enable-variations-in-context`](CLI_FLAGS.md#flag-bot-enable-variations-in-context) (ENT Tier2)
+- `X-Client-Data` header control in browser contexts via [`--bot-enable-variations-in-context`](CLI_FLAGS.md#flag-bot-enable-variations-in-context) (ENT Tier2)
 
 <a id="webrtc-leak-protection"></a>
 ### WebRTC Leak Protection
@@ -337,6 +337,7 @@ Profile-backed hardware controls and fingerprint management.
 ### Extended Media Types & WebCodecs APIs
 
 - Extended MIME type support beyond browser defaults
+- Built-in [HEVC decoding](docs/guides/fingerprint/MIME_CODEC.md#hevc-playback) on Linux and Windows hosts, following each context's profile
 - Platform-specific codec availability simulation
 - WebCodecs API support: videoDecoder/audioDecoder authentic reporting
 - Realistic mediaCapabilities.decodingInfo() responses (ENT Tier2)

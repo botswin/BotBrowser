@@ -87,7 +87,6 @@ Timezone, locale, and languages derive from the proxy IP when set to `auto`.
 | [`proxy.server`](../CLI_FLAGS.md#flag-proxy-server) | `scheme://username:password@hostname:port` | Empty |
 | [`proxy.ip`](../CLI_FLAGS.md#flag-proxy-ip) | Proxy public IP (ENT Tier1) | Empty |
 | [`webrtcICE`](../CLI_FLAGS.md#flag-bot-webrtc-ice) | `google`, or `custom:stun:...,turn:...` (ENT Tier1) | `google` |
-| [`customHeaders`](../CLI_FLAGS.md#flag-bot-custom-headers) | Header object (PRO) | `{}` |
 
 Use `--proxy-server` for per-session proxy credentials. For SOCKS5 UDP and QUIC behavior, see [UDP over SOCKS5](../docs/guides/network/UDP_OVER_SOCKS5.md).
 
@@ -124,7 +123,7 @@ For display-scale policy, use [`--bot-dpr`](../CLI_FLAGS.md#flag-bot-dpr) at lau
 |-------|--------|---------|
 | [`noiseCanvas`](../CLI_FLAGS.md#flag-bot-noise-canvas) | `true`, `false` | `true` |
 | [`noiseWebglImage`](../CLI_FLAGS.md#flag-bot-noise-webgl-image) | `true`, `false` | `false` |
-| [`noiseAudioContext`](../CLI_FLAGS.md#flag-bot-noise-audio-context) | `true`, `false` | `true` |
+| [`noiseAudioContext`](../CLI_FLAGS.md#flag-bot-noise-audio-context) | `true`, `false` | `false` |
 | [`noiseClientRects`](../CLI_FLAGS.md#flag-bot-noise-client-rects) | `true`, `false` | `false` |
 | [`noiseTextRects`](../CLI_FLAGS.md#flag-bot-noise-text-rects) | `true`, `false` | `false` |
 | [`fps`](../CLI_FLAGS.md#flag-bot-fps) | `profile`, `real`, or a number; sets `requestAnimationFrame` timestamp cadence (ENT Tier2) | `profile` |
@@ -193,7 +192,7 @@ Use the supplied premium profile as the source of browser-family identity. Do no
     "mediaTypes": "expand",
     "noiseCanvas": true,
     "noiseWebglImage": true,
-    "noiseAudioContext": true
+    "noiseAudioContext": false
   },
   "key": { /* ... */ },
   "version": { /* ... */ },

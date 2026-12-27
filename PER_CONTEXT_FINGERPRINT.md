@@ -97,6 +97,17 @@ No additional configuration needed. Fingerprint consistency is maintained across
 
 A BrowserContext created with a profile starts with its own default browser settings. It does not inherit settings changed in the main window, such as default fonts or minimum font size, and its storage quota and usage behave like a regular window.
 
+Extensions from `--load-extension` and headers from `--bot-custom-headers` apply to the default context. To use them in a new context, pass them when you create it:
+
+```javascript
+botbrowserFlags: [
+  "--load-extension=/path/to/extension",
+  '--bot-custom-headers={"X-Example":"1"}',
+]
+```
+
+Grant site permissions through the browser or your automation framework. Permission states recorded in older profiles are not applied.
+
 ## Quick Start
 
 ### Via CDP (Runtime Configuration)
@@ -310,7 +321,7 @@ Most `--bot-*` flags from [CLI_FLAGS.md](CLI_FLAGS.md) work with per-context con
 | Session | `--bot-inject-random-history` for session authenticity (supports precise count, e.g., `=15`), `--bot-cookies` for context-scoped cookie import at creation time |
 | Automation | [`--bot-cdp-coalesce`](CLI_FLAGS.md#flag-bot-cdp-coalesce) for context-scoped CDP hover movement, `--bot-script` for framework-less automation bootstrap at creation time |
 | Diagnostics | [`--bot-v8-log-exclude-api`](CLI_FLAGS.md#flag-bot-v8-log-exclude-api) for context-scoped V8Log API filters |
-| Google Headers | [`--bot-enable-variations-in-context`](CLI_FLAGS.md#flag-bot-enable-variations-in-context) for `X-Client-Data` consistency in incognito contexts (ENT Tier2) |
+| Google Headers | [`--bot-enable-variations-in-context`](CLI_FLAGS.md#flag-bot-enable-variations-in-context) to include `X-Client-Data` in browser contexts (ENT Tier2) |
 | Proxy | [`--proxy-server`](CLI_FLAGS.md#flag-proxy-server) (configure proxy per-context via `botbrowserFlags`), [`--proxy-ip`](CLI_FLAGS.md#flag-proxy-ip) to skip IP lookups |
 | HTTP | [`--bot-custom-headers`](CLI_FLAGS.md#flag-bot-custom-headers) for custom HTTP request headers per context |
 | Config | [`--bot-platform`, `--bot-timezone`, `--bot-noise-canvas`, `--bot-webgl=disabled`, `--bot-webgpu=disabled`, etc.](CLI_FLAGS.md#profile-configuration-override-flags) |
