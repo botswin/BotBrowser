@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- **Ubuntu 20.04 or later** (x86_64 or arm64).
+- **Ubuntu 20.04 or later** (x86_64).
 - **BotBrowser Ubuntu binary** installed via dpkg or the install script. See [Installation Guide](../../../INSTALLATION.md).
 - **A matching profile package** (`.enc` for production). BotBrowser 150 and newer profiles are available through subscription or support at [support@botbrowser.io](mailto:support@botbrowser.io) or [@botbrowser_support](https://t.me/botbrowser_support).
 - **Root or sudo access** for installing system packages.

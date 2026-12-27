@@ -115,7 +115,7 @@ The script auto-detects your Mac's architecture (Apple Silicon or Intel), fetche
 #### Quick Install (Script)
 
 ```bash
-# One-line install (auto-detects architecture: x86_64 or arm64)
+# One-line install (x86_64)
 curl -sL https://raw.githubusercontent.com/botswin/BotBrowser/main/scripts/install_botbrowser.sh | bash
 
 # Install specific Chrome version
