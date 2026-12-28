@@ -2,6 +2,14 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2026-12-28]
+### Major
+- **Chromium Core -> 161.0.8219.4**: BotBrowser 161 is now available on the Chrome 161 beta release, carrying the protections of the current 159 and 160 releases, including [CPU-Level Consistency](docs/guides/platform/CPU_CONSISTENCY.md).
+
+### Compatibility Notes
+- Chromium 161 is a beta release. BotBrowser 158 and 159 remain the recommended production lines.
+- BotBrowser 161 requires Chrome 161 profiles.
+
 ## [2026-12-26]
 ### Major
 - **CPU-Level Consistency**: Profiles now hold at the processor level, not only in the CPU they report. BotBrowser carries the profile's Intel, AMD, or ARM identity down into the browser engine, across graphics, audio, media, and JavaScript. An Apple silicon profile stays Apple silicon on an Intel or AMD server, and contexts with different CPUs can run side by side in one browser. See [CPU-Level Consistency](docs/guides/platform/CPU_CONSISTENCY.md).
