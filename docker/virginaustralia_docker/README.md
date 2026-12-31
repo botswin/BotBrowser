@@ -7,10 +7,11 @@ For Fingerprint Protection and Privacy Research. See the project [Legal Disclaim
 This setup runs a Node.js `puppeteer-core` script inside Docker that:
 
 1. Launches BotBrowser headless (no XDISPLAY or GPU required), with optional per-launch proxy.
-2. Iterates JFK → BOS dates across **Jan–Jun 2026**.
+2. Iterates JFK → BOS dates over the date range set in `main.js`.
 3. Waits on `https://book.virginiaustralia.com/api/graphql` (operation `bookingAirSearch`) and writes JSON to `flight_data/` as `mm-dd-yyyy.json`.
 4. Picks a random profile from `profiles/` per launch; `PROXY_SERVER` supports `{SID}` placeholder per launch.
-5. The target site is protected by **Imperva**, and the workflow demonstrates that BotBrowser prevents fingerprint collection in complex tracking scenarios.
+
+The site uses **Imperva**.
 
 ---
 
@@ -22,7 +23,6 @@ virginaustralia_docker/
 ├── docker-compose.yml
 ├── main.js
 ├── package.json
-├── package-lock.json
 ├── profiles/          # Place multiple profile files here; one is chosen at random per browser launch
 └── flight_data/       # Captured GraphQL responses
 ```
@@ -33,10 +33,10 @@ virginaustralia_docker/
 
 ## Getting Started
 
-> **Reminder:** run this workflow only against environments where you have explicit authorization.
+> **Note:** Use this example only where you have the right to access the systems and data involved, and keep the load low.
 
 1. **Add Files**
-   * Place `botbrowser_*.deb` in the repo root.
+   * Place `botbrowser_*.deb` next to the `Dockerfile`.
    * Put your profile files (e.g., `*.enc`) into `profiles/`.
 
 2. **Launch with Docker Compose** (proxy optional; `{SID}` is replaced per launch):
@@ -48,19 +48,17 @@ virginaustralia_docker/
 3. **Monitor Logs**
 
    ```bash
-   docker-compose logs -f virginaustralia-botbrowser-service
+   docker-compose logs -f botbrowser
    ```
 
 4. **View Results**
    * GraphQL JSON per day: `flight_data/mm-dd-yyyy.json`
 
-This capture script is not intended for bulk data collection and must only be run in test setups where you have explicit authorization.
-
 ---
 
 ## main.js at a Glance
 
-* Iterates dates Jan–Jun 2026.
+* Iterates dates between `MONTH_START` and `MONTH_END_EXCLUSIVE`. Set future dates before running.
 * Launches one browser per date with optional proxy and random profile selection.
 * Waits for `bookingAirSearch` GraphQL response and saves it to `flight_data/`.
 * Retries a date if the target response is not captured.
@@ -71,7 +69,7 @@ This capture script is not intended for bulk data collection and must only be ru
 
 | Issue                         | Fix                                                                   |
 | ----------------------------- | --------------------------------------------------------------------- |
-| Missing `.deb`                | Add `botbrowser_*.deb` to the repo root                               |
+| Missing `.deb`                | Add `botbrowser_*.deb` next to the `Dockerfile`                       |
 | Profiles not found            | Ensure files exist under `profiles/`                                  |
 | Permission errors             | Make sure `profiles/` and `flight_data/` are writable                 |
 | Proxy issues                  | Verify `PROXY_SERVER` format; `{SID}` will be replaced per launch     |

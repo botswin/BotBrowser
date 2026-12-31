@@ -75,7 +75,7 @@ chromium-browser \
 | Value | Behavior |
 |-------|----------|
 | `profile` | Use the profile's screen metrics. Default for headless and Android profiles. |
-| `real` | Use the host system's actual screen metrics. Default for desktop headful mode. |
+| `real` | Use the host system's actual screen metrics. Default for desktop headful mode when the profile OS matches the host OS. |
 | `WxH` | Set `width` and `height` directly (e.g., `2560x1440`). `availWidth` and `availHeight` are auto-derived from the profile. |
 | JSON | Full control over all screen properties. |
 
@@ -140,7 +140,7 @@ The option is disabled by default. On supported mobile profiles, trusted user fo
 | Mode | Window Default | Screen Default |
 |------|---------------|----------------|
 | Headless | `profile` | `profile` |
-| Headful (desktop) | `real` | `real` |
+| Headful (desktop) | `real` | `real` when the profile OS matches the host OS, otherwise `profile` |
 | Android profile | `profile` | `profile` |
 
 To apply profile dimensions in headful mode, explicitly set both flags:

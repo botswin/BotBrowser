@@ -26,11 +26,11 @@ We validate fingerprint protection across platforms and scenarios using repeatab
 
 ## Research Results
 
-> ⚠️ **Authorization & Compliance:** All research validation occurs in authorized test environments with explicit approval. This work evaluates privacy protection rather than unauthorized access. Review the project [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md) before reproducing any test.
+> ⚠️ **Compliance:** This work evaluates privacy protection, not unauthorized access. Review the project [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md) before reproducing any test.
 >
 > ⚠️ **Synthetic Data:** All tests use synthetic or non-existent data (random usernames, invalid identifiers). No real user data, credentials, or tracking information is collected in validation.
 >
-> ⚠️ **Service Provider Testing:** Tests involving financial services or branded platforms execute only against authorized demo environments or documented test endpoints. Production validation requires written authorization from the service provider.
+> ⚠️ **Service Provider Testing:** Tests that involve financial services or branded platforms use publicly accessible pages and synthetic data, never real accounts or valid credentials. Security testing beyond ordinary use of a service needs the owner's authorization.
 >
 > ⚠️ Review the project [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md) before adapting or reproducing these tests.
 
@@ -42,7 +42,7 @@ Validation results across real-world platforms and services. Demonstrates how Bo
 |-------------------|--------------|
 | **[Cloudflare](tests/tests/antibots/cloudflare.spec.ts)** | [▶️ BookDemo](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-cloudflare-bookdemo), [▶️ Turnstile](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-cloudflare-turnstile), [▶️ Challenge](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-cloudflare-challenge), [▶️ TaxSlayer](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-cloudflare-taxslayer), [▶️ Chegg](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-cloudflare-chegg) |
 | **[GeeTest](tests/tests/antibots/geetest.spec.ts)** | [▶️ Adaptive Captcha Demo](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-geetest-adaptivecaptchademo) |
-| **[Akamai](tests/tests/antibots/akamai.spec.ts)** | [▶️ PlayStation](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-akamai-playstation), [▶️ WizzAir](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-kasada-wizzair), [▶️ StubHub](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-akamai-stubhub), [▶️ AirCanada](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-akamai-aircanada) |
+| **[Akamai](tests/tests/antibots/akamai.spec.ts)** | [▶️ PlayStation](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-akamai-playstation), [▶️ StubHub](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-akamai-stubhub), [▶️ AirCanada](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-akamai-aircanada) |
 | **[Kasada](tests/tests/antibots/kasada.spec.ts)** | [▶️ WizzAir](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-kasada-wizzair) |
 | **[F5 Shape](tests/tests/antibots/shape.spec.ts)** | [▶️ Southwest](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-shape-southwest), [▶️ Target](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-shape-target), [▶️ Temu](//botswin.github.io/BotBrowser/video_player/index.html?video=websites-temu-temu), [▶️ Nordstrom](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-shape-nordstrom) |
 | **[reCAPTCHA](tests/tests/antibots/recaptcha.spec.ts)** | [▶️ reCAPTCHA v3](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-recaptcha-v3), [▶️ reCAPTCHA v2](//botswin.github.io/BotBrowser/video_player/index.html?video=antibots-recaptcha-v2) |
@@ -154,7 +154,7 @@ BotBrowser's cross-platform capabilities enable comprehensive Android device emu
 - Shared Worker cross-tab protection
 
 **Noise Algorithm Validation:**
-- Per-session protection with cross-session variation
+- The same profile keeps the same noise across sessions; a different seed selects a different set
 - Realistic randomization patterns
 - Noise behavior was evaluated within the recorded test scope
 
@@ -204,7 +204,7 @@ Measured with Speedometer 3.0 and per-API micro-benchmarks across macOS, Linux, 
 
 ### Use Cases
 
-BotBrowser is designed for authorized fingerprint protection research and privacy testing:
+BotBrowser is designed for fingerprint protection, privacy research, and compatibility testing:
 
 - **Browser Compatibility Research**: Cross-platform fingerprint consistency analysis
 - **Security Assessments**: Authorized penetration testing of web application tracking mechanisms
@@ -213,7 +213,7 @@ BotBrowser is designed for authorized fingerprint protection research and privac
 
 ### Ethical Research Framework
 
-- All research should be conducted under institutional ethical guidelines
+- Institutional research follows its ethical guidelines and approval process
 - Security findings should be reported through responsible disclosure channels
 - Data collection should be limited to technical fingerprint characteristics
 
@@ -256,7 +256,7 @@ Corporate Network
 **Test Framework:**
 - **Playwright**: Primary testing framework
 - **Custom Scripts**: Specialized fingerprint validation
-- **Continuous Integration**: GitHub Actions CI/CD
+- **Continuous Integration**: Automated test pipeline
 - **Reporting**: Comprehensive result documentation
 
 **Test Categories:**
@@ -345,11 +345,11 @@ For detailed, measured performance data, see [BENCHMARK.md](BENCHMARK.md). Key f
 
 **Privacy Context:** Browser fingerprinting is recognized as a privacy threat by [W3C, major browser vendors, and EU regulators](FINGERPRINT_PRIVACY.md). This research validates protection against such tracking.
 
-**Ethical Use Policy:** All users must obtain proper institutional approval and follow ethical research guidelines when conducting studies involving web services or user data.
+**Ethical Use Policy:** Follow the [Responsible Use Guidelines](RESPONSIBLE_USE.md). Research conducted within an institution must also follow its approval process.
 
-**Research Ethics:** This research contributes to web compatibility standards and fingerprint protection validation through controlled environment testing using publicly accessible interfaces only.
+**Research Ethics:** This research contributes to web compatibility standards and fingerprint protection validation using publicly accessible interfaces only.
 
-**GitHub Policy Compliance:** This repository is intended for fingerprint protection and privacy research and is not designed for production use against third-party services without explicit authorization.
+**GitHub Policy Compliance:** This repository is intended for fingerprint protection and privacy research. Use it only where you have the right to access the systems and data involved.
 
 ---
 

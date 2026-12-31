@@ -1,10 +1,5 @@
 # BotBrowser Guides
 
-Every guide should end with a contextually relevant link to one public BotBrowser
-blog article. Run `node scripts/sync-guide-blog-links.mjs` after adding a guide;
-run it with `--check` in CI or before committing. The link is a supplementary
-research path and does not replace the guide's operational instructions.
-
 Configuration, deployment, and verification guides. Each guide includes prerequisites, examples, and troubleshooting.
 
 ---
@@ -30,9 +25,9 @@ Configuration, deployment, and verification guides. Each guide includes prerequi
 | [Profile Management](getting-started/PROFILE_MANAGEMENT.md) | Manage profile files, versions, and lifecycle for reproducible browser identity. |
 | [First Verification](getting-started/FIRST_VERIFICATION.md) | Validate fingerprint consistency with CreepJS and BrowserLeaks. |
 | [Automation Consistency Practices](getting-started/AUTOMATION_CONSISTENCY.md) | Reduce framework-related inconsistency signals in Playwright/Puppeteer workflows. |
-| [CanvasLab](getting-started/CANVASLAB.md) | Record Canvas 2D, WebGL, and WebGL2 API calls to study graphics signal collection and verify fingerprint protection. |
+| [CanvasLab](getting-started/CANVASLAB.md) | Record Canvas 2D, WebGL, WebGL2, and WebGPU API calls to study graphics signal collection and verify fingerprint protection. |
 | [AudioLab](getting-started/AUDIOLAB.md) | Record Web Audio API calls to study audio fingerprint collection and verify audio privacy protection. |
-| [V8Log Forensics](getting-started/V8LOG.md) | Review browser-runtime calls, arguments, and return previews for authorized privacy validation. |
+| [V8Log Forensics](getting-started/V8LOG.md) | Review browser-runtime calls, arguments, and return previews for privacy validation. |
 
 <a id="network-proxy"></a>
 ## Network and Proxy

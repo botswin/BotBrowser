@@ -7,7 +7,7 @@ A purpose-built browser core for short-session, high-concurrency privacy testing
 <a id="why-a-separate-build"></a>
 ## Why a Separate Build
 
-Privacy research and authorized automation work falls into two very different operating shapes:
+Privacy research and automation work falls into two very different operating shapes:
 
 - **Long-running, interactive sessions**: a browser starts once, opens many pages over minutes to hours, exercises the full browser feature surface. Startup cost amortizes over the session.
 - **Short-session, high-concurrency workloads**: a browser creates a BrowserContext, loads a small number of pages within seconds to minutes, then tears the context down and starts another with a different identity. Startup cost dominates the run.

@@ -22,7 +22,7 @@
 Start with a Puppeteer proxy in the browser launch arguments. Pass credentials and the full proxy URL through `--proxy-server`; a separate `page.authenticate()` call does not configure the same route or trigger BotBrowser's geographic derivation.
 
 ```javascript
-const puppeteer = require("puppeteer-core");
+import puppeteer from "puppeteer-core";
 
 const browser = await puppeteer.launch({
   executablePath: process.env.BOTBROWSER_EXEC_PATH,
@@ -110,8 +110,8 @@ Read the exit address from a page you control before running the task. A success
 
 ```javascript
 const page = await browser.newPage();
-await page.goto("https://api.ipify.org?format=json");
-console.log(await page.text());
+const response = await page.goto("https://api.ipify.org?format=json");
+console.log(await response.text());
 ```
 
 The returned address should match the proxy provider's assigned exit. If it matches the host's direct address, log the browser arguments and check whether a framework-level `proxy` object replaced or omitted `--proxy-server`. Compare that result with the [Puppeteer proxy configuration and verification guide](https://botbrowser.io/en/blog/puppeteer-proxy-configuration-and-verification/) when launch options, direct traffic, or authentication failures need a task-level diagnostic path.
@@ -132,7 +132,7 @@ const browser = await chromium.launch({
 });
 
 // Avoid: Playwright's built-in proxy skips BotBrowser's geo-detection
-const browser = await chromium.launch({
+const otherBrowser = await chromium.launch({
   proxy: { server: "http://proxy.example.com:8080" }, // Not recommended
 });
 ```

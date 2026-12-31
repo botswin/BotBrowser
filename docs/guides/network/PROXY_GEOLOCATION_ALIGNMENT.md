@@ -95,14 +95,14 @@ Use per-context proxy assignment. See [Per-Context Proxy](PER_CONTEXT_PROXY.md).
 ### Scenario 6: IPv4-only proxy
 
 ```bash
---proxy-server=socks5://user:pass@proxy.example.com:1080 \\
+--proxy-server=socks5://user:pass@proxy.example.com:1080 \
 --proxy-ip=203.0.113.1,ipv6_none
 ```
 
 ### Scenario 7: IPv6-only proxy
 
 ```bash
---proxy-server=socks5://user:pass@proxy.example.com:1080 \\
+--proxy-server=socks5://user:pass@proxy.example.com:1080 \
 --proxy-ip=ipv4_none,2001:db8::1009
 ```
 

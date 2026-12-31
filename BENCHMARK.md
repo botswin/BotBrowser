@@ -310,7 +310,7 @@ Tested in both headless and headed modes.
 | Font `measureText()` | 0.3 | 0.3 | 0.3 | 0.3 |
 | All other APIs | 0.0 | 0.0 | 0.0 | 0.0 |
 
-> **Note**: The Windows test environment uses software rendering (no discrete GPU), resulting in higher Canvas/WebGL baseline latency compared to macOS. The measured Stock and BotBrowser values are equal after rounding to the table's 0.1 ms precision.
+> **Note**: The Windows test environment uses software rendering (no discrete GPU), resulting in higher Canvas/WebGL baseline latency compared to macOS. Canvas and WebGL values stay within 0.2 ms of stock Chrome. AudioContext differs by up to 1.9 ms, in both directions.
 
 ### Page Load: Windows Host
 
@@ -326,7 +326,7 @@ Tested in both headless and headed modes.
 | Headless | 7.4ms | 8.4ms (+1.0ms) |
 | Headed | 8.6ms | 6.9ms (-1.7ms) |
 
-> **Result**: The tested core API paths add no change above the table's displayed precision across the three tested platforms and both rendering modes.
+> **Result**: Across the three tested platforms and both rendering modes, the tested Canvas, WebGL, and font paths stay within 0.2 ms of stock Chrome. AudioContext and page load times vary in both directions with no consistent overhead.
 
 ---
 
@@ -401,13 +401,13 @@ node scripts/bench-scale.js --mode headless --max-scale 50
 
 BotBrowser's fingerprint protection engine is designed for production workloads:
 
-1. **No measurable change in Speedometer 3.0 beyond run variance**: headless 42.7 vs 42.8 (stock minus profile), headed 42.1 vs 41.8
-2. **No measured latency difference above display precision** for the tested Canvas, WebGL, Navigator, Screen, and Font API paths on macOS, Linux, and Windows
+1. **No measurable change in Speedometer 3.0 beyond run variance**: BotBrowser 42.7 vs stock 42.8 in headless mode, 42.1 vs 41.8 in headed mode
+2. **Latency within 0.2 ms of stock Chrome** for the tested Canvas, WebGL, Navigator, Screen, and Font API paths on macOS, Linux, and Windows
 3. **Per-Context Fingerprint** provides resource savings at scale with full fingerprint isolation:
    - 29% less memory at 50 concurrent profiles
    - 2x faster profile creation
    - 57% fewer OS processes
-   - 100% canvas fingerprint isolation verified (each context produces a unique hash)
+   - Canvas fingerprint isolation verified (all sampled hashes were unique, 10 per scale)
 4. **Consistent across platforms**, tested on macOS arm64, Linux x64, and Windows x64 with results inside the stated run-to-run variance
 
 For enterprise users running concurrent fingerprint profiles, Per-Context Fingerprint (ENT Tier 3) delivers the same privacy protection with lower infrastructure cost and verified fingerprint isolation between contexts.

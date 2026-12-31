@@ -81,7 +81,7 @@ These use LevelDB format and are stored as plaintext by default in Chromium. No 
 
 - Store credentials securely
 - Do not commit extracted data to version control
-- Use for authorized testing and debugging only
+- Use only on sessions and data you own or are permitted to access
 - Delete extracted data when no longer needed
 
 ## Integration Example

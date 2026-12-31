@@ -1,5 +1,5 @@
 /**
- * Read LocalStorage from BotBrowser storage (ENT Tier1)
+ * Read LocalStorage from BotBrowser storage (PRO)
  *
  * LocalStorage uses LevelDB format and is stored as plaintext by default.
  * This script reads and parses the LevelDB data.

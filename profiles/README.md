@@ -7,7 +7,7 @@ Profiles define the browser identity and protected environment used by BotBrowse
 
 | Channel | Release line | Access |
 |---------|--------------|--------|
-| [stable](stable/) | v150-v159 subscription profiles; v148-v149 legacy demos | BotBrowser 150 and newer packages are available through subscription or support. BotBrowser 158 remains the recommended production line. |
+| [stable](stable/) | v150-v161 subscription profiles; v148-v149 legacy demos | BotBrowser 150 and newer packages are available through subscription or support. BotBrowser 158 and 159 remain the recommended production lines. |
 | [canary](canary/) | None published | Reserved for explicitly published test packages. |
 | [archive](archive/) | v135-v147 | Older public demo packages outside the current support window. |
 

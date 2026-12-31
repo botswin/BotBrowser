@@ -140,7 +140,7 @@ await page.goto("https://example.com");
 
 ### Dynamic proxy switching with bypass rules
 
-When switching proxies at runtime (ENT Tier3), you can include bypass rules:
+When switching proxies at runtime (ENT Tier2), you can include bypass rules:
 
 ```javascript
 await client.send("BotBrowser.setBrowserContextProxy", {

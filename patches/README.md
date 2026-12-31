@@ -9,7 +9,7 @@ BotBrowser includes proprietary enhancements built on top of Chromium, developed
 The desktop control application is maintained in the separate [BotBrowser Control](https://github.com/botswin/BotBrowser-Control) repository.
 The patches here are select examples published to illustrate techniques for fingerprint protection and privacy research without exposing the full engine.
 
-⚠️ Usage policy: These examples are for fingerprint protection, privacy research, and authorized analysis only. Use in compliance with institutional policies and applicable laws.
+⚠️ Usage policy: These examples are for fingerprint protection and privacy research. Follow the [Responsible Use Guidelines](../RESPONSIBLE_USE.md) and applicable laws.
 
 ---
 
@@ -18,7 +18,7 @@ The patches here are select examples published to illustrate techniques for fing
 - **Proprietary Foundation**
   BotBrowser’s engine is built in-house, with no forks or external project references.
 
-- **Selective Academic Disclosure**
+- **Selective Disclosure**
   Only select patches are published for educational purposes. The rest remain proprietary to maintain compatibility testing integrity.
 
 - **Comprehensive Compatibility Coverage**
@@ -27,7 +27,7 @@ The patches here are select examples published to illustrate techniques for fing
   2. V8-level study of tracking data collection and validation
   3. Compatibility testing experience in controlled environments
 
-## Contact (Privacy Research Inquiries Only)
+## Contact
 
 For fingerprint protection and privacy research collaboration or licensing review, please reach out:
 
@@ -40,7 +40,7 @@ For fingerprint protection and privacy research collaboration or licensing revie
 
 ## Directory Tree
 
-Below is the structure patches-showing which Chromium source files we’ve tweaked:
+Chromium source areas modified by BotBrowser, as of Chromium 136:
 
 ```
 patches_v2/136.0.7103.49/

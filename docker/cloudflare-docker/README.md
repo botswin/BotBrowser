@@ -4,11 +4,11 @@ For Fingerprint Protection and Privacy Research. See the project [Legal Disclaim
 
 ## Project Overview
 
-This repository contains the Docker setup for validating fingerprint protection with Cloudflare using BotBrowser and Playwright, which runs a Python script (`main.py`) inside a Docker container that:
+This directory contains the Docker setup for validating fingerprint protection with Cloudflare using BotBrowser and Playwright, which runs a Python script (`main.py`) inside a Docker container that:
 
-1. Launches BotBrowser in headless mode: **no XDISPLAY or GPU required**: while simulating a full desktop environment.
-2. Performs compatibility validation on Cloudflare's demo interface.
-3. Saves screenshots to `screenshots/` for analysis.
+1. Launches BotBrowser in headless mode: no display or GPU is required.
+2. Performs compatibility validation on Cloudflare's public demo request page.
+3. Saves a screenshot to `screenshots/` for analysis.
 
 ---
 
@@ -21,7 +21,7 @@ This repository contains the Docker setup for validating fingerprint protection 
 ├── main.py
 ├── requirements.txt
 ├── profile/        # Place your .enc profile here
-└── screenshots/    # Output screenshots per date
+└── screenshots/    # Output screenshot
 ```
 
 > **Tip:** Review `Dockerfile` and `docker-compose.yml` for configuration options.
@@ -30,11 +30,11 @@ This repository contains the Docker setup for validating fingerprint protection 
 
 ## Getting Started
 
-> **Reminder:** run this workflow only with explicit authorization from the environment owner.
+> **Note:** Use this example only where you have the right to access the systems and data involved, and keep the load low.
 
 1. **Add Files**
 
-   * Place `botbrowser_*.deb` in the root directory.
+   * Place `botbrowser_*.deb` next to the `Dockerfile`.
    * Put your profile file (`your-profile.enc`) into `profile/`.
 
 2. **Launch with Docker Compose**
@@ -46,14 +46,12 @@ This repository contains the Docker setup for validating fingerprint protection 
 3. **Monitor Logs**
 
    ```bash
-   docker-compose logs -f cloudflare-botbrowser-service
+   docker-compose logs -f botbrowser
    ```
 
 4. **View Outputs**
 
    * Screenshots in `screenshots/`
-
-This compatibility testing script is not intended for bulk data collection and must only be run in explicitly authorized test setups.
 
 ---
 
@@ -61,7 +59,7 @@ This compatibility testing script is not intended for bulk data collection and m
 
 | Issue                  | Fix                                                                   |
 | ---------------------- | --------------------------------------------------------------------- |
-| Missing `.deb`         | Add `botbrowser_*.deb` to the repo root                               |
+| Missing `.deb`         | Add `botbrowser_*.deb` next to the `Dockerfile`                       |
 | Profile not found      | Ensure `profile/your-profile.enc` exists                              |
 | Permission errors      | Make sure `profile/` and `screenshots/` are writable |
 | Docker startup failure | Run without `-d` to see errors: `docker-compose up`                   |

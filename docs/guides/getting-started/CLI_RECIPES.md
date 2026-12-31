@@ -105,7 +105,7 @@ chromium-browser \
 <a id="recipe-proxy-ip"></a>
 ### 7. Skip IP detection for faster navigation (ENT Tier1)
 
-If you already know the proxy's public IP, provide it to skip per-page IP lookups:
+If you already know the proxy's public IP, provide it to skip the IP lookup for each BrowserContext:
 
 ```bash
 chromium-browser \
@@ -262,7 +262,7 @@ chromium-browser \
 <a id="recipe-profile-window"></a>
 ### 17. Force profile-defined dimensions in headful mode
 
-Desktop profiles default to using real system dimensions in headful mode. To use the profile's values instead:
+In headful mode, desktop profiles use the real window size by default, and the real screen size when the profile OS matches the host OS. To use the profile's values instead:
 
 ```bash
 chromium-browser \
@@ -420,7 +420,7 @@ For Per-Context Fingerprint, pass the same flag through `botbrowserFlags` when c
 | Flags have no effect | Ensure `--bot-*` flags use the correct format. Check for typos in flag names. |
 | Proxy not working | Verify the full URL format: `scheme://user:pass@host:port`. Test the proxy independently first. |
 | Timezone mismatch | Use `--bot-timezone` to override. Ensure the IANA timezone name is correct (e.g., `America/New_York`, not `EST`). |
-| Window size ignored in headful | Desktop profiles default to `real` system dimensions. Set `--bot-window=profile` explicitly. |
+| Window size ignored in headful | Desktop profiles default to the real window size. Set `--bot-window=profile` explicitly. |
 | JSON parse errors in cookies/bookmarks | Ensure JSON is valid. On Windows CMD, use double quotes for the outer string and escape inner quotes. |
 
 ---

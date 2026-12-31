@@ -1,6 +1,6 @@
 # V8Log Forensics
 
-> Use V8Log only for authorized privacy validation sessions.
+> Use V8Log for short, controlled privacy validation sessions.
 
 ---
 

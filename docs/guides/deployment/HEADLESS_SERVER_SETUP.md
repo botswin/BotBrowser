@@ -214,8 +214,8 @@ Add to cron for periodic checks:
 | WebGL unavailable on Chromium 159 headless with `--bot-webgl=real` (no GPU) | Add `--enable-unsafe-swiftshader`. Stock Chrome 159 behaves the same. Other WebGL modes keep WebGL available by default. |
 | GPU process crashes in logs | Remove explicit GPU flags and `--bot-gpu-emulation=false` so the default backend is used. Do **not** add `--disable-gpu` on current Chromium: it disables WebGPU adapter discovery and both WebGL contexts. See [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md). |
 | Screenshot timeouts | Confirm the virtual display is running. Increase the Xvfb resolution if the profile's screen dimensions exceed 1920x1080. |
-| High memory usage with many instances | Each instance uses 200-500 MB. Use `--bot-profile-dir` for random profile selection instead of launching extra instances. |
-| "Operation not permitted" with `--no-sandbox` | Run as a non-root user, or use `--no-sandbox` when running as root inside containers. |
+| High memory usage with many instances | Each instance uses 200-500 MB. Run several identities as BrowserContexts in one browser instead of launching extra instances. See [Per-Context Fingerprint](../../../PER_CONTEXT_FINGERPRINT.md). |
+| Browser exits with a sandbox error when started as root | Run as a non-root user. Inside a container that must run as root, add `--no-sandbox`. |
 | Zombie processes accumulating | Use `--init` in Docker or `init: true` in docker-compose. For systemd, the service manager handles this. |
 | Browser exits without opening a page | Check terminal output for missing, invalid, expired, or version-mismatched profile guidance. Current headless builds do not show a visible startup window. |
 | Container logs mention unavailable desktop or graphics services | Confirm the browser reaches its debugging endpoint and pages load. Current builds suppress several benign startup diagnostics, but host libraries and the selected graphics backend must still be configured correctly. |

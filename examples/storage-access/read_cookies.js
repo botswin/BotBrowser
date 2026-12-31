@@ -1,5 +1,5 @@
 /**
- * Read cookies from BotBrowser storage (ENT Tier1)
+ * Read cookies from BotBrowser storage (PRO)
  *
  * Usage:
  *   node read_cookies.js "/path/to/User Data" [domain_filter]

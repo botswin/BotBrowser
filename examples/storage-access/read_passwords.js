@@ -1,5 +1,5 @@
 /**
- * Read saved passwords from BotBrowser storage (ENT Tier1)
+ * Read saved passwords from BotBrowser storage (PRO)
  *
  * Usage:
  *   node read_passwords.js "/path/to/User Data" [url_filter]

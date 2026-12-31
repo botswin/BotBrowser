@@ -1,6 +1,6 @@
 # V8Log Forensics
 
-Record browser-runtime evidence for authorized fingerprint protection and privacy validation sessions.
+Record browser-runtime evidence for fingerprint protection and privacy validation sessions.
 
 ---
 
@@ -14,7 +14,7 @@ V8Log is a privacy-focused browser-runtime forensics tool for short, controlled 
 - **Compare contexts**: confirm whether two profiles expose consistent behavior in the same browser process
 - **Keep normal browsing unchanged**: V8Log is disabled unless the gated flag is enabled
 
-Use V8Log only for authorized, controlled validation. Keep captures short and review files before sharing them outside your organization.
+Use V8Log for controlled validation. Keep captures short and review files before sharing them outside your organization.
 
 This positioning follows BotBrowser's privacy model. See [Fingerprint Privacy](../../FINGERPRINT_PRIVACY.md) for the broader reason browser signal collection needs defensive validation.
 

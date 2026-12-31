@@ -75,7 +75,7 @@ Use `--bot-window` and `--bot-screen` when the session also needs an explicit wi
 
 Pair the policy with [Screen and Window](SCREEN_WINDOW.md) settings when you also need to set window or screen dimensions. For mobile profiles, see [Device Emulation](../platform/DEVICE_EMULATION.md).
 
-Desktop headful sessions use host-backed window and screen dimensions by default. Set `--bot-window=profile` and `--bot-screen=profile` when a headful session must use profile-defined dimensions.
+Desktop headful sessions use the host window size by default, and the host screen size when the profile OS matches the host OS. Set `--bot-window=profile` and `--bot-screen=profile` when a headful session must use profile-defined dimensions.
 
 ## Per-Context Use
 

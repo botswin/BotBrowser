@@ -1,5 +1,5 @@
 /**
- * Read saved credit cards from BotBrowser storage (ENT Tier1)
+ * Read saved credit cards from BotBrowser storage (PRO)
  *
  * Usage:
  *   node read_credit_cards.js "/path/to/User Data"

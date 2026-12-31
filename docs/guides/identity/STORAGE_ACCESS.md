@@ -73,8 +73,8 @@ v00<actual_value>
 ### Extract session cookies for API replay
 
 ```javascript
-const puppeteer = require("puppeteer-core");
-const { readCookies, toHeaderString } = require("./read_cookies");
+import puppeteer from "puppeteer-core";
+import { readCookies, toHeaderString } from "./read_cookies.js";
 
 const userDataDir = "/tmp/bb-session";
 
@@ -141,7 +141,7 @@ node read_localstorage.js "/tmp/bb-session" "https://example.com"
 Handle extracted data responsibly:
 
 - Store credentials securely and never commit them to version control
-- Use for authorized testing and debugging only
+- Use only on sessions and data you own or are permitted to access
 - Delete extracted data when no longer needed
 - Add user data directories to `.gitignore`
 

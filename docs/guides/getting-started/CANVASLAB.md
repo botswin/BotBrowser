@@ -105,7 +105,7 @@ Use this to trace which scripts are reading or writing Canvas surfaces during th
 
 ### Cross-platform protection validation
 
-Record the same page on multiple platforms and compare the JSONL output to verify that BotBrowser's noise and rendering produce consistent protection:
+Record the same page on multiple platforms and compare the JSONL output to check that the profile's canvas behavior stays consistent. Noise is off while recording. Sequence numbers, timestamps, and thread IDs differ in every recording, so remove those fields before comparing:
 
 ```bash
 # Record on Linux host

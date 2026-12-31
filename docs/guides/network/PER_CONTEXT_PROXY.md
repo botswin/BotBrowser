@@ -20,8 +20,10 @@
 
 ### Puppeteer
 
+This example also sets `--proxy-ip` per context through `BotBrowser.setBrowserContextFlags`, which needs ENT Tier3. With ENT Tier1, leave out those two calls and BotBrowser detects the exit IP for each context.
+
 ```javascript
-const puppeteer = require("puppeteer-core");
+import puppeteer from "puppeteer-core";
 
 const browser = await puppeteer.launch({
   executablePath: process.env.BOTBROWSER_EXEC_PATH,

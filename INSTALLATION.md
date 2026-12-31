@@ -136,7 +136,7 @@ No hardcoded URLs needed. The script uses the GitHub Releases API to always fetc
 #### Manual Installation
 1. Install via `dpkg`:
    ```bash
-   sudo dpkg -i botbrowser_<version>_amd64.deb
+   sudo dpkg -i botbrowser_<date>_<version>_x64.deb
    ```
 2. If dependencies are missing, run:
    ```bash
@@ -175,16 +175,16 @@ For containerized deployment with full isolation and scalability:
 ### Quick Docker Setup
 
 ```bash
-# Pull the latest BotBrowser Docker image
-docker pull botbrowser/botbrowser:latest
+# Build the image. See the Docker Deployment guide for the Dockerfile
+docker build -t botbrowser:latest .
 
 # Run with profile mounting
 docker run -d \
   --name botbrowser-instance \
   -v /path/to/profiles:/app/profiles \
-  -p 9222:9222 \
-  botbrowser/botbrowser:latest \
-  --bot-profile="/absolute/path/to/profile.enc" \
+  -p 127.0.0.1:9222:9222 \
+  botbrowser:latest \
+  --bot-profile="/app/profiles/profile.enc" \
   --remote-debugging-port=9222
 ```
 
@@ -246,8 +246,8 @@ BotBrowser may need network access for:
 # Allow outbound HTTPS (profile updates)
 ufw allow out 443
 
-# Allow remote debugging port (if used)
-ufw allow 9222
+# Keep the remote debugging port closed to other hosts. Use an SSH tunnel for remote access
+ufw deny 9222
 
 # Allow proxy connections (if used)
 ufw allow out on <proxy-port>

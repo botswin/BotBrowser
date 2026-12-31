@@ -2,7 +2,7 @@
 
 For Fingerprint Protection and Privacy Research. Refer to the project [Legal Disclaimer](../DISCLAIMER.md) and [Responsible Use Guidelines](../RESPONSIBLE_USE.md) when deploying containers.
 
-Deploy BotBrowser with Docker and Docker Compose for authorized fingerprint protection validation.
+Deploy BotBrowser with Docker and Docker Compose for fingerprint protection validation.
 
 ---
 
@@ -10,13 +10,13 @@ Deploy BotBrowser with Docker and Docker Compose for authorized fingerprint prot
 
 ```
 repo-root/
-├── docker/
-│   ├── Dockerfile
-│   ├── docker-compose.yml
-│   └── profiles/
-│       └── your-profile.enc
-├── user-data-dir/      # Persisted browser data
-└── ...
+└── docker/
+    ├── Dockerfile
+    ├── docker-compose.yml
+    ├── botbrowser_*.deb    # BotBrowser package, copied into the image
+    ├── profiles/
+    │   └── your-profile.enc
+    └── user-data-dir/      # Persisted browser data
 ```
 
 * **Dockerfile**: Builds the BotBrowser image
@@ -30,6 +30,7 @@ repo-root/
 
 * Docker Engine >= 20.10
 * Docker Compose >= 1.27
+* A BotBrowser `.deb` package, placed in `docker/`
 * A BotBrowser `.enc` profile file
 
 > **Tip:** Run `docker version` and `docker-compose version` to verify your setup.
@@ -41,7 +42,7 @@ repo-root/
 1. **Profile**
 
    * Copy your `.enc` file into `docker/profiles/`
-   * Update `PROFILE_NAME` or volume mapping in `docker-compose.yml`
+   * Set the file name in `--bot-profile` under `CHROME_ARGS` in `docker-compose.yml`
 
 2. **Port**
 
@@ -51,7 +52,7 @@ repo-root/
 3. **Volumes**
 
    * `./user-data-dir/`: Persists browser data
-   * `./docker/profiles/`: Provides profiles to the container
+   * `./profiles/`: Provides profiles to the container
 
 ---
 
@@ -83,14 +84,12 @@ docker-compose logs -f botbrowser
 
 ### Integration Examples
 
-⚠️ Integration examples with Playwright and Puppeteer are for fingerprint protection and privacy research only. Unauthorized scraping or production misuse is prohibited.
-
 **Playwright**
 
 ```javascript
 const { chromium } = require('playwright');
 (async () => {
-  const browser = await chromium.connectOverCDP('ws://localhost:9222');
+  const browser = await chromium.connectOverCDP('http://localhost:9222');
   const page = await browser.newPage();
   // ...
 })();
@@ -102,14 +101,14 @@ const { chromium } = require('playwright');
 const puppeteer = require('puppeteer');
 (async () => {
   const browser = await puppeteer.connect({
-    browserWSEndpoint: 'ws://localhost:9222'
+    browserURL: 'http://localhost:9222'
   });
   const page = await browser.newPage();
   // ...
 })();
 ```
 
-**Note:** These scripts are not intended for bulk data collection and must only be run in explicitly authorized test setups.
+**Note:** Use these examples only where you have the right to access the systems and data involved. See the [Responsible Use Guidelines](../RESPONSIBLE_USE.md).
 
 ---
 
@@ -121,8 +120,7 @@ Set in `docker-compose.yml`:
 services:
   botbrowser:
     environment:
-      - PORT=9222
-      - PROFILE_NAME=your-profile.enc
+      - CHROME_ARGS=--user-data-dir=/botbrowser/user-data-dir --bot-profile=/botbrowser/profiles/your-profile.enc
 ```
 
 ---
@@ -143,7 +141,7 @@ For other issues, see the main README or open a GitHub issue. Guide: [Docker Dep
 
 | Example Directory | Description                        |
 | ----------------- | ---------------------------------- |
-| **[Cloudflare](cloudflare-docker)** | Reverse proxy test (Cloudflare) with Docker |
+| **[Cloudflare](cloudflare-docker)** | Cloudflare compatibility test with Docker |
 | **[Wizzair](wizzair-docker)** | Airline website compatibility demo with Docker |
 | **[Virgin Australia](virginaustralia_docker)** | JFK→BOS GraphQL capture demo (profiles, per-launch proxy) |
 

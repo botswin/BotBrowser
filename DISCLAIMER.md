@@ -9,9 +9,9 @@
 BotBrowser is a **privacy protection technology** designed to prevent fingerprint based tracking and user identification across platforms. Browser fingerprinting has been recognized as a privacy threat by [W3C, major browser vendors, and EU regulators](FINGERPRINT_PRIVACY.md). Like any browser technology, it can be used responsibly or irresponsibly depending on the user's intent and authorization.
 
 **Authorized Uses:** Privacy research, fingerprint protection testing, cross platform browser compatibility analysis
-**Prohibited Uses:** Unauthorized access, fraud, violation of terms of service
+**Prohibited Uses:** Unauthorized access, fraud, and other unlawful activity
 
-**The developers have created this technology for privacy protection purposes and expect all users to deploy it in authorized contexts only.**
+**The developers have created this technology for privacy protection purposes and expect all users to deploy it lawfully and responsibly.**
 
 ## AGE RESTRICTION
 
@@ -25,64 +25,37 @@ This software is intended for legitimate purposes only:
 - **Security research in controlled environments**
 - **Browser compatibility studies**
 - **Fingerprint protection validation**
-- **Ticketing system compatibility audits under authorized programs**
+- **Ticketing system compatibility audits**
 - **Authorized penetration testing**
+- **Quality assurance and monitoring of web properties**
 - **Academic coursework and educational purposes**
 - **Open source security research**
 
-### Authorized Use Requirements
+### Your Responsibilities
 
-To qualify as authorized use, ALL of the following must be true:
+You decide where and how to run BotBrowser, and you are responsible for that decision:
 
-1. **REQUIRED:** Testing conducted on systems you own OR have explicit written permission
-2. **REQUIRED:** Using test/demo environments or publicly documented test endpoints
-3. **REQUIRED:** No real user data or credentials used
-4. **REQUIRED:** Compliance with all applicable laws and institutional policies
-5. **REQUIRED:** No violation of any terms of service
-6. **REQUIRED:** Results used solely for fingerprint protection and privacy research purposes
-
-**If you cannot confirm ALL of the above, STOP and seek legal counsel.**
+1. You have the right to access the systems and data you work with
+2. You comply with the laws that apply to you and to those systems
+3. You review the terms and policies of the services you interact with and accept the consequences of your choices
+4. You handle any personal data lawfully
 
 ## PROHIBITED USES
 
 The following uses are strictly prohibited:
 
-- **Misuse** to violate **terms of service** of third-party websites
-- Unauthorized access to systems you do not own
+- **Unauthorized access:** entering accounts, systems, or non-public data without permission
+- **Fraud:** payment fraud, identity theft, impersonation, or deceiving people for gain
+- **Credential abuse:** credential stuffing, account takeover, or collecting other people's passwords and session tokens
+- **Unlawful data collection:** gathering or selling personal data in breach of privacy law
+- **Abuse of services:** spam, fake reviews or engagement, scalping, or traffic that degrades a service
 - Commercial exploitation without proper licensing
-- Any illegal activities or policy violations
-- Circumventing security controls on production systems
-- Data harvesting or privacy violations
-- Automated abuse of web services
-- Circumventing fraud prevention systems or security controls
 - Any use that violates local, state, federal, or international laws
-
-## PROHIBITED USES - SPECIFIC EXAMPLES
-
-**Unauthorized Financial Services Testing:**
-- **PROHIBITED:** Testing against production banking systems without written authorization
-- **PROHIBITED:** Attempting to disable fraud protection mechanisms on payment systems
-- **PROHIBITED:** Using real or stolen credentials in any context
-
-**Terms of Service Violations:**
-- **PROHIBITED:** Violating rate limit controls on public APIs
-- **PROHIBITED:** Defeating CAPTCHA protections on production websites
-- **PROHIBITED:** Automated account creation against ToS
-
-**Ticketing & Event Systems:**
-- **PROHIBITED:** Automated ticket purchasing or unauthorized queue jumping that reduce fair access
-- **PROHIBITED:** Testing production ticketing flows without written authorization from the event operator
-- **PROHIBITED:** Using BotBrowser for ticket scalping that harms consumers
-
-**Data Harvesting:**
-- **PROHIBITED:** Scraping personal information
-- **PROHIBITED:** Collecting authentication tokens
-- **PROHIBITED:** Bypassing anti-scraping protections
 
 ## LEGAL & ETHICAL REQUIREMENTS
 
 ### Institutional Approval
-All users must obtain proper institutional approval and follow ethical research guidelines when conducting studies involving web services or user data.
+Research conducted within an institution must follow its approval process and ethical research guidelines.
 
 ### Legal Compliance
 Users are solely responsible for ensuring compliance with all applicable laws in their jurisdiction, including but not limited to:
@@ -93,10 +66,10 @@ Users are solely responsible for ensuring compliance with all applicable laws in
 - Local privacy and computer access laws
 
 ### Data Protection
-Any data collection must comply with applicable privacy laws and institutional review board requirements.
+Any data collection must comply with applicable privacy laws.
 
 ### Terms of Service Compliance
-Users must respect and comply with the terms of service of any websites or services they interact with using this software.
+Users are responsible for reviewing the terms of service of the websites and services they interact with using this software.
 
 ## LIABILITY DISCLAIMER
 
@@ -108,7 +81,7 @@ Users assume full responsibility for any consequences of using this software, in
 - Legal liability for misuse
 - Compliance with applicable laws and regulations
 - Respect for third-party rights and terms of service
-- Proper institutional oversight and approval
+- Institutional oversight and approval, where it applies
 
 ### Third-Party Damages
 The authors, contributors, and maintainers are not liable for any damages to third-party systems, violations of third-party rights, or any direct, indirect, incidental, special, or consequential damages arising from the use of this software.
@@ -128,13 +101,13 @@ Users agree to defend, indemnify, and hold harmless the project maintainers from
 ## PLATFORM COMPLIANCE
 
 ### GitHub Policy
-This repository is not intended for production use against third-party services without proper authorization. Any misuse will result in violation of GitHub's Acceptable Use Policies.
+Any misuse will result in violation of GitHub's Acceptable Use Policies.
 
 ### Open Source License
 Use must comply with the project's open source license terms as specified in the LICENSE file.
 
 ### Research Ethics
-All research conducted using this software must comply with applicable research ethics guidelines and institutional review board requirements.
+Research conducted within an institution must comply with its research ethics guidelines and review board requirements.
 
 ### Export Control & International Use
 Users are responsible for compliance with export control laws and regulations in their jurisdiction. This software may be subject to export restrictions in certain countries. International users must ensure compliance with both their local laws and the laws of the software's origin jurisdiction.
@@ -193,4 +166,4 @@ For questions about proper use or compliance, please contact the maintainers thr
 
 **By downloading, using, or contributing to this software, you acknowledge that you have read, understood, and agree to be bound by this disclaimer and all applicable laws and regulations.**
 
-**Last Updated: October 2025**
+**Last Updated: December 2026**

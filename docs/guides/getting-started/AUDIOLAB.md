@@ -109,7 +109,7 @@ cat /tmp/audiolab.jsonl | jq 'select(.type == "codec_check")'
 
 ### Cross-platform protection validation
 
-Record the same page on multiple platforms and compare the JSONL output to verify that BotBrowser's noise produces consistent protection:
+Record the same page on multiple platforms and compare the JSONL output to check that the profile's audio behavior stays consistent. Sequence numbers, timestamps, and process and thread IDs differ in every recording, so remove those fields before comparing:
 
 ```bash
 # Record on Linux host
@@ -155,7 +155,7 @@ chromium-browser \
 
 - [AudioLab Documentation](../../../tools/audiolab/). Complete reference including recording format, event types, and viewer usage.
 - [Audio Fingerprinting](../fingerprint/AUDIO.md). Configure audio noise and rendering consistency.
-- [CanvasLab](CANVASLAB.md). Similar forensics tool for Canvas 2D, WebGL, and WebGL2.
+- [CanvasLab](CANVASLAB.md). Similar forensics tool for Canvas 2D, WebGL, WebGL2, and WebGPU.
 
 ---
 

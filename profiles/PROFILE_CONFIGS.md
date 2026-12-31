@@ -98,7 +98,7 @@ Use `--proxy-server` for per-session proxy credentials. For SOCKS5 UDP and QUIC 
 | [`window`](../CLI_FLAGS.md#flag-bot-window) | `profile`, `real`, `WxH`, or a window object | Mode-dependent |
 | [`screen`](../CLI_FLAGS.md#flag-bot-screen) | `profile`, `real`, `WxH`, or a screen object | Mode-dependent |
 
-Headless and mobile profiles default to profile-backed dimensions. Desktop headful sessions default to real dimensions. Configure `window` and `screen` together when overriding either value.
+Headless and mobile profiles default to profile-backed dimensions. Desktop headful sessions default to the real window size, and to the real screen size when the profile OS matches the host OS. Configure `window` and `screen` together when overriding either value.
 
 For display-scale policy, use [`--bot-dpr`](../CLI_FLAGS.md#flag-bot-dpr) at launch or when creating a browser context. It overrides the profile's DPR policy; do not add a `dpr` field to `configs`. See [Device Pixel Ratio Policy](../docs/guides/fingerprint/DEVICE_PIXEL_RATIO.md).
 

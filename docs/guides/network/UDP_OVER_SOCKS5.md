@@ -69,7 +69,7 @@ BotBrowser supports SOCKS5 UDP ASSOCIATE, tunneling QUIC and STUN traffic throug
 
 This happens transparently. No external proxy chains, no additional software, no configuration beyond specifying the SOCKS5 proxy.
 
-When the proxy rejects UDP, the default mode does not send unproxied datagrams. Pages continue with proxy-consistent candidate data. Use `--bot-webrtc=real` only when direct WebRTC traffic is intended. This behavior is verified on BotBrowser 156; other release lines carry the same source change but were not compiled for this verification.
+When the proxy rejects UDP, the default mode does not send unproxied datagrams. Pages continue with proxy-consistent candidate data. Use `--bot-webrtc=real` only when direct WebRTC traffic is intended.
 
 ### Relationship with WebRTC ICE Presets
 

@@ -1,6 +1,6 @@
 /**
- * ⚠️ PRIVACY RESEARCH USE ONLY
- * Run exclusively inside authorized privacy research environments.
+ * BotBrowser example
+ * Use it lawfully, and only where you have the right to access the systems and data involved.
  * See: https://github.com/botswin/BotBrowser/blob/main/DISCLAIMER.md
  */
 

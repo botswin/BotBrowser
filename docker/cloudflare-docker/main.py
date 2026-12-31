@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-⚠️ PRIVACY RESEARCH USE ONLY
-Run exclusively inside authorized privacy research labs with synthetic data only.
-Never target production traffic or violate any Terms of Service.
+Compatibility example. Use it only where you have the right to access the
+systems and data involved, and keep the load low.
 See: https://github.com/botswin/BotBrowser/blob/main/DISCLAIMER.md
 """
 

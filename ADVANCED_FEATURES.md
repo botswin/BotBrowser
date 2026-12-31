@@ -117,12 +117,12 @@ Deterministic noise generation changes supported fingerprint readbacks while mai
 - **Canvas Replay (ENT Tier4)**: Profile-backed deterministic Canvas responses for approved validation workflows
 - **WebGL image**: Controlled variance applied to WebGL readback
 - **WebGPU**: Deterministic noise applied to WebGPU canvases by default so GPU-only probes inherit the same reproducible noise characteristics
-- **AudioContext**: Inaudible noise calibration (Chromium 141+) with cross-worker consistency
+- **AudioContext**: Inaudible noise calibration (Chromium 141+) with cross-worker consistency. Off by default; enable it with [`--bot-noise-audio-context`](CLI_FLAGS.md#flag-bot-noise-audio-context)
 - **ClientRects/TextRects**: Realistic font measurement variance with cross-worker consistency
 - **Deterministic noise seeds (ENT Tier2)**: Reproducible yet distinct noise fields per tenant; each seed shapes Canvas 2D, WebGL, WebGPU imagery, text metrics, HarfBuzz layout, ClientRects, and offline audio hashes. See [`--bot-noise-seed`](CLI_FLAGS.md#flag-bot-noise-seed)
 
 Protection model:
-- Stable noise algorithms maintain session consistency while varying across different sessions
+- The same profile keeps the same noise across sessions; `--bot-noise-seed` selects a different set
 - GPU tuning preserves authentic WebGL and WebGPU behavior (1.0 and 2.0 contexts)
 - Text metrics and ClientRects noise sustains realistic font measurements with cross-worker consistency
 
@@ -283,7 +283,7 @@ Profile-backed hardware controls and fingerprint management.
 
 <a id="performance-timing-protection"></a>
 
-**Performance Timing Protection** (ENT Tier3): Every device has a unique "speed signature": how fast it renders a Canvas path, compiles a WebGL shader, or measures a font. Tracking systems collect these execution times to build a hardware-level fingerprint. When multiple browser instances share the same hardware, their timing profiles are identical, making them vulnerable to correlation. [`--bot-time-seed=<integer>`](CLI_FLAGS.md#flag-bot-time-seed) (valid range: 1-UINT32_MAX, `0` = disabled) protects each instance with its own stable performance profile across 27 browser operations. [`--bot-performance-timing=basic|advanced`](CLI_FLAGS.md#flag-bot-performance-timing) applies the profile-backed timing policy to browser-visible navigation and resource timing surfaces, with the extended mode covering the additional surfaces supported by the profile. This also covers `performance.getEntries()`, `performance.getEntriesByType("navigation")`, and `performance.timing` with authentic per-session redistribution of resource and navigation timing values. See the dedicated [Performance Timing Protection guide](docs/guides/fingerprint/PERFORMANCE_TIMING.md).
+**Performance Timing Protection** (ENT Tier2 for `--bot-time-seed`, ENT Tier3 for `--bot-performance-timing`): Every device has a unique "speed signature": how fast it renders a Canvas path, compiles a WebGL shader, or measures a font. Tracking systems collect these execution times to build a hardware-level fingerprint. When multiple browser instances share the same hardware, their timing profiles are identical, making them vulnerable to correlation. [`--bot-time-seed=<integer>`](CLI_FLAGS.md#flag-bot-time-seed) (valid range: 1-UINT32_MAX, `0` = disabled) protects each instance with its own stable performance profile across 27 browser operations. [`--bot-performance-timing=basic|advanced`](CLI_FLAGS.md#flag-bot-performance-timing) applies the profile-backed timing policy to browser-visible navigation and resource timing surfaces, with the extended mode covering the additional surfaces supported by the profile. This also covers `performance.getEntries()`, `performance.getEntriesByType("navigation")`, and `performance.timing` with authentic per-session redistribution of resource and navigation timing values. See the dedicated [Performance Timing Protection guide](docs/guides/fingerprint/PERFORMANCE_TIMING.md).
 
 > `--bot-time-seed` varies actual operation execution speeds (the workload). `--bot-time-scale` compresses `performance.now()` intervals globally (the clock). They protect against different tracking vectors and can be used together.
 
@@ -383,7 +383,7 @@ Profile-backed hardware controls and fingerprint management.
 
 WebKit-family Profile Consistency extends premium profiles beyond browser-brand metadata. The browser runtime, workers, CSS behavior, fonts, canvas output, permission states, navigation headers, TLS behavior, HTTP/2 behavior, and per-context isolation are shaped to match the selected WebKit-family profile across supported host platforms.
 
-Supported profile bundles cover desktop and mobile WebKit-family identities. Use this capability for authorized privacy validation when a workflow needs browser-family consistency while keeping BotBrowser's profile, automation, and per-context control model.
+Supported profile bundles cover desktop and mobile WebKit-family identities. Use this capability when a workflow needs browser-family consistency while keeping BotBrowser's profile, automation, and per-context control model.
 
 See [WebKit-family Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md) for the full feature page and setup notes.
 
@@ -535,9 +535,9 @@ All commands live under the `BotBrowser` CDP domain. Send them through a **brows
 - [Per-Context Fingerprint](PER_CONTEXT_FINGERPRINT.md) - Independent fingerprint per BrowserContext
 - [Validation Results](VALIDATION.md) - Research and testing data
 - [Mirror](tools/mirror/) - Distributed privacy consistency verification
-- [CanvasLab](tools/canvaslab/) - Canvas 2D / WebGL / WebGL2 forensics and privacy validation tool
+- [CanvasLab](tools/canvaslab/) - Canvas 2D / WebGL / WebGL2 / WebGPU forensics and privacy validation tool
 - [AudioLab](tools/audiolab/) - Web Audio API forensics and audio fingerprint collection analysis tool
-- [V8Log Forensics](tools/v8log/) - Browser-runtime evidence and exact API filters for authorized fingerprint protection sessions
+- [V8Log Forensics](tools/v8log/) - Browser-runtime evidence and exact API filters for fingerprint protection sessions
 - [Examples](examples/) - Playwright, Puppeteer, bot-script integration
 - [Main README](README.md) - Project overview and quick start
 

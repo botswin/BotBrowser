@@ -57,7 +57,7 @@ const ctxIdA = afterA.filter((id) => !beforeA.includes(id))[0];
 await client.send("BotBrowser.setBrowserContextFlags", {
   browserContextId: ctxIdA,
   botbrowserFlags: [
-    "--bot-profile=path/to/us-profile.enc",
+    "--bot-profile=/path/to/us-profile.enc",
     "--proxy-server=socks5://user:pass@us-proxy.example.com:1080",
     "--bot-timezone=America/New_York",
     "--bot-languages=en-US,en",
@@ -178,7 +178,7 @@ await client.send("BotBrowser.setBrowserContextFlags", {
 
 ## Per-Context Noise Seed
 
-Assign a unique noise seed to each context so that Canvas, WebGL, AudioContext, and text metric fingerprints differ across accounts while remaining stable within each account's session.
+Assign a unique noise seed to each context so that Canvas, WebGL, and text metric fingerprints differ across accounts while remaining stable within each account's session.
 
 ```javascript
 // Browser-level CDP session (required for BotBrowser.* commands)

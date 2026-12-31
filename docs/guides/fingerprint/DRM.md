@@ -45,7 +45,7 @@ The active profile and license tier determine which modes are available.
 
 ## Common Scenarios
 
-- **Windows or macOS profile on a Linux server**: EME capability answers follow the profile's platform, not the Linux host. Actual playback still needs a Widevine CDM on the host and `send` mode.
+- **Windows or macOS profile on a Linux server**: EME capability answers follow the profile's platform, not the Linux host. Actual playback needs a Widevine CDM on the host, `send` mode, and a profile OS that matches the host OS.
 - **Pages that only check DRM support**: keep the default `stub`. Capability queries match the profile and no license traffic leaves the browser.
 - **Workflows that must never contact a license server**: use `block`, or `no-cdm` when the context should look like a device without Widevine.
 - **Per-context identities**: each context can carry its own `--bot-widevine` mode through [Per-Context Fingerprint](../../../PER_CONTEXT_FINGERPRINT.md).

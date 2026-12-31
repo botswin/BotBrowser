@@ -189,7 +189,7 @@ Specify a directory containing multiple `.enc` profile files. BotBrowser will ra
 **Notes:**
 - Each startup randomly selects a different profile from the directory
 - Useful for multi-instance deployments requiring fingerprint variation
-- Cannot be used together with `--bot-profile` (directory takes precedence if both are specified)
+- Use it instead of `--bot-profile`. If both are specified, the directory takes precedence
 - Can be used at BrowserContext creation time through Per-Context Fingerprint when a context should select its own profile from a directory
 
 ---
@@ -203,7 +203,7 @@ BotBrowser extends the standard `--proxy-server` flag to accept embedded credent
 
 **Primary guide:** [Proxy Configuration](docs/guides/network/PROXY_CONFIGURATION.md)
 
-⚠️ **Important**: For authorized privacy research and fingerprint protection only. Do not use for unauthorized data collection.
+⚠️ **Important**: Use proxies lawfully and follow the [Responsible Use Guidelines](RESPONSIBLE_USE.md).
 
 ```bash
 # HTTP/HTTPS proxy with credentials
@@ -319,7 +319,7 @@ This skips the public-IP lookup and speeds up the first navigation in each Brows
 ```
 
 **Benefits:**
-- Eliminates IP detection overhead on each page load
+- Eliminates the IP lookup for each BrowserContext
 - Faster browsing when using proxies
 - Combine with `--bot-timezone` for protected region emulation
 
@@ -518,7 +518,7 @@ Records all Web Audio API calls to a JSONL file for forensic analysis of audio f
 <a id="--bot-v8-log"></a>
 <a id="flag-bot-v8-log"></a>
 ### `--bot-v8-log`
-V8Log browser-runtime forensics for authorized privacy validation sessions.
+V8Log browser-runtime forensics for privacy validation sessions.
 
 ```bash
 --bot-v8-log=sample

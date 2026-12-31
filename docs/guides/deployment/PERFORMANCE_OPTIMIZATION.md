@@ -261,7 +261,7 @@ With BotBrowser's default backend, neither the distribution nor its Mesa version
 What actually differs:
 
 - **Ubuntu 22.04** ships Mesa 23.2, whose Vulkan coverage is too small for ANGLE's WebGL2 path on bare metal. Use the default backend or `--use-angle=gl`, and do not pin `--use-angle=vulkan --enable-features=Vulkan,...`.
-- **Ubuntu 24.04 and later** ship Mesa 24.0 or newer, whose Vulkan coverage includes the extensions ANGLE needs, so lavapipe becomes usable on bare metal.
+- **Ubuntu 24.04 and later** ship Mesa 24.0 or newer, whose Vulkan coverage includes the extensions ANGLE needs. The default backend is still the recommended choice; see [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md).
 - **Debian 11/12** is supported and behaves like the Ubuntu release with the same Mesa generation. Debian 11 (Mesa 20/21) is the weakest option; Debian 12 is the practical floor.
 
 Install the same `libnss3`/`libgbm1`/`libgtk-3-0` set on either distribution and keep BotBrowser's default backend. If you opt in to Mesa, prefer the release with the newer Mesa. Backend benchmarks, flags to remove, and per-path measurements are in [Linux GPU Backend Selection](LINUX_GPU_BACKEND.md).

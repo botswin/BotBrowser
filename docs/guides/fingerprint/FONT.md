@@ -139,7 +139,7 @@ To verify protection is active:
 |---------|----------|
 | Font list shows host system fonts | Ensure `--bot-fonts=profile` is set. The `real` mode disables font protection. |
 | CJK text renders with missing glyphs | Verify the profile includes appropriate CJK fonts. Windows and macOS profiles include CJK support by default. |
-| A local FontFace name resolves differently across hosts | Use `--bot-fonts=profile` and a BotBrowser 150 profile package so local and request-by-name font handling follows the profile inventory. |
+| A local FontFace name resolves differently across hosts | Use `--bot-fonts=profile` and a profile package for your BotBrowser major version so local and request-by-name font handling follows the profile inventory. |
 | Font metrics differ between headless and headful mode | Compare the same profile and flags first. Layout mode and host rendering can still change some pixel or fractional metrics. |
 | ClientRects values vary between sessions | The same profile without `--bot-noise-seed` keeps the same noise across sessions. Check that both sessions use the same profile and the same `--bot-noise-seed` value, if any. |
 

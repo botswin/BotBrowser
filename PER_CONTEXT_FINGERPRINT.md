@@ -117,7 +117,7 @@ Configure fingerprint flags on an existing BrowserContext.
 > **Critical**: `BotBrowser.setBrowserContextFlags` must be called on a **browser-level** CDP session, and identity-bearing flags must be set **before** any page is created in that context. The first renderer seals the context identity. Later profile or identity changes are rejected to prevent mixed identity surfaces.
 
 ```javascript
-const puppeteer = require('puppeteer-core');
+import puppeteer from 'puppeteer-core';
 
 const browser = await puppeteer.launch({
   executablePath: '/path/to/botbrowser',

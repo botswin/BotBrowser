@@ -20,8 +20,6 @@ chromium-browser \
   --bot-profile="/path/to/profile.enc"
 ```
 
-Use this as a minimal baseline, then apply the cjk font rendering configuration shown below.
-
 <a id="overview"></a>
 
 ## Overview

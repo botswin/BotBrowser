@@ -88,7 +88,7 @@ Public demo profiles are included in the [profiles/](../../../profiles/) directo
 <a id="premium-profiles"></a>
 ### Premium Profiles
 
-Premium profiles provide unique configurations designed for authorized fingerprint protection and privacy research.
+Premium profiles provide unique configurations designed for fingerprint protection and privacy research.
 
 **Features:**
 - Unique configurations for controlled studies

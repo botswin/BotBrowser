@@ -21,7 +21,7 @@
 Use the CDP command `BotBrowser.setBrowserContextProxy` to change the proxy for an existing context:
 
 ```javascript
-const puppeteer = require("puppeteer-core");
+import puppeteer from "puppeteer-core";
 
 const browser = await puppeteer.launch({
   executablePath: process.env.BOTBROWSER_EXEC_PATH,

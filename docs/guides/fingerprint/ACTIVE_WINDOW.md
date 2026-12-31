@@ -69,6 +69,7 @@ const browser = await chromium.launch({
     headless: true,
     args: [
         `--bot-profile=${BOT_PROFILE_PATH}`,
+        "--bot-always-active",
         "--proxy-server=socks5://user:pass@proxy.example.com:1080",
     ],
 });

@@ -2,7 +2,7 @@
 
 Privacy-first, framework-less scripting using BotBrowser's native `--bot-script` feature.
 
-These examples assume an authorized privacy research environment. Review the project [Legal Disclaimer](../../DISCLAIMER.md) and [Responsible Use Guidelines](../../RESPONSIBLE_USE.md) before adapting them to your own lab.
+Review the project [Legal Disclaimer](../../DISCLAIMER.md) and [Responsible Use Guidelines](../../RESPONSIBLE_USE.md) before adapting these examples.
 
 ## What Is `--bot-script`?
 

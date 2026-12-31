@@ -98,7 +98,7 @@ const adapter = await page.evaluate(async () => {
     if (!gpu) return null;
     const adapter = await gpu.requestAdapter();
     if (!adapter) return null;
-    const info = await adapter.requestAdapterInfo();
+    const info = adapter.info;
     return { vendor: info.vendor, architecture: info.architecture };
 });
 console.log(adapter); // Profile's GPU, not host's

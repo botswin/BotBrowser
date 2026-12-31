@@ -4,18 +4,18 @@ BotBrowser is a privacy protection platform designed for fingerprint protection 
 
 ## REQUIRED CONDITIONS
 
-- **AUTHORIZATION:** Operate the software only on systems you own or have written permission to test. Maintain signed approvals or tickets for auditing.
-- **CONTROLLED ENVIRONMENTS:** Prefer testbeds, sandboxes, or clearly documented demo endpoints. Production services require explicit opt-in from the owner.
-- **SYNTHETIC DATA ONLY:** Use test credentials, synthetic identities, or anonymized datasets. Never process personal data or live customer accounts.
+- **RIGHT TO ACCESS:** Operate the software only where you have the right to access the systems and data involved. Security testing that goes beyond ordinary use of a service needs the owner's authorization.
+- **PROPORTIONATE LOAD:** Keep automated traffic at a level that does not degrade the service.
+- **DATA CARE:** Use synthetic or anonymized data where possible. Handle any personal data lawfully.
 - **LEGAL COMPLIANCE:** Follow all applicable laws (e.g., CFAA, GDPR, CCPA) and institutional policies. When uncertain, consult qualified legal counsel before proceeding.
-- **ETHICS REVIEW:** Obtain IRB or equivalent ethics clearance whenever research involves user-impacting systems or data collection.
+- **ETHICS REVIEW:** Institutional research needs IRB or equivalent ethics clearance when it involves user-impacting systems or data collection.
 
 ## PROHIBITED ACTIVITIES
 
-- Deploying BotBrowser against production systems without explicit authorization from the system owner.
-- Harvesting personal data, account credentials, session tokens, or payment information.
-- Providing the software to third parties who intend to violate laws or service terms.
-- Using BotBrowser to facilitate fraud, spam, scalping, unauthorized ticket purchasing, or other unauthorized activities.
+- Accessing accounts, systems, or non-public data without permission.
+- Harvesting other people's account credentials, session tokens, or payment information, or collecting personal data unlawfully.
+- Providing the software to third parties who intend to break the law.
+- Using BotBrowser to facilitate fraud, spam, scalping, or denial of service.
 
 ## RESPONSIBLE DISCLOSURE & COOPERATION
 

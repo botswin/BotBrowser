@@ -129,7 +129,7 @@ chrome.debugger.getTargets(function (targets) {
 });
 ```
 
-### Per-context bot script bootstrap
+### Per-context bot script bootstrap (ENT Tier3)
 
 To bootstrap a per-context bot script, create the BrowserContext through `Target.createBrowserContext` and pass `--bot-profile` and `--bot-script` together in that call's `botbrowserFlags`. A process-level `--bot-script` is not inherited by new contexts, so every context that needs automation must carry its own:
 

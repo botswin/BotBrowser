@@ -49,7 +49,7 @@
 
 BotBrowser is a privacy-first browser core designed to protect users from browser fingerprinting, a technique recognized as a privacy threat by W3C, major browser vendors, privacy regulators, and academic research ([see references](FINGERPRINT_PRIVACY.md)). It applies the selected profile's browser and hardware identity to supported fingerprint surfaces, reducing host-derived differences while preserving normal browser APIs.
 
-All engineering focuses on privacy research, cross-platform tracking-resistance validation, and maintaining protected environments for authorized defensive benchmarking. See [Responsible Use](#responsible-use).
+All engineering focuses on privacy research, cross-platform tracking-resistance validation, and maintaining protected environments for defensive benchmarking. See [Responsible Use](#responsible-use).
 
 ---
 
@@ -212,7 +212,7 @@ Product overview, engineering design, FAQ: [TRIMMED_BUILD.md](TRIMMED_BUILD.md).
 | Console message suppression | [--bot-disable-console-message](CLI_FLAGS.md#flag-bot-disable-console-message) | [Guide](docs/guides/fingerprint/CONSOLE_SUPPRESSION.md) |
 | Headless / GUI parity | [Headless Compatibility](ADVANCED_FEATURES.md#headless-incognito-compatibility) | [Guide](docs/guides/fingerprint/INCOGNITO.md) |
 | Mirror: distributed privacy consistency | [Mirror Documentation](tools/mirror/) | [Guide](docs/guides/deployment/MIRROR_DISTRIBUTED.md) |
-| CanvasLab: Canvas 2D / WebGL / WebGL2 recorder and ENT Tier4 Canvas Replay | [--bot-canvas-record-file](CLI_FLAGS.md#flag-bot-canvas-record-file) | [Guide](docs/guides/getting-started/CANVASLAB.md) |
+| CanvasLab: Canvas 2D / WebGL / WebGL2 / WebGPU recorder and ENT Tier4 Canvas Replay | [--bot-canvas-record-file](CLI_FLAGS.md#flag-bot-canvas-record-file) | [Guide](docs/guides/getting-started/CANVASLAB.md) |
 | AudioLab: Web Audio API recorder | [--bot-audio-record-file](CLI_FLAGS.md#flag-bot-audio-record-file) | [Guide](docs/guides/getting-started/AUDIOLAB.md) |
 | V8Log Forensics and API filters | [--bot-v8-log](CLI_FLAGS.md#flag-bot-v8-log) | [Guide](docs/guides/getting-started/V8LOG.md) · [Tool](tools/v8log/) |
 
@@ -250,7 +250,7 @@ This reference maps privacy protection goals to BotBrowser implementation detail
 | Header to API parity | Client Hints headers and JavaScript-visible values follow the active profile on supported surfaces | [ADVANCED_FEATURES#Browser & OS Fingerprinting](ADVANCED_FEATURES.md#browser-os-fingerprinting) |
 | Execution mode parity | GPU, WebGPU, and media policies remain active in both headless and headed modes on supported host paths | [ADVANCED_FEATURES#Headless & Incognito Compatibility](ADVANCED_FEATURES.md#headless-incognito-compatibility) |
 | DNS privacy | Use SOCKS5H to keep page hostname resolution with the proxy, or the local DNS solver (ENT Tier1) to resolve on the local machine when the proxy's DNS is not usable | [CLI_FLAGS#Enhanced Proxy Configuration](CLI_FLAGS.md#enhanced-proxy-configuration) |
-| Public IP discovery | Customizable IP lookup backend for geo derivation via `--bot-ip-service`; comma-separated endpoints are tried one at a time, with fallback when the active endpoint is unavailable | [CLI_FLAGS#--bot-ip-service](CLI_FLAGS.md#flag-bot-ip-service) |
+| Public IP discovery | Customizable IP lookup backend for geo derivation via `--bot-ip-service`; comma-separated endpoints are queried in parallel, and the first answer is used | [CLI_FLAGS#--bot-ip-service](CLI_FLAGS.md#flag-bot-ip-service) |
 | Protocol behavior | Chromium's network stack executes the active profile's supported HTTP/2 and HTTP/3 policy | [ADVANCED_FEATURES#Chrome Behavior Emulation](ADVANCED_FEATURES.md#chrome-behavior-emulation) |
 | TLS behavior consistency | Network protocol behavior aligned with the active profile family across supported platforms | [CHANGELOG](CHANGELOG.md) |
 | DRM capability consistency | Profile-backed Widevine policy controls supported license-challenge and EME capability surfaces | [ADVANCED_FEATURES](ADVANCED_FEATURES.md#complete-fingerprint-control) |
@@ -262,7 +262,7 @@ This reference maps privacy protection goals to BotBrowser implementation detail
 
 ## Fingerprint Protection Validation
 
-Fingerprint protection validated across 60+ tracking systems. See [DISCLAIMER](DISCLAIMER.md) for authorized use.
+Fingerprint protection validated across 60+ tracking systems. See [DISCLAIMER](DISCLAIMER.md) for terms of use.
 
 <table cellspacing="0" cellpadding="8">
   <tr>
@@ -329,7 +329,7 @@ How each release moves from upstream Chromium to a signed-off build: [ENGINEERIN
 ## Responsible Use
 
 - Review the detailed [Responsible Use Guidelines](RESPONSIBLE_USE.md) and [Legal Disclaimer](DISCLAIMER.md) before requesting binaries or premium profiles.
-- Maintain written authorization for every environment you test, and record the synthetic data sets you rely on.
+- Use BotBrowser only where you have the right to access the systems and data involved, and follow the laws that apply.
 - Contact the maintainers at [support@botbrowser.io](mailto:support@botbrowser.io) if you observe suspicious activity or need to report an abuse incident.
 
 **[Legal Disclaimer & Terms of Use](https://github.com/botswin/BotBrowser/blob/main/DISCLAIMER.md) • [Responsible Use Guidelines](https://github.com/botswin/BotBrowser/blob/main/RESPONSIBLE_USE.md)**. BotBrowser is for authorized fingerprint protection and privacy research only.

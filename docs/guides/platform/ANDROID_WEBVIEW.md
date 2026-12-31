@@ -21,7 +21,7 @@
 
 Android WebView is the embedded browser component that Android apps use to display web content. It differs from regular Chrome in several ways: the User-Agent string includes a `wv` token, Client Hints report different brand values, and certain JavaScript APIs expose app-specific objects like `window.android`. Each of these differences is a fingerprint surface that must remain internally consistent to prevent identity mismatches.
 
-BotBrowser can emulate WebView identity using the `--bot-browser-brand=webview` flag. This changes the User-Agent, `navigator.userAgentData.brands`, Client Hints headers, and other surfaces to match a real WebView environment.
+BotBrowser can emulate WebView identity using the `--bot-browser-brand=webview` flag. This changes `navigator.userAgentData.brands`, Client Hints headers, and other surfaces to match a real WebView environment. Set the User-Agent string with `--user-agent`, as shown below.
 
 ---
 

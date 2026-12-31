@@ -4,13 +4,14 @@ For Fingerprint Protection and Privacy Research. See the project [Legal Disclaim
 
 ## Project Overview
 
-This repository contains a Docker setup for validating fingerprint protection on WizzAir using BotBrowser and Playwright, which runs a Python script (`main.py`) inside a Docker container that:
+This directory contains a Docker setup for validating fingerprint protection on WizzAir using BotBrowser and Playwright, which runs a Python script (`main.py`) inside a Docker container that:
 
-1. Launches BotBrowser in headless mode: **no XDISPLAY or GPU required**: while simulating a full desktop environment.
+1. Launches BotBrowser in headless mode: no display or GPU is required.
 2. Performs compatibility validation on WizzAir's interface over a date range.
 3. Analyzes API responses for compatibility assessment.
 4. Saves analysis data to `flight_data/` and screenshots to `screenshots/` for privacy research review.
-5. The target site is protected by **Kasada**, and this workflow exercises BotBrowser in an authorized compatibility scenario.
+
+The site uses **Kasada**.
 
 ---
 
@@ -33,11 +34,11 @@ This repository contains a Docker setup for validating fingerprint protection on
 
 ## Getting Started
 
-> **Reminder:** run this workflow only against environments where you have explicit authorization.
+> **Note:** Use this example only where you have the right to access the systems and data involved, and keep the load low.
 
 1. **Add Files**
 
-   * Place `botbrowser_*.deb` in the root directory.
+   * Place `botbrowser_*.deb` next to the `Dockerfile`.
    * Put your profile file (`your-profile.enc`) into `profile/`.
 
 2. **Launch with Docker Compose**
@@ -49,7 +50,7 @@ This repository contains a Docker setup for validating fingerprint protection on
 3. **Monitor Logs**
 
    ```bash
-   docker-compose logs -f wizzair-botbrowser-service
+   docker-compose logs -f botbrowser
    ```
 
 4. **View Analysis Results**
@@ -57,14 +58,12 @@ This repository contains a Docker setup for validating fingerprint protection on
    * Analysis data in `flight_data/`
    * Screenshots in `screenshots/`
 
-This compatibility testing script is not intended for bulk data collection and must only be run in test setups where you have explicit authorization.
-
 ---
 
 ## main.py at a Glance
 
 * Reads `BOTBROWSER_EXEC_PATH` and `BOT_PROFILE_PATH` from the environment.
-* Iterates test dates for compatibility analysis.
+* Iterates test dates for compatibility analysis. The dates in the script are examples; set future dates before running.
 * Saves API analysis data and screenshot per date.
 
 Modify the date range or test parameters directly in `main.py` for your study.
@@ -75,7 +74,7 @@ Modify the date range or test parameters directly in `main.py` for your study.
 
 | Issue                  | Fix                                                                   |
 | ---------------------- | --------------------------------------------------------------------- |
-| Missing `.deb`         | Add `botbrowser_*.deb` to the repo root                               |
+| Missing `.deb`         | Add `botbrowser_*.deb` next to the `Dockerfile`                       |
 | Profile not found      | Ensure `profile/your-profile.enc` exists                              |
 | Permission errors      | Make sure `profile/`, `flight_data/`, and `screenshots/` are writable |
 | Docker startup failure | Run without `-d` to see errors: `docker-compose up`                   |

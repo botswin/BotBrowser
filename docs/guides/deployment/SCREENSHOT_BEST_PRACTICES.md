@@ -80,7 +80,7 @@ Screenshots in BotBrowser use the same rendering pipeline as a regular Chrome in
 
 1. **Resolution and DPI.** The profile defines screen dimensions and device pixel ratio (DPR). A profile with DPR 2 produces screenshots at 2x the viewport pixel dimensions. In Puppeteer, always set `defaultViewport: null` so Puppeteer does not override the profile's display settings. In Playwright, do not set explicit viewport dimensions in context options.
 
-2. **Viewport vs. full page.** A viewport screenshot captures only the visible area. A full page screenshot scrolls the entire page and stitches the result. The viewport dimensions come from the profile.
+2. **Viewport vs. full page.** A viewport screenshot captures only the visible area. A full page screenshot captures the whole page without resizing the viewport. The viewport dimensions come from the profile.
 
 3. **Rendering consistency.** Canvas noise, font rendering, and WebGL output follow the profile. Screenshots taken with the same profile and launch flags produce stable output on the same rendering path. Text rasterization and software-backend pixel output can differ across hosts.
 
@@ -94,7 +94,7 @@ Screenshots in BotBrowser use the same rendering pipeline as a regular Chrome in
 
 ### Correct screenshot order
 
-When taking both viewport and full page screenshots, capture the full page screenshot first or wait between captures. Taking a viewport screenshot immediately followed by a full page screenshot in rapid succession can cause rendering issues:
+When taking both viewport and full page screenshots, wait between captures, or capture the full page first. Taking a viewport screenshot immediately followed by a full page screenshot in rapid succession can cause rendering issues:
 
 ```javascript
 // Recommended: wait for the page to stabilize
@@ -133,7 +133,7 @@ If the client stops waiting, the browser still finishes that capture before it s
 
 ### Client viewports on desktop profiles
 
-A client viewport applies only when it is larger than the profile's screen in width or height. A viewport larger than 1920x1080 persists across navigation. A smaller one applies to the page that is open and returns to the profile's window after navigation, so set it after the page has loaded.
+A client viewport applies only when it is larger than the profile's screen in width or height. That larger viewport persists across navigation. A smaller one applies to the page that is open and returns to the profile's window after navigation, so set it after the page has loaded.
 
 Mobile profiles ignore client viewports. Use `viewport: null` in Playwright or `defaultViewport: null` in Puppeteer.
 
@@ -158,12 +158,12 @@ The screenshot resolution is determined by the profile's device pixel ratio. A p
 await page.screenshot({ path: "hidpi.png" });
 ```
 
-To override the profile's DPI for a specific use case:
+To use the host display's DPI instead of the profile's:
 
 ```bash
 chromium-browser \
     --bot-profile="/path/to/profile.enc" \
-    --bot-disable-device-scale-factor=true
+    --bot-dpr=real
 ```
 
 ### Screenshots on headless Linux

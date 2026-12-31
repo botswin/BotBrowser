@@ -88,7 +88,7 @@ The ICO characterized Google's policy reversal as "irresponsible" and confirmed 
 
 **Source:** [Opinion 9/2014 on Device Fingerprinting (PDF)](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp224_en.pdf)
 
-The EU's data protection advisory body ruled that device fingerprinting requires user consent:
+The EU's data protection advisory body concluded that device fingerprinting requires user consent:
 
 > "Device fingerprinting is subject to the **consent requirement** of Article 5(3) of the EU e-Privacy Directive."
 
@@ -210,7 +210,7 @@ Unlike cookies, this data cannot be cleared, reset, or blocked through standard 
 
 The consensus across web standards bodies, all major browser vendors, regulatory authorities, and academic research is clear: **browser fingerprinting is a pervasive privacy threat that operates without user knowledge, consent, or any means of control**.
 
-Academic studies confirm that fingerprinting scripts are deployed on a significant portion of the web's most-visited sites, and that the true exposure users face exceeds what automated measurements can detect. Regulatory bodies across the EU and UK have ruled that fingerprinting requires the same level of consent as cookies, yet the tracking persists largely without it.
+Academic studies confirm that fingerprinting scripts are deployed on a significant portion of the web's most-visited sites, and that the true exposure users face exceeds what automated measurements can detect. Regulatory bodies across the EU and UK have stated that fingerprinting requires the same level of consent as cookies, yet the tracking persists largely without it.
 
 Users have the right to protect themselves from this form of tracking.
 
