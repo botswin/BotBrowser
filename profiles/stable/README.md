@@ -8,9 +8,9 @@ Use a profile with the same major version as your BotBrowser binary. For example
 
 | Release line | Latest BotBrowser build | Status |
 |--------------|-------------------------|--------|
-| v161 | 161.0.8219.4 | Beta |
-| v160 | 160.0.8195.44 | Early stable |
-| v159 | 159.0.8154.112 | Recommended |
+| v161 | 161.0.8219.7 | Beta |
+| v160 | 160.0.8195.45 | Early stable |
+| v159 | 159.0.8154.113 | Recommended |
 | v158 | 158.0.8127.109 | Recommended |
 | v157 | 157.0.8103.78 | Previous |
 | v156 | 156.0.8078.47 | Previous |

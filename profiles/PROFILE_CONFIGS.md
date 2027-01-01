@@ -126,7 +126,7 @@ For display-scale policy, use [`--bot-dpr`](../CLI_FLAGS.md#flag-bot-dpr) at lau
 | [`noiseAudioContext`](../CLI_FLAGS.md#flag-bot-noise-audio-context) | `true`, `false` | `false` |
 | [`noiseClientRects`](../CLI_FLAGS.md#flag-bot-noise-client-rects) | `true`, `false` | `false` |
 | [`noiseTextRects`](../CLI_FLAGS.md#flag-bot-noise-text-rects) | `true`, `false` | `false` |
-| [`fps`](../CLI_FLAGS.md#flag-bot-fps) | `profile`, `real`, or a number; sets `requestAnimationFrame` timestamp cadence (ENT Tier2) | `profile` |
+| [`fps`](../CLI_FLAGS.md#flag-bot-fps) | `real`, `profile`, or a number; sets `requestAnimationFrame` timestamp cadence (ENT Tier2) | `real` |
 | [`timeScale`](../CLI_FLAGS.md#flag-bot-time-scale) | `1.0` (off), or `0.80` to `0.99` (ENT Tier2) | `1.0` |
 | [`noiseSeed`](../CLI_FLAGS.md#flag-bot-noise-seed) | `0`, or an integer from 1 to UINT32_MAX (ENT Tier2) | Profile default |
 | [`timeSeed`](../CLI_FLAGS.md#flag-bot-time-seed) | `0`, or an integer from 1 to UINT32_MAX (ENT Tier2) | `0` |

@@ -82,12 +82,16 @@ On headless Linux servers without a physical GPU, BotBrowser provides full GPU c
 
 Rendering follows the simulated device as well. For example, NVIDIA Windows profiles draw antialiased lines with the target device's line width. When a launch or a single BrowserContext uses `--bot-webgl=real` on a Linux host, WebGL drawing matches stock Chrome on the same host instead. WebGL readback and image hashes can change after an upgrade because the output is closer to the target.
 
+<a id="translated-shader-source"></a>
+
 ### Translated shader source
 
 When the `WEBGL_debug_shaders` extension is available, the translated shader source follows the
 target platform represented by the active profile. This keeps shader-language output consistent
 with the profile instead of exposing the host operating system or graphics backend. The same
-profile policy applies when the page runs in a separate BrowserContext.
+profile policy applies when the page runs in a separate BrowserContext, so contexts with Windows,
+macOS, Android, and WebKit-family profiles each keep their own output in one browser.
+`--bot-webgl=real` returns the host output.
 
 WebGL and WebGL2 capability checks also follow the active profile across supported rendering paths. Compressed texture operations use the same profile-backed capability policy as the corresponding WebGL format queries.
 

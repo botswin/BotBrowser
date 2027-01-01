@@ -314,7 +314,7 @@ Profile-backed hardware controls and fingerprint management.
 
 ### Precise FPS Simulation (ENT Tier2)
 
-- Frame timestamp control via [`--bot-fps`](CLI_FLAGS.md#flag-bot-fps): `profile` (use profile data), `real` (native rate), or a number (e.g., `60`). Sets the cadence of `requestAnimationFrame` timestamps; actual callback frequency and `performance.now()` follow the host
+- Frame timestamp control via [`--bot-fps`](CLI_FLAGS.md#flag-bot-fps): `real` (default, native rate), `profile` (use profile data), or a number (e.g., `60`). Sets the cadence of `requestAnimationFrame` timestamps; actual callback frequency and `performance.now()` follow the host
 - requestAnimationFrame delay matching target FPS
 - Emulate target refresh rates (60Hz, 120Hz, 144Hz, etc.)
 - Simulate high-FPS macOS behavior on Ubuntu hosts (Ubuntu requires ENT Tier1)

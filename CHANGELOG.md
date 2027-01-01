@@ -2,6 +2,25 @@
 
 > **Research scope:** Entries in this changelog describe features evaluated in authorized labs and defensive benchmarking programs. Follow the [Legal Disclaimer](DISCLAIMER.md) and [Responsible Use Guidelines](RESPONSIBLE_USE.md). We work with security vendors to investigate any misuse, so report concerns to [support@botbrowser.io](mailto:support@botbrowser.io).
 
+## [2027-01-01]
+### Major
+- **Chromium Core -> 161.0.8219.7**: Updated the BotBrowser 161 beta line to the latest validated Chromium 161 build.
+- **Chromium Core -> 160.0.8195.45**: Updated the BotBrowser 160 early-stable line to the latest validated Chromium 160 build.
+- **Chromium Core -> 159.0.8154.113**: Updated the recommended BotBrowser 159 line to the latest validated Chromium 159 build.
+
+### New
+- **Built-In Language Detection**: Chrome profiles now support the browser's on-device language detection from the first launch, with no model download. See [Timezone, Locale & Language](docs/guides/identity/TIMEZONE_LOCALE_LANGUAGE.md#on-device-language-detection).
+- **WebKit Audio Recording Formats**: WebKit profiles can now record MP4 audio in Opus, Apple Lossless, and PCM on every host. See [MIME Type and Codec](docs/guides/fingerprint/MIME_CODEC.md#webkit-recording).
+
+### Improvements
+- **WebKit Engine Fidelity**: Desktop and mobile WebKit profiles gain a major update across the JavaScript object model, CSS values, performance entries, media reporting, and cross-site navigation. See [WebKit Profile Consistency](WEBKIT_PROFILE_CONSISTENCY.md).
+- **WebKit Canvas Export**: Images exported from Canvas in WebKit profiles now follow WebKit's own image encoding and color handling. See [Canvas Fingerprinting](docs/guides/fingerprint/CANVAS.md#canvas-export).
+- **Shader Translation per Context**: Translated WebGL shader source now follows each BrowserContext's own profile across Windows, macOS, Android, and WebKit, even when they share one browser. See [WebGL Fingerprinting](docs/guides/fingerprint/WEBGL.md#translated-shader-source).
+- **Mobile Viewport Behavior**: Mobile profiles now include the browser toolbar in viewport sizing, and the toolbar collapses and returns with touch scrolling. See [Android Emulation](docs/guides/platform/ANDROID_EMULATION.md#screen-and-viewport).
+- **Android WebRTC Identity**: WebRTC in Android profiles now follows Android Chrome's local address behavior, with an address that belongs to each BrowserContext and never to the host. See [WebRTC Leak Prevention](docs/guides/network/WEBRTC_LEAK_PREVENTION.md).
+- **SOCKS5 UDP Failover** (ENT Tier3): When a SOCKS5 proxy has several entry addresses, WebRTC now moves to the next one within about a second if the current entry does not respond. See [UDP over SOCKS5](docs/guides/network/UDP_OVER_SOCKS5.md).
+- **Faster Pages on Windows**: New pages with a profile open about 20% faster on Windows hosts, and the first WebRTC connection on Windows hosts without a GPU starts about 20 times faster.
+
 ## [2026-12-28]
 ### Major
 - **Chromium Core -> 161.0.8219.4**: BotBrowser 161 is now available on the Chrome 161 beta release, carrying the protections of the current 159 and 160 releases, including [CPU-Level Consistency](docs/guides/platform/CPU_CONSISTENCY.md).

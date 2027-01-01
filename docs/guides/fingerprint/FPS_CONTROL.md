@@ -35,7 +35,19 @@ Frame rate is a privacy-relevant signal tied to display hardware, compositor tim
 
 The `--bot-fps` flag provides three modes:
 
-### Profile Mode (Default)
+### Real Mode (Default)
+
+Use the native frame rate of the host system. This is the behavior without the flag:
+
+```bash
+chromium-browser \
+  --bot-profile="/path/to/profile.enc" \
+  --bot-fps=real
+```
+
+`requestAnimationFrame` timestamps, actual callback frequency, and `performance.now()` all follow the host and stay consistent with each other. Use this when the host hardware matches the profile target, or when a page compares frame timestamps with other clocks.
+
+### Profile Mode
 
 Use the frame rate defined in the profile:
 
@@ -46,18 +58,6 @@ chromium-browser \
 ```
 
 The profile contains the target device's refresh rate, and `requestAnimationFrame` callback timestamps advance at that rate.
-
-### Real Mode
-
-Use the native frame rate of the host system:
-
-```bash
-chromium-browser \
-  --bot-profile="/path/to/profile.enc" \
-  --bot-fps=real
-```
-
-`requestAnimationFrame` timestamps, actual callback frequency, and `performance.now()` all follow the host and stay consistent with each other. Use this when the host hardware matches the profile target, or when a page compares frame timestamps with other clocks.
 
 ### Fixed FPS
 
@@ -81,9 +81,9 @@ Callback timestamps advance at the target FPS on any host hardware.
 
 ### What `--bot-fps` changes
 
-`--bot-fps` sets the cadence of the timestamps passed to `requestAnimationFrame` callbacks. It does not change how often callbacks actually run, which follows the host's real rendering rate, and it does not change `performance.now()` or `Date.now()`.
+`--bot-fps` sets the cadence of the timestamps passed to `requestAnimationFrame` callbacks. It does not change how often callbacks actually run, which follows the host's real rendering rate, and it does not change `performance.now()` or `Date.now()`. Without the flag, BotBrowser uses `real`.
 
-Callbacks that run in the same frame receive the same timestamp, and timestamps keep pace with real time when the host renders slower than the target frame rate. `--bot-fps=real` keeps native timestamps. With `profile` or a fixed value, a page that compares callback timestamps with `performance.now()` can see the two advance at different rates. Use `--bot-fps=real` when they must agree.
+Callbacks that run in the same frame receive the same timestamp, and timestamps keep pace with real time when the host renders slower than the target frame rate. `--bot-fps=real` keeps native timestamps. With `profile` or a fixed value, a page that compares callback timestamps with `performance.now()` can see the two advance at different rates. Keep the default `real` when they must agree.
 
 ---
 
@@ -135,7 +135,7 @@ Use `--bot-fps=60` when your deployment fleet includes high-refresh displays or 
 
 ### Matching high-refresh profiles
 
-If the target profile is based on 120Hz/144Hz hardware, keep `--bot-fps=profile` (or set an explicit value) to maintain consistency with profile-declared display traits.
+If the target profile is based on 120Hz/144Hz hardware, set `--bot-fps=profile` (or an explicit value) to maintain consistency with profile-declared display traits.
 
 ### Debugging host-driven frame jitter
 
@@ -217,8 +217,8 @@ To verify FPS control is active:
 
 | Problem | Solution |
 |---|---|
-| Measured FPS drifts from configured value | `--bot-fps` sets callback timestamps only. Callback counts and `performance.now()` follow the host's real rendering rate, which drops under heavy load. Use `--bot-fps=real` if the measurements must agree. |
-| Profile says 120Hz but measured near 60Hz | Ensure `--bot-fps` is not pinned to `60` and confirm the active launch args in the running process. |
+| Measured FPS drifts from configured value | `--bot-fps` sets callback timestamps only. Callback counts and `performance.now()` follow the host's real rendering rate, which drops under heavy load. Keep the default `real` if the measurements must agree. |
+| Profile says 120Hz but measured near 60Hz | Add `--bot-fps=profile` or `--bot-fps=120`, and confirm the active launch args in the running process. |
 | Video reports 30 FPS but visually updates slowly | This is expected for settings like `--bot-video-fps=1:30`; reported FPS and visual cadence are intentionally separate. |
 | Pixel sampling sees the lower video cadence | Pixel output follows the actual FPS. Use a higher actual value if frame-by-frame video pixels are part of the workflow. |
 | Flag has no effect | Confirm the active profile has Video FPS Control enabled. Unsupported profiles ignore the flag. |

@@ -44,6 +44,8 @@ HTTP/3 over SOCKS5 supports first-navigation readiness and relay compatibility w
 
 UDP capability is checked automatically. Proxies that cannot sustain UDP use the normal SOCKS5 TCP path without surfacing cancellation or abort errors in the page. A proxy that carries UDP and declines an occasional request keeps its UDP transport.
 
+When the proxy hostname has several entry addresses and the current one does not respond, WebRTC moves to the next address within about a second.
+
 ---
 
 <a id="how-it-works"></a>

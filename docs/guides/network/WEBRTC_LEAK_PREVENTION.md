@@ -73,6 +73,8 @@ WebRTC offer construction, codec capability reporting, and decoding checks use t
 
 You cannot disable loopback candidates with a flag, because BotBrowser never emits them to page JavaScript. Stock Chromium gathers a host candidate for every local interface, and that list includes loopback when ICE gathering runs without a proxy or with `iceTransportPolicy: "all"`. BotBrowser generates the candidate list from the profile's network identity instead: host candidates carry the declared proxy addresses, and loopback, link-local, and private interface addresses are not part of that list. Chrome's mDNS candidate obfuscation (`<uuid>.local`) plays no role here, because there is no local address left to obfuscate.
 
+Android profiles follow Android Chrome and include a private LAN address as the host candidate. That address belongs to the BrowserContext, never to the host machine.
+
 Verify it from page JavaScript by gathering candidates on a page that is already behind the proxy:
 
 ```javascript

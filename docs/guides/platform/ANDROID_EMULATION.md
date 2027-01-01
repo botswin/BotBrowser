@@ -105,16 +105,21 @@ Android profiles report JavaScript memory limits that match the device's memory 
 
 Android profiles produce Android-device Web Audio output on x86 and macOS hosts, and WebGL debug shader output follows Android Chrome. Desktop profiles and `real` modes are unchanged.
 
+<a id="touch-and-input"></a>
+
 ### Touch and Input
 
 - **Touch events enabled.** Touch event support and touch point count reflect the profile value.
 - **Pointer type.** The primary input reports as touch.
-- **Motion and orientation events.** These events follow the mobile profile when the host has no corresponding sensor.
+- **Motion and orientation sensors.** Motion events, orientation events, and the sensor APIs report one consistent set of readings for a resting phone, separate for each BrowserContext.
 - **Force touch.** Configurable via `--bot-mobile-force-touch` or the profile's `mobileForceTouch` setting.
+
+<a id="screen-and-viewport"></a>
 
 ### Screen and Viewport
 
 - **Mobile viewport.** The viewport matches the Android device's screen dimensions from the profile.
+- **Browser toolbar.** Viewport units account for the mobile browser toolbar. A `100vh` section is as tall as the page with the toolbar collapsed, and touch scrolling collapses and restores the toolbar.
 - **Device pixel ratio.** Reflects the profile's DPR (commonly 2.0 or 3.0 for mobile devices).
 - **Screen orientation.** Reports the profile-defined orientation. Use `--bot-orientation=landscape|portrait` to control orientation at launch for both phone and tablet profiles.
 - **Virtual keyboard viewport.** Use `--bot-mobile-keyboard` when editable-field focus should reduce the mobile visual viewport. The layout viewport remains unchanged.

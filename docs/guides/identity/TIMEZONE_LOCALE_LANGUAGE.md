@@ -114,6 +114,12 @@ In `auto` mode, the list follows what the profile's browser family selects on it
 
 The interface language and the region are handled separately. Date and number controls in Windows and macOS profiles follow the region, while default formatting follows the interface language. Set `--bot-languages` to keep a fixed list.
 
+<a id="on-device-language-detection"></a>
+
+#### On-device language detection
+
+Chrome profiles support the browser's built-in `LanguageDetector` API without a model download. The model ships with BotBrowser and runs locally. If you copy the browser to another location, copy the whole installation directory so the model stays next to the browser executable. WebKit-family profiles do not expose this API.
+
 ### Configuration Priority
 
 Settings are resolved in this order (highest priority first):

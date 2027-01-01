@@ -65,6 +65,12 @@ On Linux and Windows hosts without a dedicated GPU, Canvas 2D uses the emulated 
 
 <a id="canvas-color-spaces"></a>
 
+<a id="canvas-export"></a>
+
+### Canvas Export and Readback
+
+WebKit-family profiles export Canvas images with WebKit's own encoding, color handling, and supported image types. On hosts without a GPU, Canvas readback follows the NVIDIA or Apple graphics declared by the profile. Recorded image hashes can change once after an upgrade.
+
 ### Canvas Color Spaces
 
 BotBrowser 150 keeps Canvas 2D protection active for standard and wide-gamut canvas color spaces, including `display-p3`. Color-space selection follows the page request while profile-backed replay and deterministic protection remain consistent with the session.

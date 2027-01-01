@@ -68,18 +68,18 @@ Use `--bot-time-scale` to compress high-resolution timing intervals (ENT Tier2):
 --bot-time-scale=0.92
 ```
 
-`performance.now()` advances at the given fraction of wall-clock speed, and event, navigation, resource, paint, and animation timestamps use the same scale. `Date.now()` is unchanged. This emulates lower system load and reduces timing skew signals. Only values from `0.80` to `0.99` are supported; use values in that range.
+`performance.now()` advances at the given fraction of wall-clock speed, and event, navigation, resource, paint, and animation frame timestamps use the same scale and keep the browser's native time precision. `Date.now()` is unchanged. This emulates lower system load and reduces timing skew signals. Only values from `0.80` to `0.99` are supported; use values in that range.
 
 ### Frame Rate Control
 
 Control `requestAnimationFrame` timestamp cadence with `--bot-fps` (ENT Tier2). It does not change actual callback frequency or `performance.now()`; see [FPS Control](FPS_CONTROL.md#scope):
 
 ```bash
+# Use native frame rate (default)
+--bot-fps=real
+
 # Use profile-defined frame rate
 --bot-fps=profile
-
-# Use native frame rate
---bot-fps=real
 
 # Set specific frame rate
 --bot-fps=60
