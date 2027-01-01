@@ -118,7 +118,7 @@ The interface language and the region are handled separately. Date and number co
 
 #### On-device language detection
 
-Chrome profiles support the browser's built-in `LanguageDetector` API without a model download. The model ships with BotBrowser and runs locally. If you copy the browser to another location, copy the whole installation directory so the model stays next to the browser executable. WebKit-family profiles do not expose this API.
+Chrome profiles support the browser's built-in `LanguageDetector` API without a model download. The model ships with BotBrowser and runs locally. WebKit-family profiles do not expose this API.
 
 ### Configuration Priority
 
